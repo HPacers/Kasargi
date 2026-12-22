@@ -26,10 +26,10 @@ func _ready() -> void:
 	shape.shape = capsule
 	shape.position = Vector3(0.0, 0.9, 0.0)
 	add_child(shape)
-	model = models.instantiate(MODEL_PATH, self, Vector3.ZERO, 1.0, PI)
+	model = models.instantiate_human(MODEL_PATH, self, Vector3.ZERO, 1.0, PI, true, "Hair_Long.gltf")
 	if model != null:
-		animation_player = models.setup_human_animation(model)
-		models.play_animation(animation_player, "idle")
+		animation_player = models.find_animation_player(model)
+		models.play_human_animation(model, "idle")
 	add_to_group("player")
 
 func get_move_input() -> Vector2:
@@ -71,14 +71,14 @@ func _physics_process(delta: float) -> void:
 	if direction.length_squared() > 0.01:
 		var target_yaw := atan2(-direction.x, -direction.z)
 		rotation.y = lerp_angle(rotation.y, target_yaw, minf(1.0, delta * 12.0))
-		models.play_animation(animation_player, "sprint" if speed > walk_speed else "walk")
+		models.play_human_animation(model, "sprint" if speed > walk_speed else "walk")
 		_step_timer -= delta
 		if _step_timer <= 0.0:
 			_step_timer = 0.42 if speed > walk_speed else 0.58
 			if has_node("/root/Main/AudioManager"):
 				get_node("/root/Main/AudioManager").play_footstep()
 	else:
-		models.play_animation(animation_player, "idle")
+		models.play_human_animation(model, "idle")
 
 func enter_vehicle(vehicle: Node3D) -> void:
 	current_vehicle = vehicle
@@ -97,7 +97,7 @@ func leave_vehicle(vehicle: Node3D) -> void:
 		model.visible = true
 	set_physics_process(true)
 	collision_layer = 2
-	models.play_animation(animation_player, "idle")
+	models.play_human_animation(model, "idle")
 
 func get_drive_input() -> Vector2:
 	if current_vehicle == null:

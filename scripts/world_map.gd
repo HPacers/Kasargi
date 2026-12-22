@@ -183,10 +183,12 @@ func _draw() -> void:
 			points.append(map_point(Vector3(point.x, 0.0, point.y)))
 		draw_colored_polygon(points, Color(0.025, 0.25, 0.43, 1.0))
 	for road in CityMapData.get_roads():
-		var a: Vector2 = road["a"]
-		var b: Vector2 = road["b"]
-		draw_line(map_point(Vector3(a.x, 0.0, a.y)), map_point(Vector3(b.x, 0.0, b.y)), Color(0.12, 0.15, 0.18), maxf(2.0, float(road["width"]) * zoom + 3.0), true)
-		draw_line(map_point(Vector3(a.x, 0.0, a.y)), map_point(Vector3(b.x, 0.0, b.y)), Color(0.48, 0.55, 0.60), maxf(1.0, float(road["width"]) * zoom), true)
+		var points: Array = road.get("points", [])
+		for i in range(points.size() - 1):
+			var a: Vector2 = points[i]
+			var b: Vector2 = points[i + 1]
+			draw_line(map_point(Vector3(a.x, 0.0, a.y)), map_point(Vector3(b.x, 0.0, b.y)), Color(0.12, 0.15, 0.18), maxf(2.0, float(road["width"]) * zoom + 3.0), true)
+			draw_line(map_point(Vector3(a.x, 0.0, a.y)), map_point(Vector3(b.x, 0.0, b.y)), Color(0.48, 0.55, 0.60), maxf(1.0, float(road["width"]) * zoom), true)
 	for entry in CityMapData.get_labels():
 		var point: Vector2 = entry["position"]
 		var color := Color(0.55, 0.78, 1.0) if entry["kind"] == "water" else Color(0.88, 0.93, 1.0)

@@ -27,11 +27,12 @@ func _ready() -> void:
 	collision_mask = 1
 	var shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
-	box.size = Vector3(1.7, 1.5, 4.8)
+	var realistic_car := model_path.contains("Realistic Car Pack")
+	box.size = Vector3(2.0, 1.4, 5.0) if realistic_car else Vector3(1.7, 1.5, 4.8)
 	shape.shape = box
 	shape.position = Vector3(0.0, 0.85, 0.0)
 	add_child(shape)
-	model = models.instantiate(model_path, self, Vector3.ZERO, 2.0, PI)
+	model = models.instantiate(model_path, self, Vector3.ZERO, 1.2 if realistic_car else 2.0, PI)
 	if model != null:
 		wheels = models.find_nodes_with_name(model, "wheel")
 	add_to_group("vehicle")

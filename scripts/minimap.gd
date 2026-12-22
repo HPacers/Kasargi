@@ -32,9 +32,11 @@ func _draw() -> void:
 			points.append(map_point(Vector3(point.x, 0.0, point.y)))
 		draw_colored_polygon(points, Color(0.025, 0.24, 0.42, 1.0))
 	for road in CityMapData.get_roads():
-		var a: Vector2 = road["a"]
-		var b: Vector2 = road["b"]
-		draw_line(map_point(Vector3(a.x, 0.0, a.y)), map_point(Vector3(b.x, 0.0, b.y)), Color(0.42, 0.49, 0.54, 0.9), maxf(1.0, float(road["width"]) * scale_value), true)
+		var points: Array = road.get("points", [])
+		for i in range(points.size() - 1):
+			var a: Vector2 = points[i]
+			var b: Vector2 = points[i + 1]
+			draw_line(map_point(Vector3(a.x, 0.0, a.y)), map_point(Vector3(b.x, 0.0, b.y)), Color(0.42, 0.49, 0.54, 0.9), maxf(1.0, float(road["width"]) * scale_value), true)
 	if world != null:
 		for location_id in ["park", "market", "station", "business"]:
 			if world.landmarks.has(location_id):

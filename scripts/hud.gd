@@ -38,6 +38,8 @@ var volume_slider: HSlider
 var full_map: Control
 var full_map_open := false
 var paused := false
+var setting_controls: Dictionary = {}
+var setting_option_values: Dictionary = {}
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -130,21 +132,29 @@ func build_controls() -> void:
 		if player != null:
 			player.touch_input = value
 	)
-	interaction_button = make_button("Действие", root, Vector2.ZERO, Vector2(230.0, 54.0), func() -> void:
+	interaction_button = make_button("Действие", root, Vector2.ZERO, Vector2(260.0, 66.0), func() -> void:
 		if main != null:
 			main.interact()
 	)
-	run_button = make_button("Бег", root, Vector2.ZERO, Vector2(108.0, 50.0), noop)
+	run_button = make_button("Бег", root, Vector2.ZERO, Vector2(124.0, 62.0), noop)
 	run_button.toggle_mode = true
 	run_button.toggled.connect(func(value: bool) -> void:
-		if player != null:
+		if player != null and bool(GameState.settings.get("toggle_run", true)):
 			player.touch_sprint = value
 	)
-	vehicle_button = make_button("Авто", root, Vector2.ZERO, Vector2(108.0, 50.0), func() -> void:
+	run_button.button_down.connect(func() -> void:
+		if player != null and not bool(GameState.settings.get("toggle_run", true)):
+			player.touch_sprint = true
+	)
+	run_button.button_up.connect(func() -> void:
+		if player != null and not bool(GameState.settings.get("toggle_run", true)):
+			player.touch_sprint = false
+	)
+	vehicle_button = make_button("Авто", root, Vector2.ZERO, Vector2(124.0, 62.0), func() -> void:
 		if main != null:
 			main.toggle_vehicle()
 	)
-	pause_button = make_button("Пауза", root, Vector2.ZERO, Vector2(230.0, 44.0), toggle_pause)
+	pause_button = make_button("Пауза", root, Vector2.ZERO, Vector2(260.0, 54.0), toggle_pause)
 
 func build_dialogue() -> void:
 	dialogue_panel = PanelContainer.new()
@@ -202,40 +212,130 @@ func build_pause_menu() -> void:
 	settings_panel.add_theme_stylebox_override("panel", panel_style())
 	settings_panel.visible = false
 	pause_overlay.add_child(settings_panel)
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	settings_panel.add_child(scroll)
 	var settings_box := VBoxContainer.new()
-	settings_panel.add_child(settings_box)
-	make_label("Настройки", settings_box, 24)
-	make_label("Качество графики", settings_box, 16)
-	quality_option = OptionButton.new()
-	quality_option.add_item("Низкое", 0)
-	quality_option.add_item("Среднее", 1)
-	quality_option.add_item("Высокое", 2)
-	quality_option.item_selected.connect(change_quality)
-	settings_box.add_child(quality_option)
-	make_label("Чувствительность камеры", settings_box, 16)
-	sensitivity_slider = HSlider.new()
-	sensitivity_slider.min_value = 0.2
-	sensitivity_slider.max_value = 3.0
-	sensitivity_slider.step = 0.1
-	sensitivity_slider.value_changed.connect(func(value: float) -> void: GameState.set_camera_sensitivity(value))
-	settings_box.add_child(sensitivity_slider)
-	make_label("Громкость", settings_box, 16)
-	volume_slider = HSlider.new()
-	volume_slider.min_value = 0.0
-	volume_slider.max_value = 1.0
-	volume_slider.step = 0.05
-	volume_slider.value_changed.connect(func(value: float) -> void:
-		GameState.set_volume(value)
-		if main != null and main.has_node("AudioManager"):
-			main.get_node("AudioManager").apply_volume()
+	settings_box.custom_minimum_size = Vector2(560.0, 0.0)
+	scroll.add_child(settings_box)
+	make_label("Настройки игры", settings_box, 24)
+	add_setting_option("Графика", "quality", ["Низкое", "Среднее", "Высокое"], ["low", "medium", "high"], settings_box)
+	add_setting_option("NPC", "npc_density", ["Мало", "Средне", "Много", "Все"], ["low", "medium", "high", "full"], settings_box)
+	add_setting_option("Транспорт", "traffic_density", ["Мало", "Средне", "Много", "Все"], ["low", "medium", "high", "full"], settings_box)
+	add_setting_slider("Чувствительность камеры", "camera_sensitivity", 0.2, 3.0, 0.1, settings_box)
+	add_setting_slider("Дистанция камеры", "camera_distance", 4.0, 12.0, 0.5, settings_box)
+	add_setting_slider("Чувствительность джойстика", "joystick_sensitivity", 0.5, 2.0, 0.1, settings_box)
+	add_setting_slider("Размер интерфейса", "hud_scale", 0.85, 1.5, 0.05, settings_box)
+	add_setting_slider("Общая громкость", "volume", 0.0, 1.0, 0.05, settings_box)
+	add_setting_slider("Музыка", "music_volume", 0.0, 1.0, 0.05, settings_box)
+	add_setting_slider("Городской фон", "ambient_volume", 0.0, 1.0, 0.05, settings_box)
+	add_setting_slider("Эффекты", "effects_volume", 0.0, 1.0, 0.05, settings_box)
+	add_setting_slider("Скорость времени суток", "time_speed", 0.0, 3.0, 0.1, settings_box)
+	add_setting_check("Инвертировать камеру по X", "invert_camera_x", settings_box)
+	add_setting_check("Инвертировать камеру по Y", "invert_camera_y", settings_box)
+	add_setting_check("Бег переключателем", "toggle_run", settings_box)
+	add_setting_check("Показывать мини-карту", "minimap_enabled", settings_box)
+	add_setting_check("Показывать маркеры заданий", "quest_markers", settings_box)
+	add_setting_check("Тени", "shadows", settings_box)
+	add_setting_check("Туман", "fog", settings_box)
+	add_setting_check("Ambient Occlusion", "ssao", settings_box)
+	add_setting_check("Вертикальная синхронизация", "vsync", settings_box)
+	var reset_button := Button.new()
+	reset_button.text = "Сбросить настройки"
+	reset_button.custom_minimum_size = Vector2(400.0, 50.0)
+	reset_button.pressed.connect(func() -> void:
+		GameState.reset_settings()
+		refresh_setting_controls()
+		apply_settings_changes()
 	)
-	settings_box.add_child(volume_slider)
+	style_button(reset_button)
+	settings_box.add_child(reset_button)
 	var back_button := Button.new()
 	back_button.text = "Назад"
-	back_button.custom_minimum_size = Vector2(400.0, 44.0)
+	back_button.custom_minimum_size = Vector2(400.0, 50.0)
 	back_button.pressed.connect(show_settings)
 	style_button(back_button)
 	settings_box.add_child(back_button)
+
+func add_setting_option(label_text: String, key: String, labels: Array, values: Array, parent: Node) -> void:
+	var row := HBoxContainer.new()
+	var label := make_label(label_text, row, 16)
+	label.custom_minimum_size = Vector2(280.0, 0.0)
+	var option := OptionButton.new()
+	for i in range(labels.size()):
+		option.add_item(str(labels[i]), i)
+	option.item_selected.connect(setting_option_selected.bind(key, values))
+	row.add_child(option)
+	parent.add_child(row)
+	setting_controls[key] = option
+	setting_option_values[key] = values
+	if key == "quality":
+		quality_option = option
+
+func add_setting_slider(label_text: String, key: String, minimum: float, maximum: float, step: float, parent: Node) -> void:
+	var row := HBoxContainer.new()
+	var label := make_label(label_text, row, 16)
+	label.custom_minimum_size = Vector2(280.0, 0.0)
+	var slider := HSlider.new()
+	slider.min_value = minimum
+	slider.max_value = maximum
+	slider.step = step
+	slider.custom_minimum_size = Vector2(240.0, 0.0)
+	slider.value_changed.connect(setting_slider_changed.bind(key))
+	row.add_child(slider)
+	parent.add_child(row)
+	setting_controls[key] = slider
+	if key == "camera_sensitivity":
+		sensitivity_slider = slider
+	elif key == "volume":
+		volume_slider = slider
+
+func add_setting_check(label_text: String, key: String, parent: Node) -> void:
+	var check := CheckBox.new()
+	check.text = label_text
+	check.add_theme_font_size_override("font_size", 16)
+	check.toggled.connect(setting_check_changed.bind(key))
+	parent.add_child(check)
+	setting_controls[key] = check
+
+func setting_option_selected(index: int, key: String, values: Array) -> void:
+	GameState.set_setting(key, values[index])
+	apply_settings_changes()
+
+func setting_slider_changed(value: float, key: String) -> void:
+	GameState.set_setting(key, value)
+	apply_settings_changes()
+
+func setting_check_changed(value: bool, key: String) -> void:
+	GameState.set_setting(key, value)
+	apply_settings_changes()
+
+func apply_settings_changes() -> void:
+	if main != null and main.has_method("apply_settings"):
+		main.apply_settings()
+	if main != null and main.has_node("AudioManager"):
+		main.get_node("AudioManager").apply_volume()
+	layout_controls()
+
+func refresh_setting_controls() -> void:
+	for key in setting_controls:
+		var control: Control = setting_controls[key]
+		var value: Variant = GameState.settings.get(key)
+		if control is OptionButton:
+			var values: Array = setting_option_values[key]
+			control.select(maxi(0, values.find(value)))
+		elif control is CheckBox:
+			control.set_pressed_no_signal(bool(value))
+		elif control is Range:
+			control.set_value_no_signal(float(value))
+
+func apply_run_mode() -> void:
+	if run_button == null or player == null:
+		return
+	var toggle := bool(GameState.settings.get("toggle_run", true))
+	run_button.toggle_mode = toggle
+	if not toggle:
+		player.touch_sprint = false
 
 func build_full_map() -> void:
 	full_map = WorldMap.new()
@@ -249,27 +349,38 @@ func layout_controls() -> void:
 	var viewport := root.size
 	if viewport.x <= 0.0 or viewport.y <= 0.0:
 		return
+	var ui_scale := float(GameState.settings.get("hud_scale", 1.15))
 	var quest_width := minf(420.0, viewport.x * 0.38)
 	quest_panel.position = Vector2(20.0, 20.0)
 	quest_panel.size = Vector2(quest_width, 154.0)
 	var map_size := clampf(minf(viewport.x, viewport.y) * 0.25, 150.0, 220.0)
 	minimap.size = Vector2(map_size, map_size)
 	minimap.position = Vector2(viewport.x - map_size - 20.0, 20.0)
-	var joystick_size := clampf(viewport.y * 0.24, 130.0, 180.0)
+	var joystick_size := clampf(viewport.y * 0.27, 160.0, 210.0)
 	joystick.size = Vector2(joystick_size, joystick_size)
 	joystick.position = Vector2(24.0, viewport.y - joystick_size - 24.0)
-	interaction_button.position = Vector2(viewport.x - 254.0, viewport.y - 190.0)
-	run_button.position = Vector2(viewport.x - 254.0, viewport.y - 128.0)
-	vehicle_button.position = Vector2(viewport.x - 132.0, viewport.y - 128.0)
-	pause_button.position = Vector2(viewport.x - 254.0, viewport.y - 66.0)
+	var action_width := 260.0 * ui_scale
+	var action_height := 66.0 * ui_scale
+	var small_width := 124.0 * ui_scale
+	var small_height := 62.0 * ui_scale
+	var pause_height := 54.0 * ui_scale
+	var right_x := viewport.x - action_width - 24.0
+	interaction_button.position = Vector2(right_x, viewport.y - action_height - small_height - pause_height - 44.0)
+	interaction_button.size = Vector2(action_width, action_height)
+	run_button.position = Vector2(right_x, interaction_button.position.y + action_height + 8.0)
+	run_button.size = Vector2(small_width, small_height)
+	vehicle_button.position = Vector2(right_x + small_width + 8.0, run_button.position.y)
+	vehicle_button.size = Vector2(small_width, small_height)
+	pause_button.position = Vector2(right_x, viewport.y - pause_height - 24.0)
+	pause_button.size = Vector2(action_width, pause_height)
 	var dialogue_width := minf(760.0, viewport.x - 360.0)
 	dialogue_panel.size = Vector2(dialogue_width, 176.0)
 	dialogue_panel.position = Vector2((viewport.x - dialogue_width) * 0.5, viewport.y - 200.0)
 	notice_label.size = Vector2(minf(620.0, viewport.x - 80.0), 64.0)
 	notice_label.position = Vector2((viewport.x - notice_label.size.x) * 0.5, 190.0)
-	pause_panel.size = Vector2(460.0, 480.0)
+	pause_panel.size = Vector2(500.0, 520.0)
 	pause_panel.position = (viewport - pause_panel.size) * 0.5
-	settings_panel.size = Vector2(460.0, 420.0)
+	settings_panel.size = Vector2(minf(620.0, viewport.x - 40.0), minf(600.0, viewport.y - 40.0))
 	settings_panel.position = (viewport - settings_panel.size) * 0.5
 
 func setup(main_ref: Node, player_ref: Node3D, world_ref: Node3D, quest_ref: Node, camera_ref: Node3D) -> void:
@@ -286,9 +397,9 @@ func setup(main_ref: Node, player_ref: Node3D, world_ref: Node3D, quest_ref: Nod
 	quest_manager.dialogue_requested.connect(show_dialogue)
 	quest_manager.notice_requested.connect(show_notice)
 	quest_manager.side_quest_changed.connect(refresh_quest)
-	quality_option.select(maxi(0, ["low", "medium", "high"].find(str(GameState.settings.get("quality", "medium")))))
-	sensitivity_slider.value = float(GameState.settings.get("camera_sensitivity", 1.0))
-	volume_slider.value = float(GameState.settings.get("volume", 0.8))
+	refresh_setting_controls()
+	apply_run_mode()
+	minimap.visible = bool(GameState.settings.get("minimap_enabled", true))
 	refresh_quest()
 
 func refresh_quest() -> void:

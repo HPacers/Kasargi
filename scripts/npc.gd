@@ -29,10 +29,14 @@ func _ready() -> void:
 	shape.shape = capsule
 	shape.position = Vector3(0.0, 0.9, 0.0)
 	add_child(shape)
-	model = models.instantiate(model_path, self, Vector3.ZERO, 1.0, PI)
+	var female := model_path.contains("Female")
+	var hair_file := "Hair_Long.gltf" if female else "Hair_SimpleParted.gltf"
+	if display_name.length() % 2 == 0:
+		hair_file = "Hair_Buns.gltf" if female else "Hair_Beard.gltf"
+	model = models.instantiate_human(model_path, self, Vector3.ZERO, 1.0, PI, female, hair_file)
 	if model != null:
-		animation_player = models.setup_human_animation(model)
-		models.play_animation(animation_player, "idle")
+		animation_player = models.find_animation_player(model)
+		models.play_human_animation(model, "idle")
 	add_to_group("npc")
 
 func _physics_process(delta: float) -> void:
@@ -42,15 +46,15 @@ func _physics_process(delta: float) -> void:
 		return
 	var distance_to_player := global_position.distance_to(player.global_position)
 	if distance_to_player > 55.0:
-		models.play_animation(animation_player, "idle")
+		models.play_human_animation(model, "idle")
 		return
 	if distance_to_player < 3.2:
 		var look_direction := player.global_position - global_position
 		rotation.y = atan2(-look_direction.x, -look_direction.z)
-		models.play_animation(animation_player, "idle")
+		models.play_human_animation(model, "idle")
 		return
 	if stationary or patrol_points.is_empty():
-		models.play_animation(animation_player, "idle")
+		models.play_human_animation(model, "idle")
 		return
 	var destination := patrol_points[patrol_index]
 	var direction := destination - global_position
@@ -64,7 +68,7 @@ func _physics_process(delta: float) -> void:
 	velocity.y = -0.2 if is_on_floor() else velocity.y - 9.8 * delta
 	move_and_slide()
 	rotation.y = lerp_angle(rotation.y, atan2(-direction.x, -direction.z), minf(1.0, delta * 8.0))
-	models.play_animation(animation_player, "walk")
+	models.play_human_animation(model, "walk")
 
 func get_interaction_name() -> String:
 	return display_name

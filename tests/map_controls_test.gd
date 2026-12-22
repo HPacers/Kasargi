@@ -22,7 +22,7 @@ func run() -> void:
 	check_condition(is_equal_approx(main.player.model.rotation.y, PI) and is_equal_approx(main.aina.model.rotation.y, PI), "human models face the movement direction")
 	check_condition(int(ProjectSettings.get_setting("display/window/handheld/orientation", 1)) == 0, "Android orientation is landscape")
 	check_condition(str(ProjectSettings.get_setting("display/window/stretch/aspect", "")) == "expand", "stretch aspect expands without letterboxing")
-	check_condition(CityMapData.get_water_polygons().size() == 2, "two reference-inspired water bodies exist")
+	check_condition(CityMapData.get_water_polygons().size() >= 2, "reference-inspired water bodies exist")
 	var wide_roads := true
 	for road in CityMapData.get_roads():
 		wide_roads = wide_roads and float(road["width"]) >= 10.0
@@ -65,7 +65,7 @@ func run() -> void:
 	var vehicles := get_nodes_in_group("vehicle")
 	if vehicles.size() > 0:
 		var vehicle = vehicles[0]
-		vehicle.global_position = Vector3(-20, 0, -60)
+		vehicle.global_position = Vector3(1, 0, -65)
 		vehicle.rotation.y = 0.0
 		vehicle.enter(main.player)
 		var start_position: Vector3 = vehicle.global_position

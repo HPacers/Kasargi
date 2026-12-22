@@ -17,6 +17,10 @@ func _ready() -> void:
 	engine_player = make_player("res://assets/audio/engine.wav", -16.0)
 	quest_player = make_player("res://assets/audio/quest.wav", -10.0)
 	interaction_player = make_player("res://assets/audio/interaction.wav", -14.0)
+	ambient.bus = "Ambient"
+	music.bus = "Music"
+	for player in [footstep_player, engine_player, quest_player, interaction_player]:
+		player.bus = "Effects"
 	if audio_enabled:
 		ambient.play()
 		music.play()
@@ -44,8 +48,13 @@ func _process(_delta: float) -> void:
 		engine_player.stop()
 
 func apply_volume() -> void:
-	var volume := float(GameState.settings.get("volume", 0.8))
-	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(volume, 0.001)))
+	var master := float(GameState.settings.get("volume", 0.8))
+	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(master, 0.001)))
+	for entry in [["Music", "music_volume"], ["Ambient", "ambient_volume"], ["Effects", "effects_volume"]]:
+		var bus_index := AudioServer.get_bus_index(str(entry[0]))
+		if bus_index >= 0:
+			var value := float(GameState.settings.get(str(entry[1]), 0.8))
+			AudioServer.set_bus_volume_db(bus_index, linear_to_db(maxf(value, 0.001)))
 
 func play_footstep() -> void:
 	if audio_enabled and footstep_player != null:

@@ -40,7 +40,8 @@ func _gui_input(event: InputEvent) -> void:
 
 func apply_relative_drag(relative: Vector2) -> void:
 	knob_offset = (knob_offset + relative).limit_length(radius - 30.0)
-	vector_changed.emit(knob_offset / (radius - 30.0))
+	var sensitivity := float(GameState.settings.get("joystick_sensitivity", 1.0))
+	vector_changed.emit((knob_offset / (radius - 30.0) * sensitivity).limit_length(1.0))
 	queue_redraw()
 
 func release_joystick() -> void:

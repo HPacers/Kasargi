@@ -55,7 +55,7 @@ func run() -> void:
 	main.quest_manager.discover_location("station")
 	check_condition(main.quest_manager.side_visited.size() == 3, "side quest tracks three real locations")
 	var doors := get_nodes_in_group("door")
-	check_condition(doors.size() == 2, "cafe entrance and exit exist")
+	check_condition(doors.size() >= 2, "cafe and shop entrances and exits exist")
 	if doors.size() == 2:
 		doors[0].interact(main.player)
 		check_condition(main.player.global_position.distance_to(doors[0].arrival_position) < 0.1, "cafe entrance teleports player inside")

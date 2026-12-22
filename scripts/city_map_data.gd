@@ -1,61 +1,78 @@
 extends RefCounted
 
-const MAP_SIZE := 320.0
-const MIN_COORDINATE := -160.0
-const MAX_COORDINATE := 160.0
+const DATA_PATH := "res://assets/data/kasargi_map.json"
+const MAP_SIZE := 480.0
+const MIN_COORDINATE := -240.0
+const MAX_COORDINATE := 240.0
+
+static var _data: Dictionary = {}
+
+static func get_data() -> Dictionary:
+	if not _data.is_empty():
+		return _data
+	var file := FileAccess.open(DATA_PATH, FileAccess.READ)
+	if file == null:
+		push_error("Missing city map data: " + DATA_PATH)
+		return {}
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	if parsed is Dictionary:
+		_data = parsed
+	return _data
 
 static func get_water_polygons() -> Array:
-	return [
-		PackedVector2Array([
-			Vector2(-20, -160), Vector2(160, -160), Vector2(160, -105),
-			Vector2(120, -92), Vector2(85, -102), Vector2(50, -88), Vector2(15, -105),
-		]),
-		PackedVector2Array([
-			Vector2(75, -80), Vector2(110, -92), Vector2(160, -60), Vector2(160, 95),
-			Vector2(125, 115), Vector2(105, 90), Vector2(92, 50), Vector2(108, 15),
-			Vector2(88, -12), Vector2(102, -42),
-		]),
-	]
+	var result: Array = []
+	for polygon in get_data().get("water", []):
+		var points := PackedVector2Array()
+		for point in polygon:
+			points.append(Vector2(float(point[0]), float(point[1])))
+		result.append(points)
+	return result
 
 static func get_roads() -> Array:
-	return [
-		{"name": "Западная", "a": Vector2(-120, -140), "b": Vector2(-120, 145), "width": 10.0},
-		{"name": "Рыночная", "a": Vector2(-75, -140), "b": Vector2(-75, 145), "width": 12.0},
-		{"name": "Сиреневая", "a": Vector2(-20, -90), "b": Vector2(-20, 145), "width": 14.0},
-		{"name": "Центральная", "a": Vector2(35, -90), "b": Vector2(35, 145), "width": 12.0},
-		{"name": "Набережная", "a": Vector2(75, -45), "b": Vector2(75, 105), "width": 10.0},
-		{"name": "Северная", "a": Vector2(-150, -90), "b": Vector2(35, -90), "width": 14.0},
-		{"name": "Рыночная площадь", "a": Vector2(-150, -45), "b": Vector2(75, -45), "width": 12.0},
-		{"name": "Центральная площадь", "a": Vector2(-150, 5), "b": Vector2(75, 5), "width": 14.0},
-		{"name": "Южная", "a": Vector2(-150, 55), "b": Vector2(75, 55), "width": 12.0},
-		{"name": "Кладбищенская", "a": Vector2(-150, 105), "b": Vector2(60, 105), "width": 10.0},
-		{"name": "Окраина", "a": Vector2(-150, 145), "b": Vector2(35, 145), "width": 10.0},
-		{"name": "76К-007", "a": Vector2(-150, 125), "b": Vector2(75, 55), "width": 12.0},
-	]
+	var result: Array = []
+	for road in get_data().get("roads", []):
+		var copy: Dictionary = road.duplicate()
+		var points: Array[Vector2] = []
+		for point in road.get("points", []):
+			points.append(Vector2(float(point[0]), float(point[1])))
+		copy["points"] = points
+		result.append(copy)
+	return result
 
 static func get_labels() -> Array:
-	return [
-		{"text": "Золотые Ключи", "position": Vector2(-98, -68), "kind": "district"},
-		{"text": "Новые Касарги", "position": Vector2(8, -68), "kind": "district"},
-		{"text": "Lenden", "position": Vector2(55, 30), "kind": "district"},
-		{"text": "Касарги", "position": Vector2(-45, 30), "kind": "district"},
-		{"text": "Кладбище", "position": Vector2(-98, 125), "kind": "district"},
-		{"text": "Промзона", "position": Vector2(-75, -120), "kind": "district"},
-		{"text": "Южные кварталы", "position": Vector2(-45, 125), "kind": "district"},
-		{"text": "оз. Курги", "position": Vector2(55, -125), "kind": "water"},
-		{"text": "оз. Касарги", "position": Vector2(125, 20), "kind": "water"},
-		{"text": "Северная", "position": Vector2(-55, -90), "kind": "road"},
-		{"text": "Сиреневая", "position": Vector2(-20, 30), "kind": "road"},
-		{"text": "76К-007", "position": Vector2(-45, 100), "kind": "road"},
-	]
+	var result: Array = []
+	for entry in get_data().get("labels", []):
+		var copy: Dictionary = entry.duplicate()
+		var point: Array = entry.get("position", [0.0, 0.0])
+		copy["position"] = Vector2(float(point[0]), float(point[1]))
+		result.append(copy)
+	return result
 
 static func get_landmarks() -> Dictionary:
-	return {
-		"player_spawn": Vector3(-47.5, 0.2, -50.0),
-		"park": Vector3(-47.5, 0.0, -67.5),
-		"market": Vector3(-97.5, 0.0, -67.5),
-		"station": Vector3(-97.5, 0.0, -20.0),
-		"business": Vector3(7.5, 0.0, -67.5),
-		"lenden": Vector3(55.0, 0.0, 30.0),
-		"cemetery": Vector3(-98.0, 0.0, 125.0),
-	}
+	var result: Dictionary = {}
+	for key in get_data().get("landmarks", {}):
+		var point: Array = get_data()["landmarks"][key]
+		result[key] = Vector3(float(point[0]), 0.0, float(point[1]))
+	var park: Vector3 = result.get("park", Vector3(-15, 0, -45))
+	var market: Vector3 = result.get("market", Vector3(-105, 0, -25))
+	result["player_spawn"] = park + Vector3(0.0, 0.2, 18.0)
+	result["market_seller"] = market + Vector3(0.0, 0.0, 8.0)
+	var station: Vector3 = result.get("station", Vector3(25, 0, -145))
+	result["station_driver"] = station + Vector3(8.0, 0.0, 0.0)
+	result["cafe_inside"] = Vector3(0.0, 0.0, 300.0)
+	result["cafe_outside"] = market + Vector3(12.0, 0.0, 15.0)
+	return result
+
+static func get_buildings() -> Array:
+	var result: Array = []
+	for building in get_data().get("buildings", []):
+		var copy: Dictionary = building.duplicate()
+		var position: Array = building.get("position", [0.0, 0.0])
+		var dimensions: Array = building.get("size", [6.0, 6.0])
+		copy["position"] = Vector2(float(position[0]), float(position[1]))
+		copy["size"] = Vector2(float(dimensions[0]), float(dimensions[1]))
+		result.append(copy)
+	return result
+
+static func get_attribution() -> String:
+	return str(get_data().get("attribution", "OpenStreetMap contributors"))

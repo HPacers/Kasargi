@@ -11,6 +11,7 @@ const AudioManager = preload("res://scripts/audio_manager.gd")
 const Door = preload("res://scripts/door.gd")
 const QuestMarker = preload("res://scripts/quest_marker.gd")
 const CARS := "res://assets/kenney/car-kit/Models/GLB format/"
+const QCARS := "res://assets/quaternius/Realistic Car Pack/"
 const CHARACTERS := "res://assets/quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/"
 
 var world: Node3D
@@ -22,6 +23,8 @@ var audio: Node
 var aina: Node3D
 var seller: Node3D
 var driver: Node3D
+var shopkeeper: Node3D
+var villa_owner: Node3D
 var nearest_interactable: Node3D
 var last_save_succeeded := false
 var last_load_succeeded := false
@@ -57,12 +60,16 @@ func _ready() -> void:
 	add_child(audio)
 	spawn_npcs()
 	spawn_vehicles()
-	spawn_door("Войти в кафе «Ташкент»", world.landmarks.get("cafe_outside", Vector3(-85.5, 0.0, -49.5)), world.landmarks.get("cafe_inside", Vector3(0.0, 0.2, 190.0)) + Vector3(0.0, 0.2, 8.0))
-	spawn_door("Выйти из кафе", world.landmarks.get("cafe_inside", Vector3(0.0, 0.0, 190.0)) + Vector3(0.0, 0.0, -8.0), world.landmarks.get("cafe_outside", Vector3(-85.5, 0.2, -49.5)))
+	for interior in world.interiors:
+		var inside: Vector3 = interior["inside"]
+		var outside: Vector3 = interior["outside"]
+		var interior_name := str(interior["name"])
+		spawn_door("Войти: " + interior_name, outside, inside + Vector3(0.0, 0.2, 8.0))
+		spawn_door("Выйти: " + interior_name, inside + Vector3(0.0, 0.0, -8.0), outside)
 	quest_manager = QuestManager.new()
 	quest_manager.name = "QuestManager"
 	add_child(quest_manager)
-	quest_manager.setup(player, {"aina": aina, "seller": seller, "driver": driver})
+	quest_manager.setup(player, {"aina": aina, "seller": seller, "driver": driver, "electronics": shopkeeper, "villa": villa_owner}, world.landmarks)
 	quest_marker = QuestMarker.new()
 	quest_marker.name = "QuestMarker"
 	add_child(quest_marker)
@@ -75,19 +82,25 @@ func _ready() -> void:
 	apply_settings()
 
 func spawn_npcs() -> void:
-	var park: Vector3 = world.landmarks.get("park", Vector3(-47.5, 0.0, -67.5))
-	var market: Vector3 = world.landmarks.get("market", Vector3(-97.5, 0.0, -67.5))
-	var station: Vector3 = world.landmarks.get("station", Vector3(-97.5, 0.0, -20.0))
-	var business: Vector3 = world.landmarks.get("business", Vector3(7.5, 0.0, -67.5))
+	var park: Vector3 = world.landmarks.get("park", Vector3(-15, 0, -45))
+	var market: Vector3 = world.landmarks.get("market", Vector3(-105, 0, -25))
+	var station: Vector3 = world.landmarks.get("station", Vector3(25, 0, -145))
+	var business: Vector3 = world.landmarks.get("business", Vector3(15, 0, -105))
+	var south: Vector3 = world.landmarks.get("south_villas", Vector3(-80, 0, 110))
 	aina = spawn_npc("Айна", "aina", CHARACTERS + "Superhero_Female_FullBody.gltf", park + Vector3(0.0, 0.0, 8.0), [], true)
 	seller = spawn_npc("Продавец", "seller", CHARACTERS + "Superhero_Male_FullBody.gltf", world.landmarks.get("market_seller", market + Vector3(0, 0, 8)), [], true)
 	driver = spawn_npc("Водитель", "driver", CHARACTERS + "Superhero_Male_FullBody.gltf", world.landmarks.get("station_driver", station + Vector3(8, 0, 0)), [], true)
 	spawn_npc("Гульнара", "", CHARACTERS + "Superhero_Female_FullBody.gltf", park + Vector3(-15, 0, 15), [park + Vector3(-15, 0, 15), park + Vector3(15, 0, 15), park + Vector3(15, 0, -15), park + Vector3(-15, 0, -15)])
-	spawn_npc("Тимур", "", CHARACTERS + "Superhero_Male_FullBody.gltf", business + Vector3(20, 0, 20), [business + Vector3(20, 0, 20), business + Vector3(20, 0, -20), business + Vector3(-10, 0, -20), business + Vector3(-10, 0, 20)])
-	spawn_npc("Медина", "", CHARACTERS + "Superhero_Female_FullBody.gltf", Vector3(-55, 0, 62), [Vector3(-55, 0, 62), Vector3(-35, 0, 62), Vector3(-35, 0, 100), Vector3(-55, 0, 100)])
-	spawn_npc("Сапар", "", CHARACTERS + "Superhero_Male_FullBody.gltf", Vector3(45, 0, 62), [Vector3(45, 0, 62), Vector3(65, 0, 62), Vector3(65, 0, 100), Vector3(45, 0, 100)])
-	spawn_npc("Рассул", "", CHARACTERS + "Superhero_Male_FullBody.gltf", market + Vector3(-15, 0, 15), [market + Vector3(-15, 0, 15), market + Vector3(15, 0, 15), market + Vector3(15, 0, -15), market + Vector3(-15, 0, -15)])
+	spawn_npc("Тимур", "", CHARACTERS + "Superhero_Male_FullBody.gltf", business + Vector3(35, 0, 25), [business + Vector3(35, 0, 25), business + Vector3(35, 0, -25), business + Vector3(-35, 0, -25), business + Vector3(-35, 0, 25)])
+	spawn_npc("Медина", "", CHARACTERS + "Superhero_Female_FullBody.gltf", market + Vector3(-15, 0, 15), [market + Vector3(-15, 0, 15), market + Vector3(15, 0, 15), market + Vector3(15, 0, -15), market + Vector3(-15, 0, -15)])
+	spawn_npc("Сапар", "", CHARACTERS + "Superhero_Male_FullBody.gltf", station + Vector3(-15, 0, 12), [station + Vector3(-15, 0, 12), station + Vector3(15, 0, 12), station + Vector3(15, 0, -12), station + Vector3(-15, 0, -12)])
+	spawn_npc("Рассул", "", CHARACTERS + "Superhero_Male_FullBody.gltf", south + Vector3(-30, 0, -20), [south + Vector3(-30, 0, -20), south + Vector3(30, 0, -20), south + Vector3(30, 0, 15), south + Vector3(-30, 0, 15)])
 	spawn_npc("Вера", "", CHARACTERS + "Superhero_Female_FullBody.gltf", station + Vector3(-15, 0, 12), [], true)
+	spawn_npc("Алина", "", CHARACTERS + "Superhero_Female_FullBody.gltf", Vector3(1, 0, -65), [Vector3(1, 0, -65), Vector3(-7, 0, -86), Vector3(0, 0, -111), Vector3(40, 0, -216)])
+	spawn_npc("Даниил", "", CHARACTERS + "Superhero_Male_FullBody.gltf", Vector3(72, 0, -16), [Vector3(72, 0, -16), Vector3(8, 0, 68), Vector3(-6, 0, 78), Vector3(-75, 0, 118)])
+	spawn_npc("Марина", "", CHARACTERS + "Superhero_Female_FullBody.gltf", Vector3(58, 0, -25), [Vector3(58, 0, -25), Vector3(39, 0, -19), Vector3(23, 0, -4), Vector3(-4, 0, 28), Vector3(-24, 0, 43)])
+	shopkeeper = spawn_npc("Продавец «Электрожизни»", "electronics", CHARACTERS + "Superhero_Male_FullBody.gltf", world.landmarks.get("shop_electro", Vector3(-30, 0, -75)) + Vector3(0, 0, 6), [], true)
+	villa_owner = spawn_npc("Хозяин виллы", "villa", CHARACTERS + "Superhero_Male_FullBody.gltf", south + Vector3(0, 0, 25), [], true)
 
 func spawn_npc(npc_name: String, quest_id: String, path: String, position_value: Vector3, points: Array[Vector3] = [], stationary: bool = false) -> Node3D:
 	var npc := NPC_SCENE.instantiate() as CharacterBody3D
@@ -98,12 +111,20 @@ func spawn_npc(npc_name: String, quest_id: String, path: String, position_value:
 	return npc
 
 func spawn_vehicles() -> void:
-	spawn_vehicle("Седан", CARS + "sedan.glb", Vector3(-20.0, 0.0, -60.0), [], false)
-	var taxi_route: Array[Vector3] = [Vector3(-75, 0, -90), Vector3(-75, 0, 145), Vector3(-120, 0, 145), Vector3(-120, 0, -90)]
-	spawn_vehicle("Такси", CARS + "taxi.glb", Vector3(-75.0, 0.0, -60.0), taxi_route, true)
-	var delivery_route: Array[Vector3] = [Vector3(35, 0, 145), Vector3(35, 0, -90), Vector3(-20, 0, -90), Vector3(-20, 0, 145)]
-	spawn_vehicle("Доставка", CARS + "delivery.glb", Vector3(35.0, 0.0, 60.0), delivery_route, true)
-	spawn_vehicle("Грузовик", CARS + "truck.glb", Vector3(-75.0, 0.0, -20.0), [], false)
+	spawn_vehicle("Седан", QCARS + "NormalCar1.fbx", Vector3(23.0, 0.0, -4.0), [], false)
+	var taxi_route: Array[Vector3] = [Vector3(1, 0, -65), Vector3(-7, 0, -86), Vector3(0, 0, -111), Vector3(40, 0, -216), Vector3(0, 0, -111), Vector3(-7, 0, -86)]
+	spawn_vehicle("Такси", QCARS + "Taxi.fbx", Vector3(1.0, 0.0, -65.0), taxi_route, true)
+	var delivery_route: Array[Vector3] = [Vector3(58, 0, -25), Vector3(39, 0, -19), Vector3(23, 0, -4), Vector3(-4, 0, 28), Vector3(-24, 0, 43), Vector3(-4, 0, 28), Vector3(23, 0, -4)]
+	spawn_vehicle("Доставка", QCARS + "NormalCar2.fbx", Vector3(58.0, 0.0, -25.0), delivery_route, true)
+	var suv_route: Array[Vector3] = [Vector3(72, 0, -16), Vector3(8, 0, 68), Vector3(-6, 0, 78), Vector3(-75, 0, 118), Vector3(-6, 0, 78), Vector3(8, 0, 68)]
+	spawn_vehicle("SUV", QCARS + "SUV.fbx", Vector3(72.0, 0.0, -16.0), suv_route, true)
+	spawn_vehicle("Спорткар", QCARS + "SportsCar.fbx", Vector3(-4.0, 0.0, 28.0), [], false)
+	spawn_vehicle("Люкс", CARS + "suv-luxury.glb", Vector3(-80.0, 0.0, 110.0), [], false)
+	var police_route: Array[Vector3] = [Vector3(5, 0, -53), Vector3(0, 0, -42), Vector3(-7, 0, -32), Vector3(-30, 0, -8), Vector3(-42, 0, 4), Vector3(-30, 0, -8), Vector3(-7, 0, -32)]
+	spawn_vehicle("Полиция", QCARS + "Cop.fbx", Vector3(5.0, 0.0, -53.0), police_route, true)
+	spawn_vehicle("Скорая", CARS + "ambulance.glb", Vector3(-28.0, 0.0, -82.0), [], false)
+	spawn_vehicle("Пожарная", CARS + "firetruck.glb", Vector3(25.0, 0.0, -145.0), [], false)
+	spawn_vehicle("Грузовик", CARS + "truck.glb", Vector3(0.0, 0.0, -111.0), taxi_route, true)
 
 func spawn_door(interaction_name: String, position_value: Vector3, arrival: Vector3) -> Node3D:
 	var door := Door.new()
@@ -160,10 +181,9 @@ func _process(delta: float) -> void:
 	if player == null or camera_rig == null:
 		return
 	player.camera_yaw = camera_rig.yaw
-	var quest_target: Node3D = quest_manager.get_target()
-	quest_marker.visible = quest_target != null
-	if quest_target != null:
-		quest_marker.position = quest_target.global_position + Vector3(0.0, 3.2, 0.0)
+	quest_marker.visible = quest_manager.has_quest_marker() and bool(GameState.settings.get("quest_markers", true))
+	if quest_marker.visible:
+		quest_marker.position = quest_manager.get_target_position() + Vector3(0.0, 3.2, 0.0)
 	if player.current_vehicle != null and is_instance_valid(player.current_vehicle):
 		camera_rig.target = player.current_vehicle
 	else:
@@ -176,10 +196,10 @@ func _process(delta: float) -> void:
 	location_timer -= delta
 	if location_timer <= 0.0:
 		location_timer = 0.5
-		for location_id in ["park", "market", "station"]:
+		for location_id in quest_manager.get_location_ids():
 			if world.landmarks.has(location_id) and player.global_position.distance_to(world.landmarks[location_id]) < 14.0:
 				quest_manager.discover_location(location_id)
-	day_time = fmod(day_time + delta * 0.0008, 1.0)
+	day_time = fmod(day_time + delta * 0.0008 * float(GameState.settings.get("time_speed", 1.0)), 1.0)
 	var sun_height := sin(day_time * TAU)
 	sun.rotation.y = day_time * TAU
 	sun.light_energy = clampf(0.15 + sun_height * 0.95, 0.08, 1.15)
@@ -208,7 +228,7 @@ func find_nearest_interactable() -> Node3D:
 	var best_distance := 4.0
 	for group_name in ["npc", "vehicle", "door"]:
 		for node in get_tree().get_nodes_in_group(group_name):
-			if not node is Node3D or not node.has_method("can_interact") or not node.can_interact():
+			if not node is Node3D or not node.visible or not node.has_method("can_interact") or not node.can_interact():
 				continue
 			var distance := player.global_position.distance_to(node.global_position)
 			if distance < best_distance:
@@ -275,21 +295,50 @@ func load_game() -> void:
 	if player.current_vehicle != null:
 		player.current_vehicle.exit_vehicle()
 	GameState.apply_save(data)
-	quest_manager.current_index = clampi(GameState.quest_index, 0, quest_manager.quest_definitions.size())
+	apply_settings()
+	quest_manager.apply_saved_state()
 	var position_data: Variant = data.get("position", [])
 	if position_data is Array and position_data.size() == 3:
 		player.global_position = Vector3(float(position_data[0]), float(position_data[1]), float(position_data[2]))
 	quest_manager.quest_changed.emit()
+
+func density_ratio(value: String) -> float:
+	return {"low": 0.35, "medium": 0.65, "high": 0.85, "full": 1.0}.get(value, 1.0)
+
+func apply_density(group_name: String, ratio: float) -> void:
+	var nodes := get_tree().get_nodes_in_group(group_name)
+	var visible_count := int(ceil(nodes.size() * ratio))
+	for i in range(nodes.size()):
+		var node := nodes[i]
+		var enabled := i < visible_count
+		if group_name == "npc" and not str(node.get_meta("quest_id", "")).is_empty():
+			enabled = true
+		if group_name == "vehicle" and i < 2:
+			enabled = true
+		if node is Node3D:
+			node.visible = enabled
+		if node is Node:
+			node.set_physics_process(enabled)
 
 func apply_settings() -> void:
 	var quality := str(GameState.settings.get("quality", "medium"))
 	if world != null:
 		world.set_quality(quality)
 	if sun != null:
-		sun.shadow_enabled = quality != "low"
+		sun.shadow_enabled = bool(GameState.settings.get("shadows", true)) and quality != "low"
 		sun.directional_shadow_max_distance = {"low": 45.0, "medium": 110.0, "high": 180.0}.get(quality, 110.0)
 	if scene_environment != null:
-		scene_environment.ssao_enabled = quality != "low" and RenderingServer.get_current_rendering_method() == "forward_plus"
+		scene_environment.ssao_enabled = bool(GameState.settings.get("ssao", true)) and quality != "low" and RenderingServer.get_current_rendering_method() == "forward_plus"
+		scene_environment.fog_enabled = bool(GameState.settings.get("fog", true))
 		scene_environment.fog_density = {"low": 0.002, "medium": 0.006, "high": 0.010}.get(quality, 0.006)
 	if audio != null:
 		audio.apply_volume()
+	apply_density("npc", density_ratio(str(GameState.settings.get("npc_density", "full"))))
+	apply_density("vehicle", density_ratio(str(GameState.settings.get("traffic_density", "full"))))
+	if hud != null:
+		hud.refresh_setting_controls()
+		hud.minimap.visible = bool(GameState.settings.get("minimap_enabled", true))
+		hud.apply_run_mode()
+		hud.layout_controls()
+	if DisplayServer.get_name() != "headless":
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if bool(GameState.settings.get("vsync", true)) else DisplayServer.VSYNC_DISABLED)

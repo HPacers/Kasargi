@@ -12,7 +12,7 @@ func _ready() -> void:
 	camera.name = "Camera3D"
 	camera.fov = 65.0
 	camera.near = 0.08
-	camera.far = 350.0
+	camera.far = 650.0
 	add_child(camera)
 	camera.current = true
 
@@ -26,10 +26,13 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func rotate_view(delta: Vector2) -> void:
 	var sensitivity := float(GameState.settings.get("camera_sensitivity", 1.0))
-	yaw -= delta.x * sensitivity
-	pitch = clampf(pitch + delta.y * sensitivity, -0.12, 0.85)
+	var horizontal := delta.x * (-1.0 if bool(GameState.settings.get("invert_camera_x", false)) else 1.0)
+	var vertical := delta.y * (-1.0 if bool(GameState.settings.get("invert_camera_y", false)) else 1.0)
+	yaw -= horizontal * sensitivity
+	pitch = clampf(pitch + vertical * sensitivity, -0.12, 0.85)
 
 func _process(_delta: float) -> void:
+	distance = clampf(float(GameState.settings.get("camera_distance", 7.5)), 4.0, 12.0)
 	if camera == null:
 		return
 	if target == null or not is_instance_valid(target):
