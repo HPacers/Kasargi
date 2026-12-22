@@ -1,14 +1,17 @@
 extends StaticBody3D
 
 const ModelLibrary = preload("res://scripts/model_library.gd")
+const MaterialLibrary = preload("res://scripts/material_library.gd")
 
 var model_path := ""
 var model_scale := Vector3.ONE
 var native_size := Vector3.ONE
 var collision_size := Vector3.ONE
 var layout_id := ""
+var variant := "house_a"
 var footprint: Array[Vector2] = []
 var models := ModelLibrary.new()
+var material_library := MaterialLibrary.new()
 var model: Node3D
 var culled := false
 
@@ -22,6 +25,7 @@ func configure(path: String, scale_value: float, size: Vector3, yaw: float = 0.0
 func configure_original(record: Dictionary) -> void:
 	model_path = str(record.get("asset", ""))
 	layout_id = str(record.get("id", ""))
+	variant = str(record.get("variant", "house_a"))
 	native_size = record.get("native_size", Vector3.ONE)
 	collision_size = record.get("collision_size", native_size)
 	var scale := Vector3.ONE
@@ -47,6 +51,7 @@ func _ready() -> void:
 	add_child(shape)
 	model = models.instantiate_scaled(model_path, self, Vector3.ZERO, model_scale)
 	if model != null:
+		material_library.apply_building(model, variant)
 		_prepare_parallax(model)
 	add_to_group("buildings")
 

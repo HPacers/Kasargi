@@ -72,15 +72,15 @@ func close_map() -> void:
 
 func reset_view() -> void:
 	view_center = Vector2.ZERO
-	zoom = clampf(minf(size.x, size.y) / CityMapData.MAP_SIZE * 0.92, 0.8, 4.0)
+	zoom = clampf(minf(size.x, size.y) / CityMapData.MAP_SIZE * 0.92, 0.12, 8.0)
 	queue_redraw()
 
 func recenter() -> void:
 	reset_view()
 	if player != null:
 		view_center = Vector2(player.global_position.x, player.global_position.z)
-		view_center.x = clampf(view_center.x, -80.0, 80.0)
-		view_center.y = clampf(view_center.y, -100.0, 100.0)
+		view_center.x = clampf(view_center.x, -1400.0, 1400.0)
+		view_center.y = clampf(view_center.y, -1400.0, 1400.0)
 		queue_redraw()
 
 func layout_buttons() -> void:
@@ -102,7 +102,7 @@ func zoom_by(factor: float) -> void:
 
 func zoom_at(screen_position: Vector2, factor: float) -> void:
 	var old_zoom := zoom
-	zoom = clampf(zoom * factor, 0.65, 7.0)
+	zoom = clampf(zoom * factor, 0.12, 8.0)
 	if is_equal_approx(old_zoom, zoom):
 		return
 	var offset := (screen_position - size * 0.5) / old_zoom
@@ -112,8 +112,8 @@ func zoom_at(screen_position: Vector2, factor: float) -> void:
 	queue_redraw()
 
 func clamp_view() -> void:
-	view_center.x = clampf(view_center.x, -170.0, 170.0)
-	view_center.y = clampf(view_center.y, -170.0, 170.0)
+	view_center.x = clampf(view_center.x, -1400.0, 1400.0)
+	view_center.y = clampf(view_center.y, -1400.0, 1400.0)
 
 func map_point(point: Vector3) -> Vector2:
 	return size * 0.5 + (Vector2(point.x, point.z) - view_center) * zoom
@@ -189,11 +189,19 @@ func _draw() -> void:
 			var b: Vector2 = points[i + 1]
 			draw_line(map_point(Vector3(a.x, 0.0, a.y)), map_point(Vector3(b.x, 0.0, b.y)), Color(0.12, 0.15, 0.18), maxf(2.0, float(road["width"]) * zoom + 3.0), true)
 			draw_line(map_point(Vector3(a.x, 0.0, a.y)), map_point(Vector3(b.x, 0.0, b.y)), Color(0.48, 0.55, 0.60), maxf(1.0, float(road["width"]) * zoom), true)
+	for tree in CityMapData.get_trees():
+		var tree_point: Vector2 = tree["position"]
+		var screen_point := map_point(Vector3(tree_point.x, 0.0, tree_point.y))
+		if Rect2(Vector2.ZERO, size).has_point(screen_point):
+			draw_circle(screen_point, clampf(float(tree.get("scale", 3.0)) * zoom * 0.35, 1.0, 5.0), Color(0.20, 0.48, 0.25, 0.85))
 	for entry in CityMapData.get_labels():
 		var point: Vector2 = entry["position"]
 		var color := Color(0.55, 0.78, 1.0) if entry["kind"] == "water" else Color(0.88, 0.93, 1.0)
 		var font_size := 20 if entry["kind"] == "district" else 15
 		draw_map_label(str(entry["text"]), map_point(Vector3(point.x, 0.0, point.y)), font_size, color)
+	for village in CityMapData.get_villages():
+		var village_point: Vector2 = village["center"]
+		draw_map_label(str(village["name"]), map_point(Vector3(village_point.x, 0.0, village_point.y)), 18, Color(0.95, 0.82, 0.48))
 	if world != null:
 		for location_id in ["park", "market", "station", "business", "lenden"]:
 			if world.landmarks.has(location_id):

@@ -2,9 +2,9 @@ extends RefCounted
 
 const DATA_PATH := "res://assets/data/kasargi_map.json"
 const LAYOUT_PATH := "res://assets/data/kasargi_layout.json"
-const MAP_SIZE := 480.0
-const MIN_COORDINATE := -240.0
-const MAX_COORDINATE := 240.0
+const MAP_SIZE := 3000.0
+const MIN_COORDINATE := -1500.0
+const MAX_COORDINATE := 1500.0
 
 static var _data: Dictionary = {}
 static var _layout: Dictionary = {}
@@ -46,7 +46,8 @@ static func _vector3_from_array(point: Array) -> Vector3:
 
 static func get_water_polygons() -> Array:
 	var result: Array = []
-	for polygon in get_data().get("water", []):
+	var polygons: Array = get_layout_data().get("water", []) if has_layout() else get_data().get("water", [])
+	for polygon in polygons:
 		result.append(_vector2_array(polygon))
 	return result
 
@@ -149,6 +150,25 @@ static func get_intersections() -> Array:
 		copy["position"] = Vector2(float(intersection["position"][0]), float(intersection["position"][1]))
 		result.append(copy)
 	return result
+
+static func get_trees() -> Array:
+	var result: Array = []
+	for tree in get_layout_data().get("trees", []):
+		var copy: Dictionary = tree.duplicate()
+		copy["position"] = Vector2(float(tree["position"][0]), float(tree["position"][1]))
+		result.append(copy)
+	return result
+
+static func get_villages() -> Array:
+	var result: Array = []
+	for village in get_layout_data().get("villages", []):
+		var copy: Dictionary = village.duplicate(true)
+		copy["center"] = Vector2(float(village["center"][0]), float(village["center"][1]))
+		result.append(copy)
+	return result
+
+static func get_region() -> Dictionary:
+	return get_layout_data().get("region", {}).duplicate(true)
 
 static func get_attribution() -> String:
 	return str(get_data().get("attribution", "OpenStreetMap contributors"))

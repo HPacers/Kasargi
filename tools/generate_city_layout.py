@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_PATH = ROOT / "assets/data/kasargi_map.json"
 MANIFEST_PATH = ROOT / "assets/kasargi-original/manifest.json"
-OUTPUT_PATH = ROOT / "assets/data/kasargi_layout.json"
+OUTPUT_PATH = ROOT / "assets/data/kasargi_core_layout.json"
 
 MAP_MIN = -226.0
 MAP_MAX = 226.0
@@ -463,23 +463,21 @@ def make_record(road_index, road, at_distance, side, variant, scale, source, tag
 def generic_template(source, center):
     variant = source.get("variant", "house")
     if center[1] > 55.0:
-        variant = "villa" if source.get("id", 0) % 3 else "house_b"
+        variant = ["villa", "cottage", "house_c", "house_b"][int(source.get("id", 0)) % 4]
     elif center[1] < -80.0 and abs(center[0]) < 75.0:
-        if source.get("id", 0) % 7 == 0:
-            variant = "tower"
-        elif source.get("id", 0) % 3 != 0:
-            variant = "apartment"
-        else:
-            variant = "house_b"
+        central_variants = ["panel_a", "panel_b", "panel_c", "house_d", "apartment"]
+        variant = central_variants[int(source.get("id", 0)) % len(central_variants)]
     elif source.get("levels", 1) >= 3 and source.get("id", 0) % 3 == 0:
-        variant = "apartment"
+        variant = "house_d" if int(source.get("id", 0)) % 2 else "apartment"
     elif variant == "house":
-        variant = "house_a" if source.get("id", 0) % 2 else "house_b"
+        variant = ["house_a", "house_b", "house_c", "cottage"][int(source.get("id", 0)) % 4]
     if variant not in ASSETS:
         variant = "house_a"
     scale = clamp(0.78 + (int(source.get("area", 60)) % 17) * 0.025 + (int(source.get("levels", 1)) % 3) * 0.04, 0.78, 1.18)
     if variant == "tower":
         scale = clamp(scale, 0.72, 1.0)
+    if variant.startswith("panel"):
+        scale = clamp(scale, 0.72, 0.95)
     return variant, scale
 
 
@@ -641,9 +639,9 @@ def main():
         ("cafe", "shop", (-93.0, -10.0), 0.9),
         ("station", "apartment", (25.0, -145.0), 0.9),
         ("gas_station", "shop", (-28.0, -82.0), 0.9),
-        ("central_tower_a", "tower", (-12.0, -118.0), 0.85),
-        ("central_tower_b", "tower", (38.0, -118.0), 0.85),
-        ("central_apartment", "apartment", (15.0, -82.0), 0.95),
+        ("central_tower_a", "panel_a", (-12.0, -118.0), 0.85),
+        ("central_tower_b", "panel_b", (38.0, -118.0), 0.85),
+        ("central_apartment", "panel_c", (15.0, -82.0), 0.85),
         ("south_villa_a", "villa", (-110.0, 90.0), 1.0),
         ("south_villa_b", "villa", (-80.0, 110.0), 1.0),
         ("south_villa_c", "villa", (-50.0, 90.0), 1.0),

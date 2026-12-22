@@ -18,7 +18,7 @@
         7.0,
         9.0
       ],
-      "bytes": 144648
+      "bytes": 154728
     },
     {
       "name": "apartment",
@@ -38,7 +38,67 @@
         24.0,
         12.0
       ],
-      "bytes": 508636
+      "bytes": 544636
+    },
+    {
+      "name": "panel_a",
+      "file": "res://assets/kasargi-original/panel_a.glb",
+      "native_size": [
+        22.0,
+        30.0,
+        11.0
+      ],
+      "bytes": 870860
+    },
+    {
+      "name": "panel_b",
+      "file": "res://assets/kasargi-original/panel_b.glb",
+      "native_size": [
+        18.0,
+        27.0,
+        10.0
+      ],
+      "bytes": 723212
+    },
+    {
+      "name": "panel_c",
+      "file": "res://assets/kasargi-original/panel_c.glb",
+      "native_size": [
+        26.0,
+        33.0,
+        12.0
+      ],
+      "bytes": 955152
+    },
+    {
+      "name": "house_c",
+      "file": "res://assets/kasargi-original/house_c.glb",
+      "native_size": [
+        11.0,
+        8.5,
+        10.0
+      ],
+      "bytes": 205832
+    },
+    {
+      "name": "house_d",
+      "file": "res://assets/kasargi-original/house_d.glb",
+      "native_size": [
+        16.0,
+        9.0,
+        9.0
+      ],
+      "bytes": 240752
+    },
+    {
+      "name": "cottage",
+      "file": "res://assets/kasargi-original/cottage.glb",
+      "native_size": [
+        13.0,
+        5.5,
+        10.0
+      ],
+      "bytes": 71928
     },
     {
       "name": "villa",

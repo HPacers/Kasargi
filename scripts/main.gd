@@ -5,6 +5,7 @@ const NPC_SCENE = preload("res://scenes/npc.tscn")
 const VEHICLE_SCENE = preload("res://scenes/vehicle.tscn")
 const HUD_SCENE = preload("res://scenes/hud.tscn")
 const WorldBuilder = preload("res://scripts/world_builder.gd")
+const CityMapData = preload("res://scripts/city_map_data.gd")
 const QuestManager = preload("res://scripts/quest_manager.gd")
 const ThirdPersonCamera = preload("res://scripts/third_person_camera.gd")
 const AudioManager = preload("res://scripts/audio_manager.gd")
@@ -101,6 +102,9 @@ func spawn_npcs() -> void:
 	spawn_npc("Марина", "", CHARACTERS + "Superhero_Female_FullBody.gltf", Vector3(58, 0, -25), [Vector3(58, 0, -25), Vector3(39, 0, -19), Vector3(23, 0, -4), Vector3(-4, 0, 28), Vector3(-24, 0, 43)])
 	shopkeeper = spawn_npc("Продавец «Электрожизни»", "electronics", CHARACTERS + "Superhero_Male_FullBody.gltf", world.landmarks.get("shop_electro", Vector3(-30, 0, -75)) + Vector3(0, 0, 6), [], true)
 	villa_owner = spawn_npc("Хозяин виллы", "villa", CHARACTERS + "Superhero_Male_FullBody.gltf", south + Vector3(0, 0, 25), [], true)
+	for village in CityMapData.get_villages():
+		var center: Vector2 = village["center"]
+		spawn_npc("Житель " + str(village["name"]), "", CHARACTERS + "Superhero_Female_FullBody.gltf" if village["id"].hash() % 2 == 0 else CHARACTERS + "Superhero_Male_FullBody.gltf", Vector3(center.x, 0.0, center.y), [], false)
 
 func spawn_npc(npc_name: String, quest_id: String, path: String, position_value: Vector3, points: Array[Vector3] = [], stationary: bool = false) -> Node3D:
 	var npc := NPC_SCENE.instantiate() as CharacterBody3D
@@ -144,6 +148,16 @@ func spawn_vehicles() -> void:
 	spawn_vehicle("Скорая", CARS + "ambulance.glb", Vector3(-28.0, 0.0, -82.0), [], false)
 	spawn_vehicle("Пожарная", CARS + "firetruck.glb", Vector3(25.0, 0.0, -145.0), [], false)
 	spawn_vehicle("Грузовик", CARS + "truck.glb", Vector3(0.0, 0.0, -111.0), taxi_route, true)
+	spawn_vehicle("Хэтчбек", CARS + "hatchback-sports.glb", Vector3(35.0, 0.0, 5.0), [], false)
+	spawn_vehicle("Ван", CARS + "van.glb", Vector3(-45.0, 0.0, 20.0), [], false)
+	spawn_vehicle("Гоночный", CARS + "race.glb", Vector3(65.0, 0.0, -40.0), [], false)
+	spawn_vehicle("Спорткар 2", QCARS + "SportsCar2.fbx", Vector3(-20.0, 0.0, 35.0), [], false)
+	spawn_vehicle("Трактор", CARS + "tractor.glb", Vector3(-90.0, 0.0, 105.0), [], false)
+	var ring_route: Array[Vector3] = []
+	for index in range(0, 96, 4):
+		var angle := TAU * float(index) / 96.0
+		ring_route.append(Vector3(cos(angle) * 1000.0, 0.0, sin(angle) * 780.0))
+	spawn_vehicle("Кольцевое такси", QCARS + "NormalCar2.fbx", ring_route[0], ring_route, true)
 
 func spawn_door(interaction_name: String, position_value: Vector3, arrival: Vector3) -> Node3D:
 	var door := Door.new()
@@ -166,10 +180,10 @@ func setup_lighting() -> void:
 	environment.background_mode = Environment.BG_SKY
 	var sky := Sky.new()
 	sky_material = ProceduralSkyMaterial.new()
-	sky_material.sky_top_color = Color(0.18, 0.42, 0.72)
-	sky_material.sky_horizon_color = Color(0.72, 0.82, 0.90)
-	sky_material.ground_bottom_color = Color(0.18, 0.22, 0.16)
-	sky_material.ground_horizon_color = Color(0.62, 0.70, 0.62)
+	sky_material.sky_top_color = Color(0.12, 0.34, 0.68)
+	sky_material.sky_horizon_color = Color(0.68, 0.80, 0.92)
+	sky_material.ground_bottom_color = Color(0.12, 0.18, 0.12)
+	sky_material.ground_horizon_color = Color(0.52, 0.64, 0.54)
 	sky.sky_material = sky_material
 	environment.sky = sky
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
@@ -185,6 +199,13 @@ func setup_lighting() -> void:
 	environment.ssao_intensity = 1.4
 	environment.ssao_power = 2.0
 	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	environment.glow_enabled = true
+	environment.glow_intensity = 0.35
+	environment.glow_bloom = 0.05
+	environment.adjustment_enabled = true
+	environment.adjustment_brightness = 1.05
+	environment.adjustment_contrast = 1.08
+	environment.adjustment_saturation = 1.12
 	world_environment.environment = environment
 	add_child(world_environment)
 	sun = DirectionalLight3D.new()
@@ -193,7 +214,7 @@ func setup_lighting() -> void:
 	sun.light_color = Color(1.0, 0.91, 0.76)
 	sun.light_energy = 1.1
 	sun.shadow_enabled = true
-	sun.directional_shadow_max_distance = 110.0
+	sun.directional_shadow_max_distance = 220.0
 	add_child(sun)
 
 func _process(delta: float) -> void:
@@ -207,6 +228,7 @@ func _process(delta: float) -> void:
 		camera_rig.target = player.current_vehicle
 	else:
 		camera_rig.target = player
+	camera_rig.handle_target_changed()
 	audio.set_engine_active(player.current_vehicle != null)
 	interaction_timer -= delta
 	if interaction_timer <= 0.0:
@@ -233,6 +255,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			interact()
 		elif event.keycode == KEY_F:
 			toggle_vehicle()
+		elif event.keycode == KEY_C and camera_rig != null:
+			camera_rig.cycle_mode()
+			if hud != null:
+				hud.show_notice(camera_rig.get_mode_label())
 		elif event.keycode == KEY_F5:
 			save_game()
 		elif event.keycode == KEY_F9:
@@ -345,11 +371,11 @@ func apply_settings() -> void:
 		world.set_quality(quality)
 	if sun != null:
 		sun.shadow_enabled = bool(GameState.settings.get("shadows", true)) and quality != "low"
-		sun.directional_shadow_max_distance = {"low": 45.0, "medium": 110.0, "high": 180.0}.get(quality, 110.0)
+		sun.directional_shadow_max_distance = {"low": 70.0, "medium": 220.0, "high": 360.0}.get(quality, 220.0)
 	if scene_environment != null:
 		scene_environment.ssao_enabled = bool(GameState.settings.get("ssao", true)) and quality != "low" and RenderingServer.get_current_rendering_method() == "forward_plus"
 		scene_environment.fog_enabled = bool(GameState.settings.get("fog", true))
-		scene_environment.fog_density = {"low": 0.002, "medium": 0.006, "high": 0.010}.get(quality, 0.006)
+		scene_environment.fog_density = {"low": 0.0008, "medium": 0.0018, "high": 0.0030}.get(quality, 0.0018)
 	if audio != null:
 		audio.apply_volume()
 	apply_density("npc", density_ratio(str(GameState.settings.get("npc_density", "full"))))

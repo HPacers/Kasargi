@@ -49,6 +49,8 @@ func _physics_process(delta: float) -> void:
 	if player == null:
 		return
 	var distance_to_player := global_position.distance_to(player.global_position)
+	if model != null:
+		model.visible = distance_to_player < 140.0
 	if distance_to_player > 55.0:
 		models.play_human_animation(model, "idle")
 		return

@@ -37,6 +37,12 @@ func _draw() -> void:
 			var a: Vector2 = points[i]
 			var b: Vector2 = points[i + 1]
 			draw_line(map_point(Vector3(a.x, 0.0, a.y)), map_point(Vector3(b.x, 0.0, b.y)), Color(0.42, 0.49, 0.54, 0.9), maxf(1.0, float(road["width"]) * scale_value), true)
+	for tree in CityMapData.get_trees():
+		var tree_point: Vector2 = tree["position"]
+		draw_circle(map_point(Vector3(tree_point.x, 0.0, tree_point.y)), clampf(float(tree.get("scale", 3.0)) * scale_value * 0.45, 0.6, 2.5), Color(0.20, 0.48, 0.25, 0.85))
+	for village in CityMapData.get_villages():
+		var village_point: Vector2 = village["center"]
+		draw_circle(map_point(Vector3(village_point.x, 0.0, village_point.y)), 2.5, Color(0.95, 0.82, 0.48))
 	if world != null:
 		for location_id in ["park", "market", "station", "business"]:
 			if world.landmarks.has(location_id):

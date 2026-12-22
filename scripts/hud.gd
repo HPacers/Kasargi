@@ -21,6 +21,12 @@ var run_button: Button
 var interaction_button: Button
 var vehicle_button: Button
 var pause_button: Button
+var camera_button: Button
+var brake_button: Button
+var speedometer_panel: PanelContainer
+var speed_label: Label
+var gear_label: Label
+var vehicle_controls_active := false
 var dialogue_panel: PanelContainer
 var dialogue_speaker: Label
 var dialogue_text: Label
@@ -52,6 +58,7 @@ func _ready() -> void:
 	build_quest_panel()
 	build_minimap()
 	build_controls()
+	build_speedometer()
 	build_dialogue()
 	build_notice()
 	build_pause_menu()
@@ -132,29 +139,67 @@ func build_controls() -> void:
 		if player != null:
 			player.touch_input = value
 	)
-	interaction_button = make_button("Действие", root, Vector2.ZERO, Vector2(260.0, 66.0), func() -> void:
-		if main != null:
+	interaction_button = make_button("Действие", root, Vector2.ZERO, Vector2(240.0, 66.0), func() -> void:
+		if player != null and player.current_vehicle != null:
+			player.current_vehicle.toggle_lights()
+		elif main != null:
 			main.interact()
 	)
 	run_button = make_button("Бег", root, Vector2.ZERO, Vector2(124.0, 62.0), noop)
 	run_button.toggle_mode = true
 	run_button.toggled.connect(func(value: bool) -> void:
-		if player != null and bool(GameState.settings.get("toggle_run", true)):
+		if player != null and player.current_vehicle == null and bool(GameState.settings.get("toggle_run", true)):
 			player.touch_sprint = value
 	)
 	run_button.button_down.connect(func() -> void:
-		if player != null and not bool(GameState.settings.get("toggle_run", true)):
+		if player == null:
+			return
+		if player.current_vehicle != null:
+			player.touch_throttle = 1.0
+		elif not bool(GameState.settings.get("toggle_run", true)):
 			player.touch_sprint = true
 	)
 	run_button.button_up.connect(func() -> void:
-		if player != null and not bool(GameState.settings.get("toggle_run", true)):
+		if player == null:
+			return
+		if player.current_vehicle != null:
+			player.touch_throttle = 0.0
+		elif not bool(GameState.settings.get("toggle_run", true)):
 			player.touch_sprint = false
 	)
 	vehicle_button = make_button("Авто", root, Vector2.ZERO, Vector2(124.0, 62.0), func() -> void:
 		if main != null:
 			main.toggle_vehicle()
 	)
-	pause_button = make_button("Пауза", root, Vector2.ZERO, Vector2(260.0, 54.0), toggle_pause)
+	brake_button = make_button("Тормоз", root, Vector2.ZERO, Vector2(124.0, 62.0), noop)
+	brake_button.button_down.connect(func() -> void:
+		if player != null:
+			player.touch_brake = 1.0
+	)
+	brake_button.button_up.connect(func() -> void:
+		if player != null:
+			player.touch_brake = 0.0
+	)
+	camera_button = make_button("Камера", root, Vector2.ZERO, Vector2(124.0, 62.0), cycle_camera)
+	pause_button = make_button("Пауза", root, Vector2.ZERO, Vector2(240.0, 54.0), toggle_pause)
+
+func build_speedometer() -> void:
+	speedometer_panel = PanelContainer.new()
+	speedometer_panel.add_theme_stylebox_override("panel", panel_style())
+	speedometer_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	speedometer_panel.visible = false
+	root.add_child(speedometer_panel)
+	var box := HBoxContainer.new()
+	speedometer_panel.add_child(box)
+	speed_label = make_label("0 км/ч", box, 28)
+	speed_label.add_theme_color_override("font_color", Color(1.0, 0.82, 0.35))
+	gear_label = make_label("N", box, 18)
+
+func cycle_camera() -> void:
+	if camera_rig == null:
+		return
+	camera_rig.cycle_mode()
+	show_notice(camera_rig.get_mode_label())
 
 func build_dialogue() -> void:
 	dialogue_panel = PanelContainer.new()
@@ -222,8 +267,14 @@ func build_pause_menu() -> void:
 	add_setting_option("Графика", "quality", ["Низкое", "Среднее", "Высокое"], ["low", "medium", "high"], settings_box)
 	add_setting_option("NPC", "npc_density", ["Мало", "Средне", "Много", "Все"], ["low", "medium", "high", "full"], settings_box)
 	add_setting_option("Транспорт", "traffic_density", ["Мало", "Средне", "Много", "Все"], ["low", "medium", "high", "full"], settings_box)
+	add_setting_option("Расположение кнопок", "button_layout", ["Справа", "Слева", "По центру"], ["right", "left", "center"], settings_box)
+	add_setting_slider("Размер кнопок", "button_scale", 0.8, 1.8, 0.05, settings_box)
+	add_setting_slider("Прозрачность кнопок", "button_opacity", 0.35, 1.0, 0.05, settings_box)
+	add_setting_check("Показывать кнопку паузы", "show_pause_button", settings_box)
+	add_setting_check("Показывать кнопку камеры", "show_camera_button", settings_box)
+	add_setting_check("Показывать спидометр", "speedometer_enabled", settings_box)
 	add_setting_slider("Чувствительность камеры", "camera_sensitivity", 0.2, 3.0, 0.1, settings_box)
-	add_setting_slider("Дистанция камеры", "camera_distance", 4.0, 12.0, 0.5, settings_box)
+	add_setting_slider("Дистанция камеры", "camera_distance", 4.0, 16.0, 0.5, settings_box)
 	add_setting_slider("Чувствительность джойстика", "joystick_sensitivity", 0.5, 2.0, 0.1, settings_box)
 	add_setting_slider("Размер интерфейса", "hud_scale", 0.85, 1.5, 0.05, settings_box)
 	add_setting_slider("Общая громкость", "volume", 0.0, 1.0, 0.05, settings_box)
@@ -316,6 +367,7 @@ func apply_settings_changes() -> void:
 	if main != null and main.has_node("AudioManager"):
 		main.get_node("AudioManager").apply_volume()
 	layout_controls()
+	_update_control_context()
 
 func refresh_setting_controls() -> void:
 	for key in setting_controls:
@@ -359,20 +411,9 @@ func layout_controls() -> void:
 	var joystick_size := clampf(viewport.y * 0.27, 160.0, 210.0)
 	joystick.size = Vector2(joystick_size, joystick_size)
 	joystick.position = Vector2(24.0, viewport.y - joystick_size - 24.0)
-	var action_width := 260.0 * ui_scale
-	var action_height := 66.0 * ui_scale
-	var small_width := 124.0 * ui_scale
-	var small_height := 62.0 * ui_scale
-	var pause_height := 54.0 * ui_scale
-	var right_x := viewport.x - action_width - 24.0
-	interaction_button.position = Vector2(right_x, viewport.y - action_height - small_height - pause_height - 44.0)
-	interaction_button.size = Vector2(action_width, action_height)
-	run_button.position = Vector2(right_x, interaction_button.position.y + action_height + 8.0)
-	run_button.size = Vector2(small_width, small_height)
-	vehicle_button.position = Vector2(right_x + small_width + 8.0, run_button.position.y)
-	vehicle_button.size = Vector2(small_width, small_height)
-	pause_button.position = Vector2(right_x, viewport.y - pause_height - 24.0)
-	pause_button.size = Vector2(action_width, pause_height)
+	_layout_action_buttons(viewport, ui_scale)
+	speedometer_panel.size = Vector2(190.0, 72.0) * ui_scale
+	speedometer_panel.position = Vector2((viewport.x - speedometer_panel.size.x) * 0.5, viewport.y - 190.0 * ui_scale)
 	var dialogue_width := minf(760.0, viewport.x - 360.0)
 	dialogue_panel.size = Vector2(dialogue_width, 176.0)
 	dialogue_panel.position = Vector2((viewport.x - dialogue_width) * 0.5, viewport.y - 200.0)
@@ -382,6 +423,77 @@ func layout_controls() -> void:
 	pause_panel.position = (viewport - pause_panel.size) * 0.5
 	settings_panel.size = Vector2(minf(620.0, viewport.x - 40.0), minf(600.0, viewport.y - 40.0))
 	settings_panel.position = (viewport - settings_panel.size) * 0.5
+
+func _update_control_context() -> void:
+	if player == null:
+		return
+	var in_vehicle := player.current_vehicle != null
+	interaction_button.visible = not in_vehicle
+	brake_button.visible = in_vehicle
+	run_button.text = "Газ" if in_vehicle else "Бег"
+	vehicle_button.text = "Выйти" if in_vehicle else "Авто"
+	camera_button.visible = bool(GameState.settings.get("show_camera_button", true))
+	pause_button.visible = bool(GameState.settings.get("show_pause_button", true))
+	if in_vehicle:
+		run_button.toggle_mode = false
+		run_button.set_pressed_no_signal(false)
+	else:
+		apply_run_mode()
+	vehicle_controls_active = in_vehicle
+	_layout_action_buttons(root.size, float(GameState.settings.get("hud_scale", 1.15)))
+
+func _layout_action_buttons(viewport: Vector2, ui_scale: float) -> void:
+	if viewport.x <= 0.0 or viewport.y <= 0.0:
+		return
+	var button_scale := ui_scale * float(GameState.settings.get("button_scale", 1.0))
+	var opacity := float(GameState.settings.get("button_opacity", 0.92))
+	var all_buttons := [interaction_button, run_button, vehicle_button, brake_button, camera_button, pause_button]
+	for button in all_buttons:
+		button.modulate.a = opacity
+	var action_width := 240.0 * button_scale
+	var action_height := 66.0 * button_scale
+	var small_width := 124.0 * button_scale
+	var small_height := 62.0 * button_scale
+	var pause_height := 54.0 * button_scale
+	var cluster: Array[Button] = []
+	for button in all_buttons:
+		if button.visible:
+			cluster.append(button)
+	if cluster.is_empty():
+		return
+	var layout := str(GameState.settings.get("button_layout", "right"))
+	if layout == "center":
+		var total_width := 0.0
+		var maximum_height := 0.0
+		for button in cluster:
+			var width := action_width if button == interaction_button or button == pause_button else small_width
+			var height := action_height if button == interaction_button else (pause_height if button == pause_button else small_height)
+			button.size = Vector2(width, height)
+			total_width += width
+			maximum_height = maxf(maximum_height, height)
+		total_width += 8.0 * (cluster.size() - 1)
+		var center_scale := minf(1.0, (viewport.x - 48.0) / maxf(total_width, 1.0))
+		total_width *= center_scale
+		var x := (viewport.x - total_width) * 0.5
+		var y := viewport.y - maximum_height * center_scale - 28.0
+		for button in cluster:
+			button.size *= center_scale
+			button.position = Vector2(x, y)
+			x += button.size.x + 8.0 * center_scale
+		return
+	var cluster_height := 0.0
+	for button in cluster:
+		var height := action_height if button == interaction_button else (pause_height if button == pause_button else small_height)
+		button.size = Vector2(action_width, height)
+		cluster_height += height + 8.0
+	cluster_height -= 8.0
+	var vertical_scale := minf(1.0, (viewport.y - 100.0) / maxf(cluster_height, 1.0))
+	var x := viewport.x - action_width * vertical_scale - 32.0 if layout == "right" else 32.0
+	var y := maxf(80.0, (viewport.y - cluster_height * vertical_scale) * 0.5)
+	for button in cluster:
+		button.size *= vertical_scale
+		button.position = Vector2(x, y)
+		y += button.size.y + 8.0 * vertical_scale
 
 func setup(main_ref: Node, player_ref: Node3D, world_ref: Node3D, quest_ref: Node, camera_ref: Node3D) -> void:
 	main = main_ref
@@ -399,6 +511,7 @@ func setup(main_ref: Node, player_ref: Node3D, world_ref: Node3D, quest_ref: Nod
 	quest_manager.side_quest_changed.connect(refresh_quest)
 	refresh_setting_controls()
 	apply_run_mode()
+	_update_control_context()
 	minimap.visible = bool(GameState.settings.get("minimap_enabled", true))
 	refresh_quest()
 
@@ -411,6 +524,15 @@ func refresh_quest() -> void:
 	side_quest_label.text = quest_manager.get_side_quest_text()
 
 func _process(delta: float) -> void:
+	if player != null:
+		var in_vehicle := player.current_vehicle != null
+		if in_vehicle != vehicle_controls_active:
+			_update_control_context()
+		if speedometer_panel != null:
+			speedometer_panel.visible = in_vehicle and bool(GameState.settings.get("speedometer_enabled", true))
+			if in_vehicle and player.current_vehicle != null:
+				speed_label.text = "%.0f км/ч" % player.current_vehicle.get_speed_kmh()
+				gear_label.text = "R" if player.current_vehicle.speed < -0.2 else ("D" if player.current_vehicle.speed > 0.2 else "N")
 	if notice_timer > 0.0:
 		notice_timer -= delta
 		if notice_timer <= 0.0:
