@@ -9,6 +9,7 @@ const QuestManager = preload("res://scripts/quest_manager.gd")
 const ThirdPersonCamera = preload("res://scripts/third_person_camera.gd")
 const AudioManager = preload("res://scripts/audio_manager.gd")
 const Door = preload("res://scripts/door.gd")
+const QuestMarker = preload("res://scripts/quest_marker.gd")
 const CARS := "res://assets/kenney/car-kit/Models/GLB format/"
 const CHARACTERS := "res://assets/kenney/mini-skate/Models/GLB format/"
 
@@ -29,6 +30,8 @@ var location_timer := 0.0
 var day_time := 0.28
 var sun: DirectionalLight3D
 var sky_material: ProceduralSkyMaterial
+var scene_environment: Environment
+var quest_marker: Node3D
 
 func _ready() -> void:
 	world = WorldBuilder.new()
@@ -37,6 +40,14 @@ func _ready() -> void:
 	player = PLAYER_SCENE.instantiate() as CharacterBody3D
 	player.position = Vector3(0.0, 0.2, 12.0)
 	add_child(player)
+	if GameState.continue_requested:
+		var saved_data := GameState.read_save()
+		if not saved_data.is_empty():
+			GameState.apply_save(saved_data)
+			var saved_position: Variant = saved_data.get("position", [])
+			if saved_position is Array and saved_position.size() == 3:
+				player.position = Vector3(float(saved_position[0]), float(saved_position[1]), float(saved_position[2]))
+		GameState.continue_requested = false
 	camera_rig = ThirdPersonCamera.new()
 	camera_rig.name = "CameraRig"
 	add_child(camera_rig)
@@ -52,6 +63,9 @@ func _ready() -> void:
 	quest_manager.name = "QuestManager"
 	add_child(quest_manager)
 	quest_manager.setup(player, {"aina": aina, "seller": seller, "driver": driver})
+	quest_marker = QuestMarker.new()
+	quest_marker.name = "QuestMarker"
+	add_child(quest_marker)
 	hud = HUD_SCENE.instantiate() as CanvasLayer
 	hud.name = "HUD"
 	add_child(hud)
@@ -102,6 +116,7 @@ func spawn_vehicle(vehicle_name: String, path: String, position_value: Vector3, 
 func setup_lighting() -> void:
 	var world_environment := WorldEnvironment.new()
 	var environment := Environment.new()
+	scene_environment = environment
 	environment.background_mode = Environment.BG_SKY
 	var sky := Sky.new()
 	sky_material = ProceduralSkyMaterial.new()
@@ -113,6 +128,16 @@ func setup_lighting() -> void:
 	environment.sky = sky
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	environment.ambient_light_energy = 0.55
+	environment.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	environment.fog_enabled = true
+	environment.fog_light_color = Color(0.62, 0.72, 0.82)
+	environment.fog_light_energy = 0.45
+	environment.fog_density = 0.006
+	environment.fog_sky_affect = 0.15
+	environment.ssao_enabled = RenderingServer.get_current_rendering_method() == "forward_plus"
+	environment.ssao_radius = 1.0
+	environment.ssao_intensity = 1.4
+	environment.ssao_power = 2.0
 	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	world_environment.environment = environment
 	add_child(world_environment)
@@ -129,6 +154,10 @@ func _process(delta: float) -> void:
 	if player == null or camera_rig == null:
 		return
 	player.camera_yaw = camera_rig.yaw
+	var quest_target: Node3D = quest_manager.get_target()
+	quest_marker.visible = quest_target != null
+	if quest_target != null:
+		quest_marker.position = quest_target.global_position + Vector3(0.0, 3.2, 0.0)
 	if player.current_vehicle != null and is_instance_valid(player.current_vehicle):
 		camera_rig.target = player.current_vehicle
 	else:
@@ -247,7 +276,14 @@ func load_game() -> void:
 	quest_manager.quest_changed.emit()
 
 func apply_settings() -> void:
+	var quality := str(GameState.settings.get("quality", "medium"))
 	if world != null:
-		world.set_quality(str(GameState.settings.get("quality", "medium")))
+		world.set_quality(quality)
+	if sun != null:
+		sun.shadow_enabled = quality != "low"
+		sun.directional_shadow_max_distance = {"low": 45.0, "medium": 110.0, "high": 180.0}.get(quality, 110.0)
+	if scene_environment != null:
+		scene_environment.ssao_enabled = quality != "low" and RenderingServer.get_current_rendering_method() == "forward_plus"
+		scene_environment.fog_density = {"low": 0.002, "medium": 0.006, "high": 0.010}.get(quality, 0.006)
 	if audio != null:
 		audio.apply_volume()

@@ -12,6 +12,7 @@ var settings: Dictionary = {
 }
 var quest_index: int = 0
 var play_time: float = 0.0
+var continue_requested := false
 
 func _ready() -> void:
 	load_settings()

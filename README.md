@@ -4,7 +4,7 @@ Godot 4.5.1 project for the KASARGI open-world mobile game.
 
 ## Current status
 
-This repository contains a playable vertical slice, not a finished AAA game. It includes a generated 3D city with multiple districts, CC0 low-poly models, an animated player, patrolling NPCs, player and AI vehicles, a quest chain, a side quest, dialogue, a cafe interior, touch controls, a minimap, settings, save/load, synthesized audio and Android export configuration.
+This repository contains a playable vertical slice, not a finished AAA game. It includes a main menu with New Game/Continue, a generated 3D city with multiple districts and reusable building scenes, CC0 low-poly models, an animated player, patrolling NPCs, player and AI vehicles, a quest chain with world-space markers, a side quest, dialogue, a cafe interior, touch controls, a minimap, settings, save/load, synthesized audio, fog/reflections and Android export configuration.
 
 The visual style is stylized low-poly. Photorealistic AAA art, a full campaign, production-scale optimization and device-tested performance are not claimed.
 
@@ -26,7 +26,7 @@ Touch controls are provided by the on-screen joystick and buttons. Camera rotati
 
 ## Project structure
 
-- `scenes/`: main, player, NPC, vehicle and HUD scenes
+- `scenes/`: main menu, main, player, NPC, vehicle, building and HUD scenes
 - `scripts/`: world generation, player, camera, NPCs, vehicles, quests, UI, audio and settings
 - `assets/kenney/`: CC0 models and original license files
 - `assets/audio/`: original synthesized audio cues
@@ -39,9 +39,10 @@ Touch controls are provided by the on-screen joystick and buttons. Camera rotati
 ```bash
 godot --headless --path . --editor --quit
 godot --headless --path . --script res://tests/smoke_test.gd
+godot --headless --path . --script res://tests/continue_test.gd
 ```
 
-The smoke test checks world/player creation, movement, the complete Aina quest chain, save/load, the side quest, cafe entrance/exit and vehicle enter/exit/driving.
+The smoke test checks world/player creation, movement, the complete Aina quest chain, save/load, the side quest, cafe entrance/exit and vehicle enter/exit/driving. The continue test checks main-menu save detection and restoration of player position and quest progress.
 
 ## Android build
 

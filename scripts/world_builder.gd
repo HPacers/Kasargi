@@ -1,6 +1,7 @@
 extends Node3D
 
 const ModelLibrary = preload("res://scripts/model_library.gd")
+const BuildingScene = preload("res://scenes/building.tscn")
 const ROADS := "res://assets/kenney/city-kit-roads/Models/GLTF format/"
 const HOUSES := "res://assets/kenney/city-kit-suburban/Models/GLTF format/"
 const BUILDINGS := "res://assets/kenney/modular-buildings/Models/GLB format/"
@@ -45,9 +46,12 @@ func add_collision(position: Vector3, size: Vector3) -> void:
 	add_child(body)
 
 func add_building(path: String, position: Vector3, scale_value: float, collision_size: Vector3, yaw: float = 0.0) -> Node3D:
-	var instance := spawn_model(path, position, scale_value, yaw)
-	add_collision(position + Vector3(0.0, collision_size.y * 0.5, 0.0), collision_size)
-	return instance
+	var building := BuildingScene.instantiate()
+	building.configure(path, scale_value, collision_size, yaw)
+	building.position = position
+	add_child(building)
+	cullables.append(building)
+	return building
 
 func build_world() -> void:
 	build_ground()
