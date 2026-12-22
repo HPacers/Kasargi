@@ -104,8 +104,27 @@ func spawn_npcs() -> void:
 
 func spawn_npc(npc_name: String, quest_id: String, path: String, position_value: Vector3, points: Array[Vector3] = [], stationary: bool = false) -> Node3D:
 	var npc := NPC_SCENE.instantiate() as CharacterBody3D
-	npc.configure(npc_name, path, points, stationary)
-	npc.position = position_value
+	var network: RefCounted = world.pedestrian_network
+	var zone_id: String = str(network.nearest_zone_id(position_value))
+	match quest_id:
+		"aina":
+			zone_id = "park"
+		"seller":
+			zone_id = "market"
+		"driver":
+			zone_id = "station"
+		"electronics":
+			zone_id = "shop_electro"
+		"villa":
+			zone_id = "south_villas"
+	var safe_position: Vector3 = network.nearest_safe_point(position_value, zone_id)
+	var safe_points: Array[Vector3] = []
+	if not stationary:
+		safe_points = network.sanitize_route(points, zone_id)
+	npc.configure(npc_name, path, safe_points, stationary)
+	npc.position = safe_position
+	npc.zone_id = zone_id
+	npc.pedestrian_network = network
 	npc.set_meta("quest_id", quest_id)
 	add_child(npc)
 	return npc

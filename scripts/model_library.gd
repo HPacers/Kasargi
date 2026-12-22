@@ -52,6 +52,20 @@ func instantiate(path: String, parent: Node, position: Vector3 = Vector3.ZERO, s
 	parent.add_child(instance)
 	return instance
 
+func instantiate_scaled(path: String, parent: Node, position: Vector3 = Vector3.ZERO, scale_value: Vector3 = Vector3.ONE, yaw: float = 0.0) -> Node3D:
+	var packed := get_scene(path)
+	if packed == null:
+		push_warning("Missing model: " + path)
+		return null
+	var instance := packed.instantiate() as Node3D
+	if instance == null:
+		return null
+	instance.position = position
+	instance.scale = scale_value
+	instance.rotation.y = yaw
+	parent.add_child(instance)
+	return instance
+
 func apply_body_mask(node: Node) -> void:
 	if node is MeshInstance3D and "superhero" in node.name.to_lower():
 		var mesh_instance := node as MeshInstance3D

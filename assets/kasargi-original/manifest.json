@@ -1,0 +1,66 @@
+{
+  "assets": [
+    {
+      "name": "house_a",
+      "file": "res://assets/kasargi-original/house_a.glb",
+      "native_size": [
+        10.0,
+        6.0,
+        8.0
+      ],
+      "bytes": 139644
+    },
+    {
+      "name": "house_b",
+      "file": "res://assets/kasargi-original/house_b.glb",
+      "native_size": [
+        12.0,
+        7.0,
+        9.0
+      ],
+      "bytes": 144648
+    },
+    {
+      "name": "apartment",
+      "file": "res://assets/kasargi-original/apartment.glb",
+      "native_size": [
+        14.0,
+        12.0,
+        10.0
+      ],
+      "bytes": 292596
+    },
+    {
+      "name": "tower",
+      "file": "res://assets/kasargi-original/tower.glb",
+      "native_size": [
+        12.0,
+        24.0,
+        12.0
+      ],
+      "bytes": 508636
+    },
+    {
+      "name": "villa",
+      "file": "res://assets/kasargi-original/villa.glb",
+      "native_size": [
+        14.0,
+        5.0,
+        11.0
+      ],
+      "bytes": 71924
+    },
+    {
+      "name": "shop",
+      "file": "res://assets/kasargi-original/shop.glb",
+      "native_size": [
+        12.0,
+        5.0,
+        9.0
+      ],
+      "bytes": 81644
+    }
+  ],
+  "license": "Original procedural assets created for KASARGI; CC0 1.0",
+  "parallax": "Windows are recessed openings with transparent glass and geometric interior rooms behind them."
+}

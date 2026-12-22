@@ -12,6 +12,8 @@ var player: Node3D
 var models := ModelLibrary.new()
 var model: Node3D
 var animation_player: AnimationPlayer
+var pedestrian_network: RefCounted
+var zone_id := ""
 
 func configure(npc_name: String, path: String, points: Array[Vector3] = [], is_stationary: bool = false) -> void:
 	display_name = npc_name
@@ -38,6 +40,8 @@ func _ready() -> void:
 		animation_player = models.find_animation_player(model)
 		models.play_human_animation(model, "idle")
 	add_to_group("npc")
+	if pedestrian_network != null:
+		position = pedestrian_network.nearest_safe_point(position, zone_id)
 
 func _physics_process(delta: float) -> void:
 	if player == null or not is_instance_valid(player):
@@ -66,7 +70,19 @@ func _physics_process(delta: float) -> void:
 	velocity.x = direction.x * move_speed
 	velocity.z = direction.z * move_speed
 	velocity.y = -0.2 if is_on_floor() else velocity.y - 9.8 * delta
+	var previous_position := global_position
+	var proposed_position := global_position + Vector3(velocity.x * delta, 0.0, velocity.z * delta)
+	if pedestrian_network != null and not pedestrian_network.is_segment_safe(global_position, proposed_position, zone_id):
+		velocity = Vector3.ZERO
+		patrol_index = (patrol_index + 1) % patrol_points.size()
+		models.play_human_animation(model, "idle")
+		return
 	move_and_slide()
+	if pedestrian_network != null and not pedestrian_network.is_point_safe(global_position, zone_id):
+		global_position = previous_position
+		velocity = Vector3.ZERO
+		models.play_human_animation(model, "idle")
+		return
 	rotation.y = lerp_angle(rotation.y, atan2(-direction.x, -direction.z), minf(1.0, delta * 8.0))
 	models.play_human_animation(model, "walk")
 

@@ -2,6 +2,8 @@ extends Node3D
 
 const ModelLibrary = preload("res://scripts/model_library.gd")
 const CityMapData = preload("res://scripts/city_map_data.gd")
+const RoadGeometry = preload("res://scripts/road_geometry.gd")
+const PedestrianNetwork = preload("res://scripts/pedestrian_network.gd")
 const BuildingScene = preload("res://scenes/building.tscn")
 const ROADS := "res://assets/kenney/city-kit-roads/Models/GLTF format/"
 const HOUSES := "res://assets/kenney/city-kit-suburban/Models/GLTF format/"
@@ -16,6 +18,8 @@ var landmarks: Dictionary = {}
 var interiors: Array[Dictionary] = []
 var cull_timer := 0.0
 var quality_range := 200.0
+var pedestrian_network: RefCounted
+var special_buildings: Dictionary = {}
 
 func _ready() -> void:
 	build_world()
@@ -26,8 +30,13 @@ func _process(delta: float) -> void:
 		return
 	cull_timer = 0.35
 	for item in cullables:
-		if is_instance_valid(item):
-			item.visible = item.global_position.distance_to(player.global_position) < quality_range
+		if not is_instance_valid(item):
+			continue
+		var should_show := item.global_position.distance_to(player.global_position) < quality_range
+		if item.has_method("set_culled"):
+			item.set_culled(not should_show)
+		else:
+			item.visible = should_show
 
 func spawn_model(path: String, position: Vector3, scale_value: float = 1.0, yaw: float = 0.0, cull: bool = true) -> Node3D:
 	var instance := models.instantiate(path, self, position, scale_value, yaw)
@@ -56,6 +65,18 @@ func add_building(path: String, position: Vector3, scale_value: float, collision
 	cullables.append(building)
 	return building
 
+func add_original_building(record: Dictionary) -> Node3D:
+	var building := BuildingScene.instantiate()
+	building.configure_original(record)
+	var point: Vector2 = record["position"]
+	building.position = Vector3(point.x, 0.0, point.y)
+	add_child(building)
+	cullables.append(building)
+	var tag := str(record.get("tag", ""))
+	if not tag.is_empty():
+		special_buildings[tag] = record
+	return building
+
 func make_box(position: Vector3, dimensions: Vector3, color: Color) -> MeshInstance3D:
 	var mesh_instance := MeshInstance3D.new()
 	var box := BoxMesh.new()
@@ -72,11 +93,12 @@ func make_box(position: Vector3, dimensions: Vector3, color: Color) -> MeshInsta
 func build_world() -> void:
 	landmarks = CityMapData.get_landmarks()
 	interiors.clear()
+	special_buildings.clear()
+	pedestrian_network = PedestrianNetwork.new()
 	build_ground()
 	build_water()
 	build_roads()
-	build_osm_buildings()
-	build_central_district()
+	build_layout_buildings()
 	build_inner_shops()
 	build_south_district()
 	build_park()
@@ -133,108 +155,71 @@ func build_water() -> void:
 			var midpoint := (a + b) * 0.5
 			add_collision(Vector3(midpoint.x, 1.5, midpoint.y), Vector3(delta.length(), 3.0, 0.8), -atan2(delta.y, delta.x))
 
-func make_strip(a: Vector2, b: Vector2, width: float, height: float, color: Color) -> MeshInstance3D:
-	var direction := (b - a).normalized()
-	var side := Vector2(-direction.y, direction.x) * width * 0.5
-	var corners := [a + side, a - side, b - side, b + side]
-	var vertices := PackedVector3Array()
-	var normals := PackedVector3Array()
-	for corner in corners:
-		vertices.append(Vector3(corner.x, 0.0, corner.y))
-		normals.append(Vector3.UP)
-	var arrays: Array = []
-	arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX] = vertices
-	arrays[Mesh.ARRAY_NORMAL] = normals
-	arrays[Mesh.ARRAY_TEX_UV] = PackedVector2Array([Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)])
-	arrays[Mesh.ARRAY_INDEX] = PackedInt32Array([0, 1, 2, 0, 2, 3])
-	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	var strip := MeshInstance3D.new()
-	strip.mesh = mesh
+func _add_road_mesh(points: Array[Vector2], width: float, height: float, color: Color) -> void:
+	var mesh := RoadGeometry.build_ribbon_mesh(points, width, height)
+	if mesh == null:
+		return
+	var road_mesh := MeshInstance3D.new()
+	road_mesh.mesh = mesh
 	var material := StandardMaterial3D.new()
 	material.albedo_color = color
 	material.roughness = 0.92
 	material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	strip.material_override = material
-	strip.position.y = height
-	add_child(strip)
-	return strip
+	road_mesh.material_override = material
+	add_child(road_mesh)
 
-func add_road_dashes(a: Vector2, b: Vector2) -> void:
-	var direction := (b - a).normalized()
-	var direction3 := Vector3(direction.x, 0.0, direction.y)
-	var length := a.distance_to(b)
-	var dash_count := maxi(1, int(length / 14.0))
+func _add_road_dashes(points: Array[Vector2], width: float) -> void:
+	if width < 12.0:
+		return
+	var total_length := RoadGeometry.polyline_length(points)
 	var lane := StandardMaterial3D.new()
 	lane.albedo_color = Color(0.92, 0.76, 0.30)
 	lane.roughness = 0.8
-	for i in range(dash_count):
-		var point := a.lerp(b, (float(i) + 0.5) / float(dash_count))
+	var distance := 7.0
+	while distance < total_length - 3.0:
+		var sample := RoadGeometry.sample_polyline(points, distance)
+		var point: Vector2 = sample["position"]
+		var tangent: Vector2 = sample["tangent"]
 		var dash := MeshInstance3D.new()
 		var box := BoxMesh.new()
 		box.size = Vector3(0.18, 0.025, 3.0)
 		dash.mesh = box
 		dash.material_override = lane
 		dash.position = Vector3(point.x, 0.055, point.y)
-		dash.rotation.y = atan2(-direction3.x, -direction3.z)
+		dash.rotation.y = atan2(-tangent.x, -tangent.y)
 		add_child(dash)
+		distance += 14.0
 
 func build_roads() -> void:
-	var asphalt := Color(0.12, 0.14, 0.16)
-	var sidewalk := Color(0.38, 0.40, 0.39)
 	for road in CityMapData.get_roads():
-		var points: Array = road.get("points", [])
+		var points: Array[Vector2] = road.get("points", [])
 		var width: float = road["width"]
-		for i in range(points.size() - 1):
-			var a: Vector2 = points[i]
-			var b: Vector2 = points[i + 1]
-			if a.distance_to(b) < 0.2:
-				continue
-			make_strip(a, b, width + 4.0, 0.005, sidewalk)
-			make_strip(a, b, width, 0.025, asphalt)
-			add_road_dashes(a, b)
+		_add_road_mesh(points, width + 4.0, 0.005, Color(0.38, 0.40, 0.39))
+		_add_road_mesh(points, width, 0.025, Color(0.12, 0.14, 0.16))
+		_add_road_dashes(points, width)
+	for intersection in CityMapData.get_intersections():
+		var point: Vector2 = intersection["position"]
+		var mesh := RoadGeometry.build_disc_mesh(point, float(intersection.get("radius", 7.0)), 0.03)
+		if mesh == null:
+			continue
+		var pad := MeshInstance3D.new()
+		pad.mesh = mesh
+		var material := StandardMaterial3D.new()
+		material.albedo_color = Color(0.12, 0.14, 0.16)
+		material.roughness = 0.92
+		material.cull_mode = BaseMaterial3D.CULL_DISABLED
+		pad.material_override = material
+		add_child(pad)
 
-func build_osm_buildings() -> void:
-	for record in CityMapData.get_buildings():
-		var point: Vector2 = record["position"]
-		var dimensions: Vector2 = record["size"]
-		var variant := str(record.get("variant", "house"))
-		var id := int(record.get("id", 1))
-		var path := ""
-		var scale_value := 1.0
-		match variant:
-			"tower":
-				path = BUILDINGS + "building-sample-tower-" + ["a", "b", "c", "d"][id % 4] + ".glb"
-				scale_value = maxf(dimensions.x / 1.1, dimensions.y / 1.25)
-			"villa":
-				path = HOUSES + "house_type" + str(15 + id % 6).pad_zeros(2) + ".glb"
-				scale_value = maxf(dimensions.x / 1.3, dimensions.y / 0.916) * 1.2
-			"shop":
-				path = BUILDINGS + "building-sample-house-b.glb"
-				scale_value = maxf(dimensions.x, dimensions.y) / 1.2
-			_:
-				path = HOUSES + "house_type" + str(id % 21 + 1).pad_zeros(2) + ".glb"
-				scale_value = maxf(dimensions.x / 1.3, dimensions.y / 0.916)
-		scale_value = clampf(scale_value, 1.0, 12.0)
-		var height := float(record.get("height", 5.0))
-		add_building(path, Vector3(point.x, 0.0, point.y), scale_value, Vector3(dimensions.x, height, dimensions.y), float(record.get("yaw", 0.0)))
-
-func build_central_district() -> void:
-	var center: Vector3 = landmarks["business"]
-	for i in range(4):
-		var position := center + Vector3(-24.0 + float(i % 2) * 42.0, 0.0, -12.0 + float(i / 2) * 30.0)
-		var path: String = BUILDINGS + "building-sample-tower-" + str(["a", "b", "c", "d"][i]) + ".glb"
-		add_building(path, position, 9.0 + float(i % 2) * 2.0, Vector3(12.0, 30.0 + float(i) * 4.0, 12.0), float(i) * PI * 0.5)
-	for i in range(3):
-		var position := center + Vector3(-48.0 + float(i) * 42.0, 0.0, 28.0)
-		add_building(HOUSES + "house_type" + str(2 + i).pad_zeros(2) + ".glb", position, 11.0, Vector3(17.0, 12.0, 13.0), float(i % 2) * PI)
+func build_layout_buildings() -> void:
+	for record in CityMapData.get_layout_buildings():
+		add_original_building(record)
 
 func shop_definitions() -> Array:
 	return [
-		{"name": "Глебонтонов", "position": Vector3(-65.0, 0.0, -20.0), "color": Color(0.20, 0.65, 0.35)},
-		{"name": "БазХозТов", "position": Vector3(-90.0, 0.0, -5.0), "color": Color(0.85, 0.55, 0.18)},
-		{"name": "Электрожизнь", "position": Vector3(-30.0, 0.0, -75.0), "color": Color(0.20, 0.45, 0.85)},
+		{"name": "Глебонтонов", "tag": "shop_gleb", "color": Color(0.20, 0.65, 0.35)},
+		{"name": "БазХозТов", "tag": "shop_baz", "color": Color(0.85, 0.55, 0.18)},
+		{"name": "Электрожизнь", "tag": "shop_electro", "color": Color(0.20, 0.45, 0.85)},
 	]
 
 func add_shop_sign(text_value: String, position: Vector3, color: Color) -> void:
@@ -251,39 +236,32 @@ func add_shop_sign(text_value: String, position: Vector3, color: Color) -> void:
 	cullables.append(label)
 
 func build_inner_shops() -> void:
-	var shop_ids := ["gleb", "baz", "electro"]
-	for i in range(shop_definitions().size()):
-		var shop: Dictionary = shop_definitions()[i]
-		var position: Vector3 = shop["position"]
-		landmarks["shop_" + shop_ids[i]] = position
-		add_building(BUILDINGS + "building-sample-house-b.glb", position, 6.0, Vector3(10.0, 5.0, 8.0))
-		spawn_model(BUILDINGS + "building-window-awnings.glb", position + Vector3(0.0, 2.5, 4.2), 4.0)
+	for shop in shop_definitions():
+		var tag := str(shop["tag"])
+		var position: Vector3 = landmarks.get(tag, Vector3.ZERO)
+		if special_buildings.has(tag):
+			position = special_buildings[tag]["entrance"]
+			landmarks[tag] = position
 		add_shop_sign(str(shop["name"]), position, shop["color"])
+
+func _safe_decoration_point(base: Vector3, zone_id: String) -> Vector3:
+	if pedestrian_network == null:
+		return base
+	return pedestrian_network.nearest_safe_point(base, zone_id)
 
 func build_south_district() -> void:
 	var center: Vector3 = landmarks["south_villas"]
-	var positions := [Vector3(-30, 0, -20), Vector3(0, 0, -20), Vector3(30, 0, -20), Vector3(-30, 0, 15), Vector3(0, 0, 15), Vector3(30, 0, 15)]
-	for i in range(positions.size()):
-		var position: Vector3 = center + positions[i]
-		add_building(HOUSES + "house_type" + str(15 + i % 6).pad_zeros(2) + ".glb", position, 9.0 + float(i % 2), Vector3(13.0, 7.0, 11.0), float(i % 2) * PI * 0.5)
-		if i % 2 == 0:
-			var pool := MeshInstance3D.new()
-			var cylinder := CylinderMesh.new()
-			cylinder.top_radius = 4.0
-			cylinder.bottom_radius = 4.0
-			cylinder.height = 0.18
-			pool.mesh = cylinder
-			var material := StandardMaterial3D.new()
-			material.albedo_color = Color(0.08, 0.48, 0.68)
-			material.roughness = 0.15
-			pool.material_override = material
-			pool.position = position + Vector3(10.0, 0.15, 8.0)
-			add_child(pool)
 	for i in range(8):
 		var angle := float(i) * TAU / 8.0
-		spawn_model(RETRO + "tree-large.glb", center + Vector3(cos(angle) * 48.0, 0.0, sin(angle) * 42.0), 4.0, angle)
-	for offset in [Vector3(-12, 0, 38), Vector3(0, 0, 38), Vector3(12, 0, 38)]:
-		spawn_model(RETRO + "detail-bench.glb", center + offset, 3.0)
+		var point := _safe_decoration_point(center + Vector3(cos(angle) * 24.0, 0.0, sin(angle) * 24.0), "south_villas")
+		if pedestrian_network != null and not pedestrian_network.is_point_safe(point, "south_villas"):
+			continue
+		var path: String = RETRO + ("tree-large.glb" if i % 2 == 0 else "tree-park-large.glb")
+		spawn_model(path, point, 3.5, angle)
+	for offset in [Vector3(-8, 0, 8), Vector3(8, 0, 8), Vector3(-8, 0, -8), Vector3(8, 0, -8)]:
+		var point := _safe_decoration_point(center + offset, "south_villas")
+		if pedestrian_network == null or pedestrian_network.is_point_safe(point, "south_villas"):
+			spawn_model(RETRO + "detail-bench.glb", point, 2.5)
 
 func build_park() -> void:
 	var fountain: Vector3 = landmarks["park"]
@@ -321,46 +299,71 @@ func build_park() -> void:
 	column.material_override = stone
 	column.position = fountain + Vector3(0.0, 2.1, 0.0)
 	add_child(column)
-	add_collision(fountain + Vector3(0.0, 0.4, 0.0), Vector3(9.0, 0.8, 9.0))
-	for z in [-14.0, 14.0]:
-		spawn_model(HOUSES + "path_long.glb", fountain + Vector3(0.0, 0.03, z), 7.0)
-	for x in [-14.0, 14.0]:
-		spawn_model(HOUSES + "path_long.glb", fountain + Vector3(x, 0.03, 0.0), 7.0, PI * 0.5)
+	var fountain_body := StaticBody3D.new()
+	fountain_body.position = fountain + Vector3(0.0, 0.4, 0.0)
+	fountain_body.collision_layer = 1
+	var fountain_shape := CollisionShape3D.new()
+	var fountain_collision := CylinderShape3D.new()
+	fountain_collision.radius = 5.0
+	fountain_collision.height = 0.8
+	fountain_shape.shape = fountain_collision
+	fountain_body.add_child(fountain_shape)
+	add_child(fountain_body)
 	var tree_positions := [Vector3(-20, 0, -12), Vector3(20, 0, -12), Vector3(-20, 0, 12), Vector3(20, 0, 12), Vector3(-25, 0, 0), Vector3(25, 0, 0), Vector3(0, 0, -17), Vector3(0, 0, 17)]
 	for i in range(tree_positions.size()):
+		var point := _safe_decoration_point(fountain + tree_positions[i], "park")
+		if pedestrian_network != null and not pedestrian_network.is_point_safe(point, "park"):
+			continue
 		var path: String = RETRO + ("tree-park-large.glb" if i % 2 == 0 else "tree-large.glb")
-		spawn_model(path, fountain + tree_positions[i], 3.5 + float(i % 3) * 0.3, float(i) * 0.7)
+		spawn_model(path, point, 3.5 + float(i % 3) * 0.3, float(i) * 0.7)
 	for offset in [Vector3(-8, 0, 8), Vector3(8, 0, -8), Vector3(-8, 0, -8), Vector3(8, 0, 8)]:
-		spawn_model(RETRO + "detail-bench.glb", fountain + offset, 2.5)
+		var point := _safe_decoration_point(fountain + offset, "park")
+		if pedestrian_network == null or pedestrian_network.is_point_safe(point, "park"):
+			spawn_model(RETRO + "detail-bench.glb", point, 2.5)
 
 func build_bus_station() -> void:
 	var center: Vector3 = landmarks["station"]
-	add_building(BUILDINGS + "building-sample-house-a.glb", center + Vector3(-10, 0, -8), 8.0, Vector3(11.0, 7.0, 11.0))
-	spawn_model(ROADS + "road_end.glb", center + Vector3(18.0, 0.0, 12.0), 12.0, PI * 0.5, false)
-	spawn_model(ROADS + "light_curved.glb", center + Vector3(12.0, 0.0, -12.0), 4.0)
-	spawn_model(CARS + "truck.glb", center + Vector3(18.0, 0.0, 12.0), 1.8, PI * 0.5)
+	if special_buildings.has("station"):
+		var station_position: Vector2 = special_buildings["station"]["position"]
+		center = Vector3(station_position.x, 0.0, station_position.y)
 	add_shop_sign("Автовокзал Касарги", center, Color(0.75, 0.65, 1.0))
+	var light_position := _safe_decoration_point(center + Vector3(12.0, 0.0, -12.0), "station")
+	if pedestrian_network == null or pedestrian_network.is_point_safe(light_position, "station"):
+		spawn_model(ROADS + "light_curved.glb", light_position, 4.0)
 
 func build_gas_station() -> void:
 	var center: Vector3 = landmarks["gas_station"]
-	add_building(BUILDINGS + "building-sample-house-b.glb", center, 5.0, Vector3(8.0, 5.0, 7.0))
-	spawn_model(BUILDINGS + "roof-flat-awning-a.glb", center + Vector3(0, 4.0, 9.0), 5.0)
-	for x in [-6.0, 6.0]:
-		make_box(center + Vector3(x, 1.0, 9.0), Vector3(1.0, 2.0, 1.0), Color(0.75, 0.78, 0.80))
-		add_collision(center + Vector3(x, 1.0, 9.0), Vector3(1.0, 2.0, 1.0))
+	if special_buildings.has("gas_station"):
+		var gas_position: Vector2 = special_buildings["gas_station"]["position"]
+		center = Vector3(gas_position.x, 0.0, gas_position.y)
 	add_shop_sign("Газпромнефть", center, Color(0.95, 0.75, 0.20))
+	for offset in [Vector3(-4.0, 0.0, 5.0), Vector3(4.0, 0.0, 5.0)]:
+		var point := _safe_decoration_point(center + offset, "gas_station")
+		if pedestrian_network != null and not pedestrian_network.is_point_safe(point, "gas_station"):
+			continue
+		make_box(point + Vector3(0.0, 1.0, 0.0), Vector3(1.0, 2.0, 1.0), Color(0.75, 0.78, 0.80))
+		add_collision(point + Vector3(0.0, 1.0, 0.0), Vector3(1.0, 2.0, 1.0))
 
 func build_street_details() -> void:
 	var roads := CityMapData.get_roads()
 	for road_index in range(roads.size()):
 		if road_index % 2 != 0:
 			continue
-		var points: Array = roads[road_index].get("points", [])
+		var points: Array[Vector2] = roads[road_index].get("points", [])
 		for i in range(1, points.size() - 1, 3):
 			var point: Vector2 = points[i]
-			spawn_model(ROADS + "light_square.glb", Vector3(point.x + 7.0, 0.0, point.y), 3.5)
+			var tangent := (points[i + 1] - points[i - 1]).normalized()
+			var normal := Vector2(-tangent.y, tangent.x)
+			var sidepoint := point + normal * (float(roads[road_index]["width"]) * 0.5 + 3.0)
+			var zone_id: String = str(pedestrian_network.nearest_zone_id(Vector3(sidepoint.x, 0.0, sidepoint.y))) if pedestrian_network != null else ""
+			var safe_point := _safe_decoration_point(Vector3(sidepoint.x, 0.0, sidepoint.y), zone_id)
+			if pedestrian_network == null or pedestrian_network.is_point_safe(safe_point, zone_id):
+				spawn_model(ROADS + "light_square.glb", safe_point, 3.5)
 	for position in [Vector3(-20, 0, -45), Vector3(35, 0, 5), Vector3(-75, 0, 55)]:
-		spawn_model(RETRO + "detail-light-traffic.glb", position, 3.0)
+		var zone_id: String = str(pedestrian_network.nearest_zone_id(position)) if pedestrian_network != null else ""
+		var safe_point := _safe_decoration_point(position, zone_id)
+		if pedestrian_network == null or pedestrian_network.is_point_safe(safe_point, zone_id):
+			spawn_model(RETRO + "detail-light-traffic.glb", safe_point, 3.0)
 
 func build_map_labels() -> void:
 	for entry in CityMapData.get_labels():
@@ -422,7 +425,7 @@ func build_interiors() -> void:
 		var shop: Dictionary = shop_definitions()[i]
 		var center := Vector3(300.0 + float(i) * 30.0, 0.0, 300.0)
 		add_room(center, str(shop["name"]), shop["color"])
-		var outside: Vector3 = shop["position"] + Vector3(0.0, 0.0, 7.0)
+		var outside: Vector3 = landmarks.get(str(shop["tag"]), Vector3.ZERO)
 		interiors.append({"name": str(shop["name"]), "outside": outside, "inside": center})
 
 func build_boundaries() -> void:
