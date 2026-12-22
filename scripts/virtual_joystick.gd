@@ -18,20 +18,36 @@ func _draw() -> void:
 	draw_arc(center + knob_offset, 30.0, 0.0, TAU, 40, Color(0.85, 0.95, 1.0, 0.8), 2.0, true)
 
 func _gui_input(event: InputEvent) -> void:
-	if event is InputEventScreenTouch or event is InputEventMouseButton:
-		var pressed: bool = event.pressed
-		if pressed:
+	if event is InputEventScreenTouch:
+		if event.pressed:
 			active = true
-			update_from_position(event.position)
-		else:
-			active = false
 			knob_offset = Vector2.ZERO
 			vector_changed.emit(Vector2.ZERO)
-		queue_redraw()
+		elif active:
+			release_joystick()
+		accept_event()
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			active = true
+			knob_offset = Vector2.ZERO
+			vector_changed.emit(Vector2.ZERO)
+		elif active:
+			release_joystick()
 		accept_event()
 	elif (event is InputEventScreenDrag or event is InputEventMouseMotion) and active:
-		update_from_position(event.position)
+		apply_relative_drag(event.relative)
 		accept_event()
+
+func apply_relative_drag(relative: Vector2) -> void:
+	knob_offset = (knob_offset + relative).limit_length(radius - 30.0)
+	vector_changed.emit(knob_offset / (radius - 30.0))
+	queue_redraw()
+
+func release_joystick() -> void:
+	active = false
+	knob_offset = Vector2.ZERO
+	vector_changed.emit(Vector2.ZERO)
+	queue_redraw()
 
 func update_from_position(point: Vector2) -> void:
 	var center := size * 0.5

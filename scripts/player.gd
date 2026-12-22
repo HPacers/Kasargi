@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
 const ModelLibrary = preload("res://scripts/model_library.gd")
-const MODEL_PATH := "res://assets/kenney/mini-skate/Models/GLB format/character-skate-girl.glb"
+const MODEL_PATH := "res://assets/quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf"
 
 var models := ModelLibrary.new()
 var model: Node3D
@@ -26,9 +26,9 @@ func _ready() -> void:
 	shape.shape = capsule
 	shape.position = Vector3(0.0, 0.9, 0.0)
 	add_child(shape)
-	model = models.instantiate(MODEL_PATH, self, Vector3.ZERO, 3.0)
+	model = models.instantiate(MODEL_PATH, self, Vector3.ZERO, 1.0, PI)
 	if model != null:
-		animation_player = models.find_animation_player(model)
+		animation_player = models.setup_human_animation(model)
 		models.play_animation(animation_player, "idle")
 	add_to_group("player")
 
@@ -49,13 +49,17 @@ func get_move_input() -> Vector2:
 func is_running() -> bool:
 	return touch_sprint or Input.is_key_pressed(KEY_SHIFT)
 
+func get_move_direction(input: Vector2) -> Vector3:
+	var direction := Vector3(input.x, 0.0, input.y)
+	if direction.length_squared() <= 0.01:
+		return Vector3.ZERO
+	return direction.normalized().rotated(Vector3.UP, camera_yaw)
+
 func _physics_process(delta: float) -> void:
 	if current_vehicle != null:
 		return
 	var input := get_move_input()
-	var direction := Vector3(input.x, 0.0, input.y)
-	if direction.length_squared() > 0.01:
-		direction = direction.normalized().rotated(Vector3.UP, camera_yaw)
+	var direction := get_move_direction(input)
 	var speed := run_speed if is_running() and input.length_squared() > 0.01 else walk_speed
 	velocity.x = direction.x * speed
 	velocity.z = direction.z * speed

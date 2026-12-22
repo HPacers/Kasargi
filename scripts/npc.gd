@@ -3,7 +3,7 @@ extends CharacterBody3D
 const ModelLibrary = preload("res://scripts/model_library.gd")
 
 var display_name := "Житель"
-var model_path := "res://assets/kenney/mini-skate/Models/GLB format/character-skate-boy.glb"
+var model_path := "res://assets/quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf"
 var patrol_points: Array[Vector3] = []
 var patrol_index := 0
 var stationary := false
@@ -29,9 +29,9 @@ func _ready() -> void:
 	shape.shape = capsule
 	shape.position = Vector3(0.0, 0.9, 0.0)
 	add_child(shape)
-	model = models.instantiate(model_path, self, Vector3.ZERO, 3.0)
+	model = models.instantiate(model_path, self, Vector3.ZERO, 1.0, PI)
 	if model != null:
-		animation_player = models.find_animation_player(model)
+		animation_player = models.setup_human_animation(model)
 		models.play_animation(animation_player, "idle")
 	add_to_group("npc")
 

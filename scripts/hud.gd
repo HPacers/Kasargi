@@ -2,6 +2,7 @@ extends CanvasLayer
 
 const Joystick = preload("res://scripts/virtual_joystick.gd")
 const Minimap = preload("res://scripts/minimap.gd")
+const WorldMap = preload("res://scripts/world_map.gd")
 
 var main: Node
 var player: Node3D
@@ -9,6 +10,7 @@ var world: Node3D
 var quest_manager: Node
 var camera_rig: Node3D
 var root: Control
+var quest_panel: PanelContainer
 var quest_title: Label
 var quest_description: Label
 var quest_distance: Label
@@ -18,6 +20,7 @@ var joystick: Control
 var run_button: Button
 var interaction_button: Button
 var vehicle_button: Button
+var pause_button: Button
 var dialogue_panel: PanelContainer
 var dialogue_speaker: Label
 var dialogue_text: Label
@@ -32,6 +35,8 @@ var settings_panel: PanelContainer
 var quality_option: OptionButton
 var sensitivity_slider: HSlider
 var volume_slider: HSlider
+var full_map: Control
+var full_map_open := false
 var paused := false
 
 func _ready() -> void:
@@ -41,12 +46,15 @@ func _ready() -> void:
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
+	root.resized.connect(layout_controls)
 	build_quest_panel()
 	build_minimap()
 	build_controls()
 	build_dialogue()
 	build_notice()
 	build_pause_menu()
+	build_full_map()
+	layout_controls()
 
 func make_label(text_value: String, parent: Node, font_size: int = 20) -> Label:
 	var label := Label.new()
@@ -56,6 +64,21 @@ func make_label(text_value: String, parent: Node, font_size: int = 20) -> Label:
 	parent.add_child(label)
 	return label
 
+func style_button(button: Button) -> void:
+	for state in ["normal", "hover", "pressed"]:
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color(0.055, 0.10, 0.15, 0.88)
+		if state == "hover":
+			style.bg_color = Color(0.10, 0.20, 0.28, 0.94)
+		elif state == "pressed":
+			style.bg_color = Color(0.16, 0.32, 0.40, 0.96)
+		style.corner_radius_top_left = 8
+		style.corner_radius_top_right = 8
+		style.corner_radius_bottom_left = 8
+		style.corner_radius_bottom_right = 8
+		button.add_theme_stylebox_override(state, style)
+	button.add_theme_color_override("font_color", Color(0.94, 0.97, 1.0))
+
 func noop() -> void:
 	pass
 
@@ -64,101 +87,104 @@ func make_button(text_value: String, parent: Node, position_value: Vector2, size
 	button.text = text_value
 	button.position = position_value
 	button.size = size_value
-	button.add_theme_font_size_override("font_size", 19)
+	button.add_theme_font_size_override("font_size", 17)
 	button.pressed.connect(callback)
+	style_button(button)
 	parent.add_child(button)
 	return button
 
+func panel_style() -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.025, 0.055, 0.085, 0.82)
+	style.corner_radius_top_left = 10
+	style.corner_radius_top_right = 10
+	style.corner_radius_bottom_left = 10
+	style.corner_radius_bottom_right = 10
+	return style
+
 func build_quest_panel() -> void:
-	var panel := PanelContainer.new()
-	panel.position = Vector2(24.0, 24.0)
-	panel.size = Vector2(480.0, 142.0)
-	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(panel)
+	quest_panel = PanelContainer.new()
+	quest_panel.add_theme_stylebox_override("panel", panel_style())
+	quest_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(quest_panel)
 	var box := VBoxContainer.new()
-	panel.add_child(box)
-	quest_title = make_label("KASARGI", box, 24)
-	quest_description = make_label("", box, 17)
+	quest_panel.add_child(box)
+	quest_title = make_label("KASARGI", box, 22)
+	quest_description = make_label("", box, 16)
 	quest_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	quest_description.custom_minimum_size = Vector2(450.0, 42.0)
-	quest_distance = make_label("", box, 16)
+	quest_description.custom_minimum_size = Vector2(360.0, 40.0)
+	quest_distance = make_label("", box, 15)
 	quest_distance.add_theme_color_override("font_color", Color(1.0, 0.82, 0.35))
-	side_quest_label = make_label("", box, 15)
+	side_quest_label = make_label("", box, 14)
 	side_quest_label.add_theme_color_override("font_color", Color(0.65, 0.90, 0.75))
 
 func build_minimap() -> void:
 	minimap = Minimap.new()
-	minimap.position = Vector2(1030.0, 24.0)
-	minimap.size = Vector2(220.0, 220.0)
 	root.add_child(minimap)
+	minimap.open_requested.connect(open_full_map)
 
 func build_controls() -> void:
 	joystick = Joystick.new()
-	joystick.position = Vector2(38.0, 500.0)
-	joystick.size = Vector2(160.0, 160.0)
 	root.add_child(joystick)
 	joystick.vector_changed.connect(func(value: Vector2) -> void:
 		if player != null:
 			player.touch_input = value
 	)
-	run_button = make_button("Бег", root, Vector2(890.0, 590.0), Vector2(150.0, 58.0), noop)
+	interaction_button = make_button("Действие", root, Vector2.ZERO, Vector2(230.0, 54.0), func() -> void:
+		if main != null:
+			main.interact()
+	)
+	run_button = make_button("Бег", root, Vector2.ZERO, Vector2(108.0, 50.0), noop)
 	run_button.toggle_mode = true
 	run_button.toggled.connect(func(value: bool) -> void:
 		if player != null:
 			player.touch_sprint = value
 	)
-	interaction_button = make_button("Взаимодействие", root, Vector2(890.0, 510.0), Vector2(300.0, 62.0), func() -> void:
-		if main != null:
-			main.interact()
-	)
-	vehicle_button = make_button("Транспорт", root, Vector2(890.0, 650.0), Vector2(150.0, 52.0), func() -> void:
+	vehicle_button = make_button("Авто", root, Vector2.ZERO, Vector2(108.0, 50.0), func() -> void:
 		if main != null:
 			main.toggle_vehicle()
 	)
-	make_button("Пауза", root, Vector2(1060.0, 650.0), Vector2(130.0, 52.0), toggle_pause)
+	pause_button = make_button("Пауза", root, Vector2.ZERO, Vector2(230.0, 44.0), toggle_pause)
 
 func build_dialogue() -> void:
 	dialogue_panel = PanelContainer.new()
-	dialogue_panel.position = Vector2(250.0, 500.0)
-	dialogue_panel.size = Vector2(780.0, 178.0)
+	dialogue_panel.add_theme_stylebox_override("panel", panel_style())
 	dialogue_panel.visible = false
 	root.add_child(dialogue_panel)
 	var box := VBoxContainer.new()
 	dialogue_panel.add_child(box)
-	dialogue_speaker = make_label("", box, 23)
+	dialogue_speaker = make_label("", box, 22)
 	dialogue_speaker.add_theme_color_override("font_color", Color(1.0, 0.82, 0.35))
-	dialogue_text = make_label("", box, 20)
+	dialogue_text = make_label("", box, 19)
 	dialogue_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	dialogue_text.custom_minimum_size = Vector2(730.0, 70.0)
+	dialogue_text.custom_minimum_size = Vector2(600.0, 64.0)
 	dialogue_next = Button.new()
 	dialogue_next.text = "Далее"
 	dialogue_next.custom_minimum_size = Vector2(130.0, 42.0)
 	dialogue_next.pressed.connect(advance_dialogue)
+	style_button(dialogue_next)
 	box.add_child(dialogue_next)
 
 func build_notice() -> void:
-	notice_label = make_label("", root, 20)
-	notice_label.position = Vector2(350.0, 180.0)
-	notice_label.size = Vector2(580.0, 60.0)
+	notice_label = make_label("", root, 19)
 	notice_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	notice_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	notice_label.visible = false
+	notice_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 func build_pause_menu() -> void:
 	pause_overlay = ColorRect.new()
-	pause_overlay.color = Color(0.015, 0.025, 0.045, 0.88)
-	pause_overlay.position = Vector2.ZERO
-	pause_overlay.size = Vector2(1280.0, 720.0)
+	pause_overlay.color = Color(0.015, 0.025, 0.045, 0.90)
+	pause_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	pause_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	pause_overlay.visible = false
 	root.add_child(pause_overlay)
 	pause_panel = PanelContainer.new()
-	pause_panel.position = Vector2(390.0, 105.0)
-	pause_panel.size = Vector2(500.0, 500.0)
+	pause_panel.add_theme_stylebox_override("panel", panel_style())
 	pause_overlay.add_child(pause_panel)
 	var box := VBoxContainer.new()
 	pause_panel.add_child(box)
-	make_label("KASARGI — Пауза", box, 30)
+	make_label("KASARGI — Пауза", box, 28)
 	for entry in [
 		["Продолжить", resume_game],
 		["Сохранить", save_game],
@@ -168,17 +194,18 @@ func build_pause_menu() -> void:
 	]:
 		var button := Button.new()
 		button.text = entry[0]
-		button.custom_minimum_size = Vector2(420.0, 52.0)
+		button.custom_minimum_size = Vector2(400.0, 50.0)
 		button.pressed.connect(entry[1])
+		style_button(button)
 		box.add_child(button)
 	settings_panel = PanelContainer.new()
-	settings_panel.position = Vector2(40.0, 250.0)
-	settings_panel.size = Vector2(420.0, 230.0)
+	settings_panel.add_theme_stylebox_override("panel", panel_style())
 	settings_panel.visible = false
 	pause_overlay.add_child(settings_panel)
 	var settings_box := VBoxContainer.new()
 	settings_panel.add_child(settings_box)
-	make_label("Настройки графики и управления", settings_box, 20)
+	make_label("Настройки", settings_box, 24)
+	make_label("Качество графики", settings_box, 16)
 	quality_option = OptionButton.new()
 	quality_option.add_item("Низкое", 0)
 	quality_option.add_item("Среднее", 1)
@@ -203,6 +230,47 @@ func build_pause_menu() -> void:
 			main.get_node("AudioManager").apply_volume()
 	)
 	settings_box.add_child(volume_slider)
+	var back_button := Button.new()
+	back_button.text = "Назад"
+	back_button.custom_minimum_size = Vector2(400.0, 44.0)
+	back_button.pressed.connect(show_settings)
+	style_button(back_button)
+	settings_box.add_child(back_button)
+
+func build_full_map() -> void:
+	full_map = WorldMap.new()
+	full_map.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.add_child(full_map)
+	full_map.closed.connect(close_full_map)
+
+func layout_controls() -> void:
+	if root == null:
+		return
+	var viewport := root.size
+	if viewport.x <= 0.0 or viewport.y <= 0.0:
+		return
+	var quest_width := minf(420.0, viewport.x * 0.38)
+	quest_panel.position = Vector2(20.0, 20.0)
+	quest_panel.size = Vector2(quest_width, 154.0)
+	var map_size := clampf(minf(viewport.x, viewport.y) * 0.25, 150.0, 220.0)
+	minimap.size = Vector2(map_size, map_size)
+	minimap.position = Vector2(viewport.x - map_size - 20.0, 20.0)
+	var joystick_size := clampf(viewport.y * 0.24, 130.0, 180.0)
+	joystick.size = Vector2(joystick_size, joystick_size)
+	joystick.position = Vector2(24.0, viewport.y - joystick_size - 24.0)
+	interaction_button.position = Vector2(viewport.x - 254.0, viewport.y - 190.0)
+	run_button.position = Vector2(viewport.x - 254.0, viewport.y - 128.0)
+	vehicle_button.position = Vector2(viewport.x - 132.0, viewport.y - 128.0)
+	pause_button.position = Vector2(viewport.x - 254.0, viewport.y - 66.0)
+	var dialogue_width := minf(760.0, viewport.x - 360.0)
+	dialogue_panel.size = Vector2(dialogue_width, 176.0)
+	dialogue_panel.position = Vector2((viewport.x - dialogue_width) * 0.5, viewport.y - 200.0)
+	notice_label.size = Vector2(minf(620.0, viewport.x - 80.0), 64.0)
+	notice_label.position = Vector2((viewport.x - notice_label.size.x) * 0.5, 190.0)
+	pause_panel.size = Vector2(460.0, 480.0)
+	pause_panel.position = (viewport - pause_panel.size) * 0.5
+	settings_panel.size = Vector2(460.0, 420.0)
+	settings_panel.position = (viewport - settings_panel.size) * 0.5
 
 func setup(main_ref: Node, player_ref: Node3D, world_ref: Node3D, quest_ref: Node, camera_ref: Node3D) -> void:
 	main = main_ref
@@ -213,6 +281,7 @@ func setup(main_ref: Node, player_ref: Node3D, world_ref: Node3D, quest_ref: Nod
 	minimap.player = player
 	minimap.world = world
 	minimap.quest_manager = quest_manager
+	full_map.setup(player, world, quest_manager)
 	quest_manager.quest_changed.connect(refresh_quest)
 	quest_manager.dialogue_requested.connect(show_dialogue)
 	quest_manager.notice_requested.connect(show_notice)
@@ -241,9 +310,39 @@ func _process(delta: float) -> void:
 	if minimap != null:
 		minimap.queue_redraw()
 	if interaction_button != null and main != null and main.has_method("get_interaction_label"):
-		interaction_button.text = main.get_interaction_label()
+		var label: String = str(main.get_interaction_label())
+		if label.begins_with("Сесть"):
+			label = "Сесть"
+		elif label.begins_with("Выйти"):
+			label = "Выйти"
+		elif label.begins_with("Войти"):
+			label = "Войти"
+		elif label == "Взаимодействие":
+			label = "Действие"
+		else:
+			label = "Говорить"
+		interaction_button.text = label
+
+func open_full_map() -> void:
+	if paused or full_map == null or dialogue_panel.visible:
+		return
+	full_map_open = true
+	full_map.open_map()
+	if player != null:
+		player.input_enabled = false
+	if camera_rig != null:
+		camera_rig.enabled = false
+
+func close_full_map() -> void:
+	full_map_open = false
+	if player != null and not dialogue_panel.visible:
+		player.input_enabled = true
+	if camera_rig != null:
+		camera_rig.enabled = true
 
 func show_dialogue(speaker: String, lines: Array) -> void:
+	if full_map_open:
+		full_map.close_map()
 	dialogue_lines = lines
 	dialogue_index = 0
 	dialogue_speaker.text = speaker
@@ -265,7 +364,7 @@ func advance_dialogue() -> void:
 		dialogue_panel.visible = false
 		if quest_manager != null:
 			quest_manager.finish_dialogue()
-		if player != null and player.current_vehicle == null:
+		if player != null and player.current_vehicle == null and not full_map_open:
 			player.input_enabled = true
 		if main != null and main.has_node("AudioManager"):
 			main.get_node("AudioManager").play_interaction()
@@ -276,11 +375,14 @@ func show_notice(text_value: String) -> void:
 	notice_timer = 4.0
 
 func toggle_pause() -> void:
+	if full_map_open:
+		full_map.close_map()
 	paused = not paused
 	get_tree().paused = paused
 	pause_overlay.visible = paused
 	settings_panel.visible = false
-	if not paused and player != null and dialogue_panel.visible == false:
+	pause_panel.visible = true
+	if not paused and player != null and not dialogue_panel.visible and not full_map_open:
 		player.input_enabled = true
 
 func resume_game() -> void:
@@ -299,6 +401,7 @@ func load_game() -> void:
 
 func show_settings() -> void:
 	settings_panel.visible = not settings_panel.visible
+	pause_panel.visible = not settings_panel.visible
 
 func change_quality(index: int) -> void:
 	var qualities := ["low", "medium", "high"]

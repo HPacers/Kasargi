@@ -11,7 +11,7 @@ const AudioManager = preload("res://scripts/audio_manager.gd")
 const Door = preload("res://scripts/door.gd")
 const QuestMarker = preload("res://scripts/quest_marker.gd")
 const CARS := "res://assets/kenney/car-kit/Models/GLB format/"
-const CHARACTERS := "res://assets/kenney/mini-skate/Models/GLB format/"
+const CHARACTERS := "res://assets/quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/"
 
 var world: Node3D
 var player: CharacterBody3D
@@ -38,7 +38,7 @@ func _ready() -> void:
 	world.name = "World"
 	add_child(world)
 	player = PLAYER_SCENE.instantiate() as CharacterBody3D
-	player.position = Vector3(0.0, 0.2, 12.0)
+	player.position = world.landmarks.get("player_spawn", Vector3(-47.5, 0.2, -50.0))
 	add_child(player)
 	if GameState.continue_requested:
 		var saved_data := GameState.read_save()
@@ -57,8 +57,8 @@ func _ready() -> void:
 	add_child(audio)
 	spawn_npcs()
 	spawn_vehicles()
-	spawn_door("Войти в кафе «Ташкент»", Vector3(-60.0, 0.0, -46.0), Vector3(0.0, 0.2, 155.0))
-	spawn_door("Выйти из кафе", Vector3(0.0, 0.0, 142.0), Vector3(-60.0, 0.2, -44.0))
+	spawn_door("Войти в кафе «Ташкент»", world.landmarks.get("cafe_outside", Vector3(-85.5, 0.0, -49.5)), world.landmarks.get("cafe_inside", Vector3(0.0, 0.2, 190.0)) + Vector3(0.0, 0.2, 8.0))
+	spawn_door("Выйти из кафе", world.landmarks.get("cafe_inside", Vector3(0.0, 0.0, 190.0)) + Vector3(0.0, 0.0, -8.0), world.landmarks.get("cafe_outside", Vector3(-85.5, 0.2, -49.5)))
 	quest_manager = QuestManager.new()
 	quest_manager.name = "QuestManager"
 	add_child(quest_manager)
@@ -75,13 +75,19 @@ func _ready() -> void:
 	apply_settings()
 
 func spawn_npcs() -> void:
-	aina = spawn_npc("Айна", "aina", CHARACTERS + "character-skate-girl.glb", Vector3(0.0, 0.0, -4.0), [], true)
-	seller = spawn_npc("Продавец", "seller", CHARACTERS + "character-skate-boy.glb", world.landmarks.get("market_seller", Vector3(-60, 0, -52)), [], true)
-	driver = spawn_npc("Водитель", "driver", CHARACTERS + "character-skate-boy.glb", world.landmarks.get("station_driver", Vector3(-52, 0, 0)), [], true)
-	spawn_npc("Гульнара", "", CHARACTERS + "character-skate-girl.glb", Vector3(-18.0, 0.0, 8.0), [Vector3(-18, 0, 8), Vector3(-18, 0, -18), Vector3(18, 0, -18), Vector3(18, 0, 8)])
-	spawn_npc("Тимур", "", CHARACTERS + "character-skate-boy.glb", Vector3(48.0, 0.0, 0.0), [Vector3(48, 0, -28), Vector3(48, 0, 28), Vector3(72, 0, 28), Vector3(72, 0, -28)])
-	spawn_npc("Медина", "", CHARACTERS + "character-skate-girl.glb", Vector3(-48.0, 0.0, 48.0), [Vector3(-48, 0, 48), Vector3(-48, 0, 72), Vector3(-72, 0, 72), Vector3(-72, 0, 48)])
-	spawn_npc("Сапар", "", CHARACTERS + "character-skate-boy.glb", Vector3(48.0, 0.0, 48.0), [Vector3(48, 0, 48), Vector3(72, 0, 48), Vector3(72, 0, 72), Vector3(48, 0, 72)])
+	var park: Vector3 = world.landmarks.get("park", Vector3(-47.5, 0.0, -67.5))
+	var market: Vector3 = world.landmarks.get("market", Vector3(-97.5, 0.0, -67.5))
+	var station: Vector3 = world.landmarks.get("station", Vector3(-97.5, 0.0, -20.0))
+	var business: Vector3 = world.landmarks.get("business", Vector3(7.5, 0.0, -67.5))
+	aina = spawn_npc("Айна", "aina", CHARACTERS + "Superhero_Female_FullBody.gltf", park + Vector3(0.0, 0.0, 8.0), [], true)
+	seller = spawn_npc("Продавец", "seller", CHARACTERS + "Superhero_Male_FullBody.gltf", world.landmarks.get("market_seller", market + Vector3(0, 0, 8)), [], true)
+	driver = spawn_npc("Водитель", "driver", CHARACTERS + "Superhero_Male_FullBody.gltf", world.landmarks.get("station_driver", station + Vector3(8, 0, 0)), [], true)
+	spawn_npc("Гульнара", "", CHARACTERS + "Superhero_Female_FullBody.gltf", park + Vector3(-15, 0, 15), [park + Vector3(-15, 0, 15), park + Vector3(15, 0, 15), park + Vector3(15, 0, -15), park + Vector3(-15, 0, -15)])
+	spawn_npc("Тимур", "", CHARACTERS + "Superhero_Male_FullBody.gltf", business + Vector3(20, 0, 20), [business + Vector3(20, 0, 20), business + Vector3(20, 0, -20), business + Vector3(-10, 0, -20), business + Vector3(-10, 0, 20)])
+	spawn_npc("Медина", "", CHARACTERS + "Superhero_Female_FullBody.gltf", Vector3(-55, 0, 62), [Vector3(-55, 0, 62), Vector3(-35, 0, 62), Vector3(-35, 0, 100), Vector3(-55, 0, 100)])
+	spawn_npc("Сапар", "", CHARACTERS + "Superhero_Male_FullBody.gltf", Vector3(45, 0, 62), [Vector3(45, 0, 62), Vector3(65, 0, 62), Vector3(65, 0, 100), Vector3(45, 0, 100)])
+	spawn_npc("Рассул", "", CHARACTERS + "Superhero_Male_FullBody.gltf", market + Vector3(-15, 0, 15), [market + Vector3(-15, 0, 15), market + Vector3(15, 0, 15), market + Vector3(15, 0, -15), market + Vector3(-15, 0, -15)])
+	spawn_npc("Вера", "", CHARACTERS + "Superhero_Female_FullBody.gltf", station + Vector3(-15, 0, 12), [], true)
 
 func spawn_npc(npc_name: String, quest_id: String, path: String, position_value: Vector3, points: Array[Vector3] = [], stationary: bool = false) -> Node3D:
 	var npc := NPC_SCENE.instantiate() as CharacterBody3D
@@ -92,12 +98,12 @@ func spawn_npc(npc_name: String, quest_id: String, path: String, position_value:
 	return npc
 
 func spawn_vehicles() -> void:
-	spawn_vehicle("Седан", CARS + "sedan.glb", Vector3(8.0, 0.0, 12.0), [], false)
-	var taxi_route: Array[Vector3] = [Vector3(-40, 0, -80), Vector3(-40, 0, 80), Vector3(-80, 0, 80), Vector3(-80, 0, -80)]
-	spawn_vehicle("Такси", CARS + "taxi.glb", Vector3(-40.0, 0.0, -60.0), taxi_route, true)
-	var delivery_route: Array[Vector3] = [Vector3(40, 0, 80), Vector3(40, 0, -80), Vector3(80, 0, -80), Vector3(80, 0, 80)]
-	spawn_vehicle("Доставка", CARS + "delivery.glb", Vector3(40.0, 0.0, 60.0), delivery_route, true)
-	spawn_vehicle("Грузовик", CARS + "truck.glb", Vector3(-20.0, 0.0, -80.0), [], false)
+	spawn_vehicle("Седан", CARS + "sedan.glb", Vector3(-20.0, 0.0, -60.0), [], false)
+	var taxi_route: Array[Vector3] = [Vector3(-75, 0, -90), Vector3(-75, 0, 145), Vector3(-120, 0, 145), Vector3(-120, 0, -90)]
+	spawn_vehicle("Такси", CARS + "taxi.glb", Vector3(-75.0, 0.0, -60.0), taxi_route, true)
+	var delivery_route: Array[Vector3] = [Vector3(35, 0, 145), Vector3(35, 0, -90), Vector3(-20, 0, -90), Vector3(-20, 0, 145)]
+	spawn_vehicle("Доставка", CARS + "delivery.glb", Vector3(35.0, 0.0, 60.0), delivery_route, true)
+	spawn_vehicle("Грузовик", CARS + "truck.glb", Vector3(-75.0, 0.0, -20.0), [], false)
 
 func spawn_door(interaction_name: String, position_value: Vector3, arrival: Vector3) -> Node3D:
 	var door := Door.new()
