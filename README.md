@@ -2,19 +2,56 @@
 
 Godot 4.5.1 project for the KASARGI open-world mobile game.
 
-## Status
+## Current status
 
-Base project initialized. The playable world, content, Android export, and verification are being developed.
+This repository contains a playable vertical slice, not a finished AAA game. It includes a generated 3D city with multiple districts, CC0 low-poly models, an animated player, patrolling NPCs, player and AI vehicles, a quest chain, a side quest, dialogue, a cafe interior, touch controls, a minimap, settings, save/load, synthesized audio and Android export configuration.
 
-## Engine
+The visual style is stylized low-poly. Photorealistic AAA art, a full campaign, production-scale optimization and device-tested performance are not claimed.
 
-- Godot 4.5.1 or newer
-- GDScript
-- Landscape orientation
-- Android ARM64 target
+## Run
+
+Open the project in Godot 4.5.1 or newer and run `scenes/main.tscn`.
+
+Desktop controls:
+
+- WASD or arrow keys: move
+- Shift: run
+- Mouse drag: rotate camera
+- E or Enter: interact
+- F: enter/exit a vehicle
+- Escape: pause
+- F5/F9: save/load
+
+Touch controls are provided by the on-screen joystick and buttons. Camera rotation uses screen drag.
+
+## Project structure
+
+- `scenes/`: main, player, NPC, vehicle and HUD scenes
+- `scripts/`: world generation, player, camera, NPCs, vehicles, quests, UI, audio and settings
+- `assets/kenney/`: CC0 models and original license files
+- `assets/audio/`: original synthesized audio cues
+- `tests/smoke_test.gd`: headless gameplay smoke test
+- `export_presets.cfg`: Android ARM64 export preset
+- `dist/KASARGI.apk`: signed debug APK when included in a delivery
 
 ## Validation
 
 ```bash
 godot --headless --path . --editor --quit
+godot --headless --path . --script res://tests/smoke_test.gd
 ```
+
+The smoke test checks world/player creation, movement, the complete Aina quest chain, save/load, the side quest, cafe entrance/exit and vehicle enter/exit/driving.
+
+## Android build
+
+Android export requires Godot 4.5.1 export templates, Java 17, Android platform-tools and build-tools. ETC2/ASTC texture compression is enabled in `project.godot` because Godot's headless Android exporter requires it.
+
+```bash
+godot --headless --path . --export-release Android build/KASARGI-unsigned.apk
+apksigner sign --ks debug.keystore --ks-pass pass:android --key-pass pass:android \
+  --out dist/KASARGI.apk build/KASARGI-unsigned.apk
+apksigner verify --verbose dist/KASARGI.apk
+```
+
+The included APK is signed with a debug certificate and is intended for installation/testing, not public distribution.

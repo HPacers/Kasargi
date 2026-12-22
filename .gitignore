@@ -2,6 +2,7 @@
 *.tmp
 *.log
 build/
-dist/
+dist/*
 *.apk
 *.aab
+!dist/KASARGI.apk

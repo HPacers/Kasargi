@@ -1,10 +1,253 @@
 extends Node3D
 
+const PLAYER_SCENE = preload("res://scenes/player.tscn")
+const NPC_SCENE = preload("res://scenes/npc.tscn")
+const VEHICLE_SCENE = preload("res://scenes/vehicle.tscn")
+const HUD_SCENE = preload("res://scenes/hud.tscn")
+const WorldBuilder = preload("res://scripts/world_builder.gd")
+const QuestManager = preload("res://scripts/quest_manager.gd")
+const ThirdPersonCamera = preload("res://scripts/third_person_camera.gd")
+const AudioManager = preload("res://scripts/audio_manager.gd")
+const Door = preload("res://scripts/door.gd")
+const CARS := "res://assets/kenney/car-kit/Models/GLB format/"
+const CHARACTERS := "res://assets/kenney/mini-skate/Models/GLB format/"
+
+var world: Node3D
+var player: CharacterBody3D
+var camera_rig: Node3D
+var quest_manager: Node
+var hud: CanvasLayer
+var audio: Node
+var aina: Node3D
+var seller: Node3D
+var driver: Node3D
+var nearest_interactable: Node3D
+var last_save_succeeded := false
+var last_load_succeeded := false
+var interaction_timer := 0.0
+var location_timer := 0.0
+var day_time := 0.28
+var sun: DirectionalLight3D
+var sky_material: ProceduralSkyMaterial
+
 func _ready() -> void:
-	var layer := CanvasLayer.new()
-	add_child(layer)
-	var label := Label.new()
-	label.text = "KASARGI"
-	label.position = Vector2(40, 40)
-	label.add_theme_font_size_override("font_size", 42)
-	layer.add_child(label)
+	world = WorldBuilder.new()
+	world.name = "World"
+	add_child(world)
+	player = PLAYER_SCENE.instantiate() as CharacterBody3D
+	player.position = Vector3(0.0, 0.2, 12.0)
+	add_child(player)
+	camera_rig = ThirdPersonCamera.new()
+	camera_rig.name = "CameraRig"
+	add_child(camera_rig)
+	camera_rig.target = player
+	audio = AudioManager.new()
+	audio.name = "AudioManager"
+	add_child(audio)
+	spawn_npcs()
+	spawn_vehicles()
+	spawn_door("Войти в кафе «Ташкент»", Vector3(-60.0, 0.0, -46.0), Vector3(0.0, 0.2, 155.0))
+	spawn_door("Выйти из кафе", Vector3(0.0, 0.0, 142.0), Vector3(-60.0, 0.2, -44.0))
+	quest_manager = QuestManager.new()
+	quest_manager.name = "QuestManager"
+	add_child(quest_manager)
+	quest_manager.setup(player, {"aina": aina, "seller": seller, "driver": driver})
+	hud = HUD_SCENE.instantiate() as CanvasLayer
+	hud.name = "HUD"
+	add_child(hud)
+	hud.setup(self, player, world, quest_manager, camera_rig)
+	world.player = player
+	setup_lighting()
+	apply_settings()
+
+func spawn_npcs() -> void:
+	aina = spawn_npc("Айна", "aina", CHARACTERS + "character-skate-girl.glb", Vector3(0.0, 0.0, -4.0), [], true)
+	seller = spawn_npc("Продавец", "seller", CHARACTERS + "character-skate-boy.glb", world.landmarks.get("market_seller", Vector3(-60, 0, -52)), [], true)
+	driver = spawn_npc("Водитель", "driver", CHARACTERS + "character-skate-boy.glb", world.landmarks.get("station_driver", Vector3(-52, 0, 0)), [], true)
+	spawn_npc("Гульнара", "", CHARACTERS + "character-skate-girl.glb", Vector3(-18.0, 0.0, 8.0), [Vector3(-18, 0, 8), Vector3(-18, 0, -18), Vector3(18, 0, -18), Vector3(18, 0, 8)])
+	spawn_npc("Тимур", "", CHARACTERS + "character-skate-boy.glb", Vector3(48.0, 0.0, 0.0), [Vector3(48, 0, -28), Vector3(48, 0, 28), Vector3(72, 0, 28), Vector3(72, 0, -28)])
+	spawn_npc("Медина", "", CHARACTERS + "character-skate-girl.glb", Vector3(-48.0, 0.0, 48.0), [Vector3(-48, 0, 48), Vector3(-48, 0, 72), Vector3(-72, 0, 72), Vector3(-72, 0, 48)])
+	spawn_npc("Сапар", "", CHARACTERS + "character-skate-boy.glb", Vector3(48.0, 0.0, 48.0), [Vector3(48, 0, 48), Vector3(72, 0, 48), Vector3(72, 0, 72), Vector3(48, 0, 72)])
+
+func spawn_npc(npc_name: String, quest_id: String, path: String, position_value: Vector3, points: Array[Vector3] = [], stationary: bool = false) -> Node3D:
+	var npc := NPC_SCENE.instantiate() as CharacterBody3D
+	npc.configure(npc_name, path, points, stationary)
+	npc.position = position_value
+	npc.set_meta("quest_id", quest_id)
+	add_child(npc)
+	return npc
+
+func spawn_vehicles() -> void:
+	spawn_vehicle("Седан", CARS + "sedan.glb", Vector3(8.0, 0.0, 12.0), [], false)
+	var taxi_route: Array[Vector3] = [Vector3(-40, 0, -80), Vector3(-40, 0, 80), Vector3(-80, 0, 80), Vector3(-80, 0, -80)]
+	spawn_vehicle("Такси", CARS + "taxi.glb", Vector3(-40.0, 0.0, -60.0), taxi_route, true)
+	var delivery_route: Array[Vector3] = [Vector3(40, 0, 80), Vector3(40, 0, -80), Vector3(80, 0, -80), Vector3(80, 0, 80)]
+	spawn_vehicle("Доставка", CARS + "delivery.glb", Vector3(40.0, 0.0, 60.0), delivery_route, true)
+	spawn_vehicle("Грузовик", CARS + "truck.glb", Vector3(-20.0, 0.0, -80.0), [], false)
+
+func spawn_door(interaction_name: String, position_value: Vector3, arrival: Vector3) -> Node3D:
+	var door := Door.new()
+	door.configure(interaction_name, arrival)
+	door.position = position_value
+	add_child(door)
+	return door
+
+func spawn_vehicle(vehicle_name: String, path: String, position_value: Vector3, route: Array[Vector3], autopilot: bool) -> Node3D:
+	var vehicle := VEHICLE_SCENE.instantiate() as CharacterBody3D
+	vehicle.configure(vehicle_name, path, route, autopilot)
+	vehicle.position = position_value
+	add_child(vehicle)
+	return vehicle
+
+func setup_lighting() -> void:
+	var world_environment := WorldEnvironment.new()
+	var environment := Environment.new()
+	environment.background_mode = Environment.BG_SKY
+	var sky := Sky.new()
+	sky_material = ProceduralSkyMaterial.new()
+	sky_material.sky_top_color = Color(0.18, 0.42, 0.72)
+	sky_material.sky_horizon_color = Color(0.72, 0.82, 0.90)
+	sky_material.ground_bottom_color = Color(0.18, 0.22, 0.16)
+	sky_material.ground_horizon_color = Color(0.62, 0.70, 0.62)
+	sky.sky_material = sky_material
+	environment.sky = sky
+	environment.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	environment.ambient_light_energy = 0.55
+	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	world_environment.environment = environment
+	add_child(world_environment)
+	sun = DirectionalLight3D.new()
+	sun.name = "Sun"
+	sun.rotation_degrees = Vector3(-48.0, -35.0, 0.0)
+	sun.light_color = Color(1.0, 0.91, 0.76)
+	sun.light_energy = 1.1
+	sun.shadow_enabled = true
+	sun.directional_shadow_max_distance = 110.0
+	add_child(sun)
+
+func _process(delta: float) -> void:
+	if player == null or camera_rig == null:
+		return
+	player.camera_yaw = camera_rig.yaw
+	if player.current_vehicle != null and is_instance_valid(player.current_vehicle):
+		camera_rig.target = player.current_vehicle
+	else:
+		camera_rig.target = player
+	audio.set_engine_active(player.current_vehicle != null)
+	interaction_timer -= delta
+	if interaction_timer <= 0.0:
+		interaction_timer = 0.15
+		nearest_interactable = find_nearest_interactable()
+	location_timer -= delta
+	if location_timer <= 0.0:
+		location_timer = 0.5
+		for location_id in ["park", "market", "station"]:
+			if world.landmarks.has(location_id) and player.global_position.distance_to(world.landmarks[location_id]) < 14.0:
+				quest_manager.discover_location(location_id)
+	day_time = fmod(day_time + delta * 0.0008, 1.0)
+	var sun_height := sin(day_time * TAU)
+	sun.rotation.y = day_time * TAU
+	sun.light_energy = clampf(0.15 + sun_height * 0.95, 0.08, 1.15)
+	if sky_material != null:
+		sky_material.sky_top_color = Color(0.12 + maxf(sun_height, 0.0) * 0.10, 0.25 + maxf(sun_height, 0.0) * 0.22, 0.48 + maxf(sun_height, 0.0) * 0.30)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_ESCAPE and hud != null:
+			hud.toggle_pause()
+		elif event.keycode == KEY_E or event.keycode == KEY_ENTER:
+			interact()
+		elif event.keycode == KEY_F:
+			toggle_vehicle()
+		elif event.keycode == KEY_F5:
+			save_game()
+		elif event.keycode == KEY_F9:
+			load_game()
+
+func find_nearest_interactable() -> Node3D:
+	if player == null:
+		return null
+	if player.current_vehicle != null:
+		return player.current_vehicle
+	var best: Node3D = null
+	var best_distance := 4.0
+	for group_name in ["npc", "vehicle", "door"]:
+		for node in get_tree().get_nodes_in_group(group_name):
+			if not node is Node3D or not node.has_method("can_interact") or not node.can_interact():
+				continue
+			var distance := player.global_position.distance_to(node.global_position)
+			if distance < best_distance:
+				best_distance = distance
+				best = node
+	return best
+
+func get_interaction_label() -> String:
+	if player != null and player.current_vehicle != null:
+		return "Выйти из транспорта"
+	if nearest_interactable != null and is_instance_valid(nearest_interactable):
+		return nearest_interactable.get_interaction_name()
+	return "Взаимодействие"
+
+func interact() -> void:
+	if hud != null and hud.paused:
+		return
+	var target := find_nearest_interactable()
+	if target == null:
+		if hud != null:
+			hud.show_notice("Рядом нет объекта взаимодействия.")
+		return
+	if target.is_in_group("vehicle"):
+		toggle_vehicle()
+		return
+	if target.is_in_group("door"):
+		target.interact(player)
+		if audio != null:
+			audio.play_interaction()
+		return
+	if target.is_in_group("npc"):
+		var started: bool = quest_manager.interact_with(target)
+		if not started and str(target.get_meta("quest_id", "")).is_empty() and hud != null:
+			hud.show_dialogue(target.get_interaction_name(), ["Житель Касарги: Приятной прогулки по нашему городу!"])
+		if audio != null:
+			audio.play_interaction()
+
+func toggle_vehicle() -> void:
+	if player == null:
+		return
+	if player.current_vehicle != null:
+		var vehicle: Node3D = player.current_vehicle
+		vehicle.exit_vehicle()
+		audio.set_engine_active(false)
+		return
+	var target := find_nearest_interactable()
+	if target != null and target.is_in_group("vehicle"):
+		target.enter(player)
+		audio.set_engine_active(true)
+	elif hud != null:
+		hud.show_notice("Подойди к автомобилю, чтобы сесть в него.")
+
+func save_game() -> void:
+	var position_value := player.global_position
+	if player.current_vehicle != null:
+		position_value = player.current_vehicle.global_position
+	last_save_succeeded = GameState.save_game(position_value, quest_manager.current_index)
+
+func load_game() -> void:
+	var data := GameState.read_save()
+	last_load_succeeded = not data.is_empty()
+	if not last_load_succeeded:
+		return
+	if player.current_vehicle != null:
+		player.current_vehicle.exit_vehicle()
+	GameState.apply_save(data)
+	quest_manager.current_index = clampi(GameState.quest_index, 0, quest_manager.quest_definitions.size())
+	var position_data: Variant = data.get("position", [])
+	if position_data is Array and position_data.size() == 3:
+		player.global_position = Vector3(float(position_data[0]), float(position_data[1]), float(position_data[2]))
+	quest_manager.quest_changed.emit()
+
+func apply_settings() -> void:
+	if world != null:
+		world.set_quality(str(GameState.settings.get("quality", "medium")))
+	if audio != null:
+		audio.apply_volume()
