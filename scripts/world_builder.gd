@@ -13,6 +13,7 @@ const HOUSES := "res://assets/kenney/city-kit-suburban/Models/GLTF format/"
 const BUILDINGS := "res://assets/kenney/modular-buildings/Models/GLB format/"
 const RETRO := "res://assets/kenney/retro-urban-kit/Models/GLB format/"
 const CARS := "res://assets/kenney/car-kit/Models/GLB format/"
+const TREES := "res://assets/kasargi-trees/"
 
 var models := ModelLibrary.new()
 var player: Node3D
@@ -28,6 +29,28 @@ var lod_manager := LodManager.new()
 var current_quality := "medium"
 var lod_timer := 0.0
 var water_system: Node3D
+var terrain: Dictionary = {}
+var terrain_heights := PackedFloat32Array()
+var terrain_resolution := 0
+var terrain_cell := 1.0
+var terrain_minimum := -CityMapData.MAP_SIZE * 0.5
+
+func height_at(point: Vector2) -> float:
+	if terrain_heights.is_empty() or terrain_resolution < 2:
+		return 0.0
+	var grid_x := clampf((point.x - terrain_minimum) / terrain_cell, 0.0, float(terrain_resolution - 1))
+	var grid_z := clampf((point.y - terrain_minimum) / terrain_cell, 0.0, float(terrain_resolution - 1))
+	var x0 := int(floor(grid_x))
+	var z0 := int(floor(grid_z))
+	var x1 := mini(x0 + 1, terrain_resolution - 1)
+	var z1 := mini(z0 + 1, terrain_resolution - 1)
+	var tx := grid_x - float(x0)
+	var tz := grid_z - float(z0)
+	var h00 := terrain_heights[z0 * terrain_resolution + x0]
+	var h10 := terrain_heights[z0 * terrain_resolution + x1]
+	var h01 := terrain_heights[z1 * terrain_resolution + x0]
+	var h11 := terrain_heights[z1 * terrain_resolution + x1]
+	return lerpf(lerpf(h00, h10, tx), lerpf(h01, h11, tx), tz)
 
 func _ready() -> void:
 	build_world()
@@ -81,7 +104,7 @@ func add_original_building(record: Dictionary) -> Node3D:
 	var building := BuildingScene.instantiate()
 	building.configure_original(record)
 	var point: Vector2 = record["position"]
-	building.position = Vector3(point.x, 0.0, point.y)
+	building.position = Vector3(point.x, height_at(point), point.y)
 	add_child(building)
 	lod_manager.register_building(building)
 	cullables.append(building)
@@ -125,14 +148,78 @@ func build_world() -> void:
 	build_boundaries()
 
 func build_ground() -> void:
+	terrain = CityMapData.get_terrain()
+	if terrain.is_empty():
+		var ground := MeshInstance3D.new()
+		var plane := PlaneMesh.new()
+		plane.size = Vector2(CityMapData.MAP_SIZE, CityMapData.MAP_SIZE)
+		ground.mesh = plane
+		ground.material_override = material_library.surface_material("ground")
+		ground.position.y = -0.02
+		add_child(ground)
+		add_collision(Vector3(0.0, -0.12, 0.0), Vector3(CityMapData.MAP_SIZE, 0.2, CityMapData.MAP_SIZE))
+		return
+	terrain_resolution = int(terrain.get("resolution", 0))
+	terrain_heights = terrain.get("heights", PackedFloat32Array())
+	terrain_minimum = float(terrain.get("min_coordinate", -CityMapData.MAP_SIZE * 0.5))
+	var map_size := float(terrain.get("map_size", CityMapData.MAP_SIZE))
+	terrain_cell = map_size / float(maxi(1, terrain_resolution - 1))
+	if terrain_resolution < 2 or terrain_heights.size() != terrain_resolution * terrain_resolution:
+		push_error("Invalid terrain heightmap")
+		return
+	var vertices := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var uv := PackedVector2Array()
+	var indices := PackedInt32Array()
+	for z_index in range(terrain_resolution):
+		var z := terrain_minimum + float(z_index) * terrain_cell
+		for x_index in range(terrain_resolution):
+			var x := terrain_minimum + float(x_index) * terrain_cell
+			var height := terrain_heights[z_index * terrain_resolution + x_index]
+			vertices.append(Vector3(x, height, z))
+			uv.append(Vector2(float(x_index), float(z_index)) / float(terrain_resolution - 1))
+			var left := terrain_heights[z_index * terrain_resolution + maxi(0, x_index - 1)]
+			var right := terrain_heights[z_index * terrain_resolution + mini(terrain_resolution - 1, x_index + 1)]
+			var down := terrain_heights[maxi(0, z_index - 1) * terrain_resolution + x_index]
+			var up := terrain_heights[mini(terrain_resolution - 1, z_index + 1) * terrain_resolution + x_index]
+			var dx := (right - left) / (2.0 * terrain_cell)
+			var dz := (up - down) / (2.0 * terrain_cell)
+			normals.append(Vector3(-dx, 1.0, -dz).normalized())
+	for z_index in range(terrain_resolution - 1):
+		for x_index in range(terrain_resolution - 1):
+			var a := z_index * terrain_resolution + x_index
+			var b := a + 1
+			var c := a + terrain_resolution
+			var d := c + 1
+			indices.append_array(PackedInt32Array([a, b, c, b, d, c]))
+	var arrays: Array = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_TEX_UV] = uv
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	var ground := MeshInstance3D.new()
-	var plane := PlaneMesh.new()
-	plane.size = Vector2(CityMapData.MAP_SIZE, CityMapData.MAP_SIZE)
-	ground.mesh = plane
+	ground.name = "Terrain"
+	ground.mesh = mesh
 	ground.material_override = material_library.surface_material("ground")
-	ground.position.y = -0.02
+	ground.material_override.cull_mode = BaseMaterial3D.CULL_DISABLED
 	add_child(ground)
-	add_collision(Vector3(0.0, -0.12, 0.0), Vector3(CityMapData.MAP_SIZE, 0.2, CityMapData.MAP_SIZE))
+	var body := StaticBody3D.new()
+	body.name = "TerrainCollision"
+	body.collision_layer = 1
+	body.collision_mask = 0
+	body.position = Vector3(terrain_minimum + map_size * 0.5, 0.0, terrain_minimum + map_size * 0.5)
+	body.scale = Vector3(terrain_cell, 1.0, terrain_cell)
+	var shape := CollisionShape3D.new()
+	var height_shape := HeightMapShape3D.new()
+	height_shape.map_width = terrain_resolution
+	height_shape.map_depth = terrain_resolution
+	height_shape.map_data = terrain_heights
+	shape.shape = height_shape
+	body.add_child(shape)
+	add_child(body)
 
 func build_water() -> void:
 	water_system = WaterSystem.new()
@@ -141,7 +228,7 @@ func build_water() -> void:
 	water_system.configure(CityMapData.get_water_polygons())
 
 func _add_road_mesh(points: Array[Vector2], width: float, height: float, color: Color) -> void:
-	var mesh := RoadGeometry.build_ribbon_mesh(points, width, height)
+	var mesh := RoadGeometry.build_ribbon_mesh(points, width, height, Callable(self, "height_at"))
 	if mesh == null:
 		return
 	var road_mesh := MeshInstance3D.new()
@@ -168,7 +255,7 @@ func _add_road_dashes(points: Array[Vector2], width: float) -> void:
 		box.size = Vector3(0.18, 0.025, 3.0)
 		dash.mesh = box
 		dash.material_override = lane
-		dash.position = Vector3(point.x, 0.055, point.y)
+		dash.position = Vector3(point.x, height_at(point) + 0.055, point.y)
 		dash.rotation.y = atan2(-tangent.x, -tangent.y)
 		add_child(dash)
 		distance += 14.0
@@ -182,7 +269,7 @@ func build_roads() -> void:
 		_add_road_dashes(points, width)
 	for intersection in CityMapData.get_intersections():
 		var point: Vector2 = intersection["position"]
-		var mesh := RoadGeometry.build_disc_mesh(point, float(intersection.get("radius", 7.0)), 0.03)
+		var mesh := RoadGeometry.build_disc_mesh(point, float(intersection.get("radius", 7.0)), 0.03, 24, Callable(self, "height_at"))
 		if mesh == null:
 			continue
 		var pad := MeshInstance3D.new()
@@ -226,9 +313,11 @@ func build_inner_shops() -> void:
 		add_shop_sign(str(shop["name"]), position, shop["color"])
 
 func _safe_decoration_point(base: Vector3, zone_id: String) -> Vector3:
-	if pedestrian_network == null or pedestrian_network.is_point_safe(base):
-		return base
-	return pedestrian_network.nearest_safe_point(base, zone_id)
+	var result := base
+	if pedestrian_network != null and not pedestrian_network.is_point_safe(base):
+		result = pedestrian_network.nearest_safe_point(base, zone_id)
+	result.y = height_at(Vector2(result.x, result.z))
+	return result
 
 func build_south_district() -> void:
 	var center: Vector3 = landmarks["south_villas"]
@@ -237,8 +326,8 @@ func build_south_district() -> void:
 		var point := _safe_decoration_point(center + Vector3(cos(angle) * 24.0, 0.0, sin(angle) * 24.0), "south_villas")
 		if pedestrian_network != null and not pedestrian_network.is_point_safe(point):
 			continue
-		var path: String = RETRO + ("tree-large.glb" if i % 2 == 0 else "tree-park-large.glb")
-		spawn_model(path, point, 3.5, angle)
+		var path: String = TREES + ("pine_detail.glb" if i % 2 == 0 else "broadleaf_detail.glb")
+		spawn_model(path, point, 1.1 + float(i % 3) * 0.12, angle)
 	for offset in [Vector3(-8, 0, 8), Vector3(8, 0, 8), Vector3(-8, 0, -8), Vector3(8, 0, -8)]:
 		var point := _safe_decoration_point(center + offset, "south_villas")
 		if pedestrian_network == null or pedestrian_network.is_point_safe(point):
@@ -295,8 +384,8 @@ func build_park() -> void:
 		var point := _safe_decoration_point(fountain + tree_positions[i], "park")
 		if pedestrian_network != null and not pedestrian_network.is_point_safe(point):
 			continue
-		var path: String = RETRO + ("tree-park-large.glb" if i % 2 == 0 else "tree-large.glb")
-		spawn_model(path, point, 3.5 + float(i % 3) * 0.3, float(i) * 0.7)
+		var path: String = TREES + ("pine_detail.glb" if i % 2 == 0 else "broadleaf_detail.glb")
+		spawn_model(path, point, 1.1 + float(i % 3) * 0.12, float(i) * 0.7)
 	for offset in [Vector3(-8, 0, 8), Vector3(8, 0, -8), Vector3(-8, 0, -8), Vector3(8, 0, 8)]:
 		var point := _safe_decoration_point(fountain + offset, "park")
 		if pedestrian_network == null or pedestrian_network.is_point_safe(point):
@@ -349,41 +438,26 @@ func build_street_details() -> void:
 func build_trees() -> void:
 	for tree in CityMapData.get_trees():
 		var point: Vector2 = tree["position"]
-		var scale_value := float(tree.get("scale", 3.5))
+		var scale_value := float(tree.get("scale", 1.0))
+		var variant := str(tree.get("variant", "broadleaf"))
+		if variant not in ["broadleaf", "pine", "birch"]:
+			variant = "broadleaf"
 		var container := Node3D.new()
 		container.name = "Tree"
-		container.position = Vector3(point.x, 0.0, point.y)
+		container.position = Vector3(point.x, height_at(point), point.y)
 		add_child(container)
-		var path := RETRO + str(tree.get("variant", "tree-large")) + ".glb"
-		var detail := models.instantiate(path, container, Vector3.ZERO, scale_value, float(tree.get("yaw", 0.0)))
+		var detail := models.instantiate(TREES + variant + "_detail.glb", container, Vector3.ZERO, scale_value, float(tree.get("yaw", 0.0)))
 		if detail == null:
 			container.queue_free()
 			continue
-		material_library.apply_tree(detail)
-		var proxy := Node3D.new()
+		material_library.apply_tree(detail, variant)
+		var proxy := models.instantiate(TREES + variant + "_lod.glb", container, Vector3.ZERO, scale_value, float(tree.get("yaw", 0.0)))
+		if proxy == null:
+			container.queue_free()
+			continue
 		proxy.name = "LODProxy"
-		proxy.scale = Vector3.ONE * scale_value
-		var trunk := MeshInstance3D.new()
-		var trunk_mesh := CylinderMesh.new()
-		trunk_mesh.top_radius = 0.12
-		trunk_mesh.bottom_radius = 0.18
-		trunk_mesh.height = 2.2
-		trunk.mesh = trunk_mesh
-		trunk.position.y = 1.1
-		trunk.material_override = material_library.pbr(Color(0.25, 0.16, 0.09), 0.92)
-		proxy.add_child(trunk)
-		var crown := MeshInstance3D.new()
-		var crown_mesh := SphereMesh.new()
-		crown_mesh.radius = 1.4
-		crown_mesh.height = 3.2
-		crown_mesh.radial_segments = 6
-		crown_mesh.rings = 3
-		crown.mesh = crown_mesh
-		crown.position.y = 3.0
-		crown.material_override = material_library.pbr(Color(0.20, 0.42, 0.18), 0.88)
-		proxy.add_child(crown)
+		material_library.apply_tree(proxy, variant)
 		proxy.visible = false
-		container.add_child(proxy)
 		lod_manager.register_tree(container, detail, proxy)
 		cullables.append(container)
 
@@ -395,7 +469,7 @@ func build_map_labels() -> void:
 		label.text = str(entry["text"])
 		label.font_size = 48 if kind == "district" else (42 if kind == "shop" else 36)
 		label.pixel_size = 0.025
-		label.position = Vector3(label_position.x, 5.0 if kind == "shop" else (4.0 if kind == "district" else 1.0), label_position.y)
+		label.position = Vector3(label_position.x, height_at(label_position) + (5.0 if kind == "shop" else (4.0 if kind == "district" else 1.0)), label_position.y)
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		label.outline_size = 8
 		label.outline_modulate = Color(0.02, 0.04, 0.07, 0.9)
@@ -441,11 +515,12 @@ func add_room(center: Vector3, title: String, accent: Color) -> void:
 
 func build_interiors() -> void:
 	var cafe_center: Vector3 = landmarks["cafe_inside"]
+	cafe_center.y = height_at(Vector2(cafe_center.x, cafe_center.z))
 	add_room(cafe_center, "Кафе «Ташкент»", Color(0.65, 0.40, 0.20))
 	interiors.append({"name": "Кафе «Ташкент»", "outside": landmarks["cafe_outside"], "inside": cafe_center})
 	for i in range(shop_definitions().size()):
 		var shop: Dictionary = shop_definitions()[i]
-		var center := Vector3(300.0 + float(i) * 30.0, 0.0, 300.0)
+		var center := Vector3(300.0 + float(i) * 30.0, height_at(Vector2(300.0 + float(i) * 30.0, 300.0)), 300.0)
 		add_room(center, str(shop["name"]), shop["color"])
 		var outside: Vector3 = landmarks.get(str(shop["tag"]), Vector3.ZERO)
 		interiors.append({"name": str(shop["name"]), "outside": outside, "inside": center})
@@ -459,6 +534,6 @@ func build_boundaries() -> void:
 
 func set_quality(quality: String) -> void:
 	current_quality = quality
-	quality_range = {"low": 180.0, "medium": 420.0, "high": 700.0}.get(quality, 420.0)
+	quality_range = {"low": 240.0, "medium": 480.0, "high": 760.0}.get(quality, 480.0)
 	if player != null:
 		lod_manager.update(player.global_position, current_quality)

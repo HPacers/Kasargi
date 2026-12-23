@@ -336,7 +336,7 @@ def make_glb(builder, variant_name, spec):
     result.extend(binary)
     path = OUTPUT / (variant_name + ".glb")
     path.write_bytes(result)
-    return {"name": variant_name, "file": "res://assets/kasargi-original/" + variant_name + ".glb", "native_size": [spec["width"], spec["height"], spec["depth"]], "bytes": len(result)}
+    return {"name": variant_name, "file": "res://assets/" + OUTPUT.name + "/" + variant_name + ".glb", "native_size": [spec["width"], spec["height"], spec["depth"]], "bytes": len(result)}
 
 
 def main():

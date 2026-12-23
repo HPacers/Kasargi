@@ -20,8 +20,10 @@ var wheels: Array[Node3D] = []
 var base_collision_size := Vector3(1.7, 1.5, 4.8)
 var collision_shape: CollisionShape3D
 var box_shape: BoxShape3D
+var collision_offset := 0.12
 var body_mesh_instance: MeshInstance3D
 var original_mesh: ArrayMesh
+var original_materials: Array[Material] = []
 var damage := 0.0
 var deformation := 0.0
 var impact_cooldown := 0.0
@@ -44,17 +46,18 @@ func _paint_for_name(vehicle_name: String) -> Color:
 
 func _ready() -> void:
 	collision_layer = 2
-	collision_mask = 3
+	collision_mask = 1
 	var realistic_car := model_path.contains("Realistic Car Pack")
 	base_collision_size = Vector3(2.0, 1.4, 5.0) if realistic_car else Vector3(1.7, 1.5, 4.8)
 	collision_shape = CollisionShape3D.new()
 	box_shape = BoxShape3D.new()
 	box_shape.size = base_collision_size
 	collision_shape.shape = box_shape
-	collision_shape.position = Vector3(0.0, base_collision_size.y * 0.5, 0.0)
+	collision_shape.position = Vector3(0.0, base_collision_size.y * 0.5 + collision_offset, 0.0)
 	add_child(collision_shape)
 	model = models.instantiate(model_path, self, Vector3.ZERO, 1.2 if realistic_car else 2.0, PI)
 	if model != null:
+		model.position.y = collision_offset
 		material_library.apply_vehicle(model, paint_color)
 		wheels = models.find_nodes_with_name(model, "wheel")
 		body_mesh_instance = _find_body_mesh(model)
@@ -63,7 +66,7 @@ func _ready() -> void:
 	var proxy_mesh := BoxMesh.new()
 	proxy_mesh.size = base_collision_size
 	lod_proxy.mesh = proxy_mesh
-	lod_proxy.position = Vector3(0.0, base_collision_size.y * 0.5, 0.0)
+	lod_proxy.position = Vector3(0.0, base_collision_size.y * 0.5 + collision_offset, 0.0)
 	lod_proxy.material_override = material_library.pbr(paint_color, 0.32, 0.55)
 	lod_proxy.visible = false
 	add_child(lod_proxy)
@@ -156,8 +159,8 @@ func _update_lod() -> void:
 	if viewer == null:
 		return
 	var distance := global_position.distance_to(viewer.global_position)
-	model.visible = distance < 95.0
-	lod_proxy.visible = distance >= 95.0 and distance < 230.0
+	model.visible = distance < 95.0 or deformation > 0.0
+	lod_proxy.visible = distance >= 95.0 and distance < 230.0 and deformation <= 0.0
 
 func _handle_collisions(impact_speed: float) -> void:
 	if impact_cooldown > 0.0 or impact_speed < 3.0:
@@ -178,32 +181,45 @@ func apply_impact(impact_speed: float, normal: Vector3) -> void:
 	deformation = clampf(deformation + amount * 0.8, 0.0, 1.0)
 	if box_shape != null:
 		box_shape.size = base_collision_size * Vector3(1.0 + deformation * 0.08, 1.0 - deformation * 0.12, 1.0 - deformation * 0.18)
-		collision_shape.position.y = box_shape.size.y * 0.5
+		collision_shape.position.y = box_shape.size.y * 0.5 + collision_offset
 	_deform_body(normal)
 
 func _deform_body(normal: Vector3) -> void:
-	if body_mesh_instance == null:
+	if body_mesh_instance == null or body_mesh_instance.mesh == null:
+		if model != null:
+			model.scale = Vector3(1.0 + deformation * 0.04, 1.0 - deformation * 0.06, 1.0 - deformation * 0.08)
 		return
 	if original_mesh == null:
 		original_mesh = body_mesh_instance.mesh.duplicate() as ArrayMesh
 		if original_mesh == null:
 			body_mesh_instance.scale = Vector3(1.0 + deformation * 0.05, 1.0 - deformation * 0.08, 1.0 - deformation * 0.12)
 			return
-	var arrays := original_mesh.surface_get_arrays(0).duplicate(true)
-	var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-	var local_normal := (body_mesh_instance.global_transform.basis.inverse() * normal).normalized()
-	for index in range(vertices.size()):
-		var vertex := vertices[index]
-		var weight := clampf(vertex.dot(local_normal) * 0.22 + 0.5, 0.0, 1.0)
-		vertex -= local_normal * deformation * weight * 0.38
-		vertex.x = clampf(vertex.x, -base_collision_size.x * 0.65, base_collision_size.x * 0.65)
-		vertex.y = clampf(vertex.y, 0.0, base_collision_size.y * 1.2)
-		vertex.z = clampf(vertex.z, -base_collision_size.z * 0.65, base_collision_size.z * 0.65)
-		vertices[index] = vertex
-	arrays[Mesh.ARRAY_VERTEX] = vertices
+		original_materials.clear()
+		for surface_index in range(original_mesh.get_surface_count()):
+			original_materials.append(body_mesh_instance.get_active_material(surface_index))
 	var deformed := ArrayMesh.new()
-	deformed.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var local_normal := (body_mesh_instance.global_transform.basis.inverse() * normal).normalized()
+	for surface_index in range(original_mesh.get_surface_count()):
+		var arrays := original_mesh.surface_get_arrays(surface_index).duplicate(true)
+		if arrays.is_empty() or arrays[Mesh.ARRAY_VERTEX] == null:
+			continue
+		var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		for index in range(vertices.size()):
+			var vertex := vertices[index]
+			var weight := clampf(vertex.dot(local_normal) * 0.22 + 0.5, 0.0, 1.0)
+			vertex -= local_normal * deformation * weight * 0.30
+			vertex.x = clampf(vertex.x, -base_collision_size.x * 0.85, base_collision_size.x * 0.85)
+			vertex.y = clampf(vertex.y, -0.15, base_collision_size.y * 1.5)
+			vertex.z = clampf(vertex.z, -base_collision_size.z * 0.85, base_collision_size.z * 0.85)
+			vertices[index] = vertex
+		arrays[Mesh.ARRAY_VERTEX] = vertices
+		deformed.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		var material_index := deformed.get_surface_count() - 1
+		if surface_index < original_materials.size() and original_materials[surface_index] != null:
+			deformed.surface_set_material(material_index, original_materials[surface_index])
 	body_mesh_instance.mesh = deformed
+	body_mesh_instance.visible = true
+	model.visible = true
 
 func toggle_lights() -> void:
 	lights_on = not lights_on

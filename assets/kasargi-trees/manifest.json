@@ -1,0 +1,71 @@
+{
+  "assets": [
+    {
+      "name": "broadleaf_detail",
+      "file": "res://assets/kasargi-trees/broadleaf_detail.glb",
+      "native_size": [
+        5.6,
+        8.4,
+        3.5933808521444917
+      ],
+      "bytes": 17028,
+      "lod_for": "broadleaf"
+    },
+    {
+      "name": "broadleaf_lod",
+      "file": "res://assets/kasargi-trees/broadleaf_lod.glb",
+      "native_size": [
+        5.6,
+        8.4,
+        3.5933808521444917
+      ],
+      "bytes": 8660,
+      "lod_for": "broadleaf"
+    },
+    {
+      "name": "pine_detail",
+      "file": "res://assets/kasargi-trees/pine_detail.glb",
+      "native_size": [
+        5.0,
+        8.8,
+        4.755282581475768
+      ],
+      "bytes": 10884,
+      "lod_for": "pine"
+    },
+    {
+      "name": "pine_lod",
+      "file": "res://assets/kasargi-trees/pine_lod.glb",
+      "native_size": [
+        5.0,
+        8.8,
+        4.755282581475768
+      ],
+      "bytes": 9724,
+      "lod_for": "pine"
+    },
+    {
+      "name": "birch_detail",
+      "file": "res://assets/kasargi-trees/birch_detail.glb",
+      "native_size": [
+        4.4,
+        8.25,
+        2.8727469423673995
+      ],
+      "bytes": 17024,
+      "lod_for": "birch"
+    },
+    {
+      "name": "birch_lod",
+      "file": "res://assets/kasargi-trees/birch_lod.glb",
+      "native_size": [
+        4.4,
+        8.25,
+        2.8727469423673995
+      ],
+      "bytes": 8660,
+      "lod_for": "birch"
+    }
+  ],
+  "license": "Original procedural tree assets created for KASARGI; CC0 1.0"
+}

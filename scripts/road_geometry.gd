@@ -63,7 +63,7 @@ static func distance_to_polyline(point: Vector2, points: Array[Vector2]) -> floa
 		result = minf(result, point_segment_distance(point, points[index], points[index + 1]))
 	return result
 
-static func build_ribbon_mesh(points: Array[Vector2], width: float, height: float = 0.025) -> ArrayMesh:
+static func build_ribbon_mesh(points: Array[Vector2], width: float, height: float = 0.025, height_provider: Callable = Callable()) -> ArrayMesh:
 	if points.size() < 2 or width <= 0.0:
 		return null
 	var vertices := PackedVector3Array()
@@ -80,10 +80,13 @@ static func build_ribbon_mesh(points: Array[Vector2], width: float, height: floa
 		var normal := Vector2(-tangent.y, tangent.x)
 		var offset := normal * width * 0.5
 		var point := points[index]
+		var base_height := height
+		if height_provider.is_valid():
+			base_height += float(height_provider.call(point))
 		if index > 0:
 			traversed += points[index - 1].distance_to(point)
-		vertices.append(Vector3(point.x + offset.x, height, point.y + offset.y))
-		vertices.append(Vector3(point.x - offset.x, height, point.y - offset.y))
+		vertices.append(Vector3(point.x + offset.x, base_height, point.y + offset.y))
+		vertices.append(Vector3(point.x - offset.x, base_height, point.y - offset.y))
 		normals.append(Vector3.UP)
 		normals.append(Vector3.UP)
 		uv.append(Vector2(0.0, traversed / 4.0))
@@ -106,17 +109,20 @@ static func build_ribbon_mesh(points: Array[Vector2], width: float, height: floa
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	return mesh
 
-static func build_disc_mesh(center: Vector2, radius: float, height: float, segments: int = 24) -> ArrayMesh:
+static func build_disc_mesh(center: Vector2, radius: float, height: float, segments: int = 24, height_provider: Callable = Callable()) -> ArrayMesh:
 	if radius <= 0.0 or segments < 3:
 		return null
-	var vertices := PackedVector3Array([Vector3(center.x, height, center.y)])
+	var base_height := height
+	if height_provider.is_valid():
+		base_height += float(height_provider.call(center))
+	var vertices := PackedVector3Array([Vector3(center.x, base_height, center.y)])
 	var normals := PackedVector3Array([Vector3.UP])
 	var uv := PackedVector2Array([Vector2(0.5, 0.5)])
 	var indices := PackedInt32Array()
 	for index in range(segments):
 		var angle := TAU * float(index) / float(segments)
 		var point := center + Vector2(cos(angle), sin(angle)) * radius
-		vertices.append(Vector3(point.x, height, point.y))
+		vertices.append(Vector3(point.x, base_height, point.y))
 		normals.append(Vector3.UP)
 		uv.append(Vector2(0.5 + cos(angle) * 0.5, 0.5 + sin(angle) * 0.5))
 	for index in range(segments):

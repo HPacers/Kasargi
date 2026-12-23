@@ -42,7 +42,7 @@ func register_building(building: Node3D) -> void:
 	})
 
 func register_tree(container: Node3D, detail: Node3D, proxy: Node3D) -> void:
-	entries.append({"root": container, "detail": detail, "proxy": proxy, "near": 85.0, "far": 190.0})
+	entries.append({"root": container, "detail": detail, "proxy": proxy, "near": 70.0, "far": 300.0})
 
 func update(player_position: Vector3, quality: String) -> void:
 	var factor: float = {"low": 0.55, "medium": 1.0, "high": 1.35}.get(quality, 1.0)
@@ -57,4 +57,4 @@ func update(player_position: Vector3, quality: String) -> void:
 		if is_instance_valid(detail):
 			detail.visible = detailed
 		if is_instance_valid(proxy):
-			proxy.visible = not detailed and distance < float(entry["far"]) * factor
+			proxy.visible = not detailed

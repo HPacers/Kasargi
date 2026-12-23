@@ -71,7 +71,8 @@ static func get_roads() -> Array:
 
 static func get_labels() -> Array:
 	var result: Array = []
-	for entry in get_data().get("labels", []):
+	var source: Array = get_layout_data().get("labels", []) if has_layout() else get_data().get("labels", [])
+	for entry in source:
 		var copy: Dictionary = entry.duplicate()
 		copy["position"] = Vector2(float(entry["position"][0]), float(entry["position"][1]))
 		result.append(copy)
@@ -169,6 +170,17 @@ static func get_villages() -> Array:
 
 static func get_region() -> Dictionary:
 	return get_layout_data().get("region", {}).duplicate(true)
+
+static func get_terrain() -> Dictionary:
+	var source: Dictionary = get_layout_data().get("terrain", {})
+	if source.is_empty():
+		return {}
+	var result := source.duplicate(true)
+	var heights := PackedFloat32Array()
+	for value in source.get("heights", []):
+		heights.append(float(value))
+	result["heights"] = heights
+	return result
 
 static func get_attribution() -> String:
 	return str(get_data().get("attribution", "OpenStreetMap contributors"))

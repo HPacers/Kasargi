@@ -51,7 +51,10 @@ func run() -> void:
 	var raw_roads := CityMapData.get_osm_roads()
 	check_condition(roads.size() >= raw_roads.size() and roads.size() >= 30, "core and regional road corridors are retained")
 	check_condition(float(layout.get("region", {}).get("area_km2", 0.0)) >= 5.0, "regional map covers at least five square kilometers")
-	check_condition(CityMapData.get_villages().size() >= 7, "real nearby village names are present")
+	var village_names: Array[String] = []
+	for village in CityMapData.get_villages():
+		village_names.append(str(village["name"]))
+	check_condition(CityMapData.get_villages().size() == 5 and village_names.has("Абдырова") and village_names.has("Долгодеревенское"), "reference village names are present")
 	check_condition(CityMapData.get_trees().size() >= 100, "regional trees are present on the map")
 	var smoothing_matches := true
 	for road_index in range(mini(roads.size(), raw_roads.size())):

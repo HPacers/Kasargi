@@ -1,23 +1,34 @@
 extends Node3D
 
+const WAVE_AMPLITUDE := 0.38
 const WATER_SHADER := """
 shader_type spatial;
 render_mode cull_disabled;
 uniform vec4 shallow_color : source_color = vec4(0.10, 0.48, 0.58, 1.0);
 uniform vec4 deep_color : source_color = vec4(0.025, 0.16, 0.25, 1.0);
+uniform sampler2D ripple_normal : hint_default_white, filter_linear_mipmap;
 varying float wave_height;
+varying vec3 world_position;
 void vertex() {
-	float first_wave = sin(VERTEX.x * 0.075 + TIME * 1.3);
-	float second_wave = cos(VERTEX.z * 0.095 + TIME * 1.1);
-	wave_height = (first_wave + second_wave) * 0.5;
-	VERTEX.y += wave_height * 0.12;
+	vec3 world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	float first_wave = sin(world.x * 0.16 + TIME * 1.4);
+	float second_wave = sin(world.z * 0.23 - TIME * 1.15);
+	float third_wave = sin((world.x + world.z) * 0.41 + TIME * 2.0);
+	wave_height = (first_wave + second_wave + third_wave) / 3.0;
+	VERTEX.y += wave_height * 0.38;
+	world_position = world;
 }
 void fragment() {
-	ALBEDO = mix(deep_color.rgb, shallow_color.rgb, 0.5 + wave_height * 0.25);
-	ROUGHNESS = 0.14;
-	METALLIC = 0.32;
-	SPECULAR = 0.65;
-	EMISSION = deep_color.rgb * 0.025;
+	vec2 ripple_uv = world_position.xz * 0.075 + vec2(TIME * 0.018, -TIME * 0.014);
+	vec3 ripple = texture(ripple_normal, ripple_uv).rgb * 2.0 - 1.0;
+	NORMAL_MAP = ripple;
+	NORMAL_MAP_DEPTH = 0.55;
+	float bands = sin(world_position.x * 1.8 + world_position.z * 1.1 + TIME * 2.2) * 0.5 + 0.5;
+	ALBEDO = mix(deep_color.rgb, shallow_color.rgb, 0.48 + wave_height * 0.22 + bands * 0.08);
+	ROUGHNESS = 0.12 + bands * 0.05;
+	METALLIC = 0.28;
+	SPECULAR = 0.70;
+	EMISSION = deep_color.rgb * 0.018;
 }
 """
 
@@ -25,20 +36,39 @@ var polygons: Array = []
 var bodies: Array[Dictionary] = []
 var time := 0.0
 var surface_offset := 0.22
+var ripple_texture: NoiseTexture2D
 
 func _ready() -> void:
 	add_to_group("water_system")
 
 func configure(water_polygons: Array) -> void:
 	polygons = water_polygons
+	for body in bodies:
+		if is_instance_valid(body["mesh"]):
+			body["mesh"].queue_free()
+	bodies.clear()
+	var noise := FastNoiseLite.new()
+	noise.frequency = 0.12
+	noise.fractal_octaves = 3
+	ripple_texture = NoiseTexture2D.new()
+	ripple_texture.noise = noise
+	ripple_texture.width = 128
+	ripple_texture.height = 128
+	ripple_texture.seamless = true
+	ripple_texture.as_normal_map = true
+	ripple_texture.bump_strength = 5.0
 	for polygon in polygons:
+		var mesh := _build_grid(polygon)
+		if mesh == null:
+			continue
 		var body := MeshInstance3D.new()
 		body.name = "DynamicWater"
-		body.mesh = _build_grid(polygon)
+		body.mesh = mesh
 		var material := ShaderMaterial.new()
 		var shader := Shader.new()
 		shader.code = WATER_SHADER
 		material.shader = shader
+		material.set_shader_parameter("ripple_normal", ripple_texture)
 		body.material_override = material
 		body.position.y = surface_offset
 		add_child(body)
@@ -70,12 +100,13 @@ func _build_grid(polygon: Array[Vector2]) -> ArrayMesh:
 		maximum.y = maxf(maximum.y, point.y)
 	var width := maximum.x - minimum.x
 	var depth := maximum.y - minimum.y
-	var columns := clampi(int(ceil(width / 18.0)), 1, 32)
-	var rows := clampi(int(ceil(depth / 18.0)), 1, 32)
+	var columns := clampi(int(ceil(width / 5.0)), 1, 160)
+	var rows := clampi(int(ceil(depth / 5.0)), 1, 160)
 	var vertices := PackedVector3Array()
 	var normals := PackedVector3Array()
 	var uv := PackedVector2Array()
 	var indices := PackedInt32Array()
+	var vertex_map: Dictionary = {}
 	for z_index in range(rows):
 		for x_index in range(columns):
 			var x0 := minimum.x + width * float(x_index) / float(columns)
@@ -84,20 +115,18 @@ func _build_grid(polygon: Array[Vector2]) -> ArrayMesh:
 			var z1 := minimum.y + depth * float(z_index + 1) / float(rows)
 			if not _point_in_polygon(Vector2((x0 + x1) * 0.5, (z0 + z1) * 0.5), polygon):
 				continue
-			var base := vertices.size()
-			vertices.append(Vector3(x0, 0.0, z0))
-			vertices.append(Vector3(x1, 0.0, z0))
-			vertices.append(Vector3(x1, 0.0, z1))
-			vertices.append(Vector3(x0, 0.0, z1))
-			for point in [Vector2(x0, z0), Vector2(x1, z0), Vector2(x1, z1), Vector2(x0, z1)]:
-				normals.append(Vector3.UP)
-				uv.append(point / 20.0)
-			indices.append(base)
-			indices.append(base + 1)
-			indices.append(base + 2)
-			indices.append(base)
-			indices.append(base + 2)
-			indices.append(base + 3)
+			var corners := [Vector2(x0, z0), Vector2(x1, z0), Vector2(x1, z1), Vector2(x0, z1)]
+			var cell_indices: Array[int] = []
+			for corner_index in range(4):
+				var grid_key := (z_index + (1 if corner_index >= 2 else 0)) * (columns + 1) + x_index + (1 if corner_index in [1, 2] else 0)
+				if not vertex_map.has(grid_key):
+					var point: Vector2 = corners[corner_index]
+					vertex_map[grid_key] = vertices.size()
+					vertices.append(Vector3(point.x, 0.0, point.y))
+					normals.append(Vector3.UP)
+					uv.append(point / 20.0)
+				cell_indices.append(int(vertex_map[grid_key]))
+			indices.append_array(PackedInt32Array([cell_indices[0], cell_indices[2], cell_indices[1], cell_indices[0], cell_indices[3], cell_indices[2]]))
 	if vertices.is_empty():
 		return null
 	var arrays: Array = []
@@ -111,8 +140,10 @@ func _build_grid(polygon: Array[Vector2]) -> ArrayMesh:
 	return mesh
 
 func surface_height(point: Vector3) -> float:
-	var wave := (sin(point.x * 0.075 + time * 1.3) + cos(point.z * 0.095 + time * 1.1)) * 0.06
-	return surface_offset + wave
+	var first_wave := sin(point.x * 0.16 + time * 1.4)
+	var second_wave := sin(point.z * 0.23 - time * 1.15)
+	var third_wave := sin((point.x + point.z) * 0.41 + time * 2.0)
+	return surface_offset + (first_wave + second_wave + third_wave) / 3.0 * WAVE_AMPLITUDE
 
 func is_in_water(point: Vector3) -> bool:
 	var planar := Vector2(point.x, point.z)

@@ -11,6 +11,7 @@ const ThirdPersonCamera = preload("res://scripts/third_person_camera.gd")
 const AudioManager = preload("res://scripts/audio_manager.gd")
 const Door = preload("res://scripts/door.gd")
 const QuestMarker = preload("res://scripts/quest_marker.gd")
+const RoadGeometry = preload("res://scripts/road_geometry.gd")
 const CARS := "res://assets/kenney/car-kit/Models/GLB format/"
 const QCARS := "res://assets/quaternius/Realistic Car Pack/"
 const CHARACTERS := "res://assets/quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/"
@@ -105,11 +106,21 @@ func spawn_npcs() -> void:
 	for village in CityMapData.get_villages():
 		var center: Vector2 = village["center"]
 		spawn_npc("Житель " + str(village["name"]), "", CHARACTERS + "Superhero_Female_FullBody.gltf" if village["id"].hash() % 2 == 0 else CHARACTERS + "Superhero_Male_FullBody.gltf", Vector3(center.x, 0.0, center.y), [], false)
+	var zones: Array = world.pedestrian_network.zones
+	var ambient_index := 0
+	while get_tree().get_nodes_in_group("npc").size() < 64 and ambient_index < 256 and not zones.is_empty():
+		var zone: Dictionary = zones[ambient_index % zones.size()]
+		var route: Array[Vector3] = world.pedestrian_network.route_for_zone(str(zone["id"]))
+		if route.size() >= 3:
+			var point: Vector3 = route[(ambient_index * 3) % route.size()]
+			var path := CHARACTERS + ("Superhero_Female_FullBody.gltf" if ambient_index % 2 == 0 else "Superhero_Male_FullBody.gltf")
+			spawn_npc("Житель " + str(ambient_index + 1), "", path, point, route, false, str(zone["id"]))
+		ambient_index += 1
 
-func spawn_npc(npc_name: String, quest_id: String, path: String, position_value: Vector3, points: Array[Vector3] = [], stationary: bool = false) -> Node3D:
+func spawn_npc(npc_name: String, quest_id: String, path: String, position_value: Vector3, points: Array[Vector3] = [], stationary: bool = false, forced_zone: String = "") -> Node3D:
 	var npc := NPC_SCENE.instantiate() as CharacterBody3D
 	var network: RefCounted = world.pedestrian_network
-	var zone_id: String = str(network.nearest_zone_id(position_value))
+	var zone_id: String = forced_zone if not forced_zone.is_empty() else str(network.nearest_zone_id(position_value))
 	match quest_id:
 		"aina":
 			zone_id = "park"
@@ -122,6 +133,7 @@ func spawn_npc(npc_name: String, quest_id: String, path: String, position_value:
 		"villa":
 			zone_id = "south_villas"
 	var safe_position: Vector3 = network.nearest_safe_point(position_value, zone_id)
+	safe_position.y = world.height_at(Vector2(safe_position.x, safe_position.z))
 	var safe_points: Array[Vector3] = []
 	if not stationary:
 		safe_points = network.sanitize_route(points, zone_id)
@@ -131,6 +143,7 @@ func spawn_npc(npc_name: String, quest_id: String, path: String, position_value:
 	npc.pedestrian_network = network
 	npc.set_meta("quest_id", quest_id)
 	add_child(npc)
+	npc.position.y = world.height_at(Vector2(npc.position.x, npc.position.z))
 	return npc
 
 func spawn_vehicles() -> void:
@@ -153,11 +166,68 @@ func spawn_vehicles() -> void:
 	spawn_vehicle("Гоночный", CARS + "race.glb", Vector3(65.0, 0.0, -40.0), [], false)
 	spawn_vehicle("Спорткар 2", QCARS + "SportsCar2.fbx", Vector3(-20.0, 0.0, 35.0), [], false)
 	spawn_vehicle("Трактор", CARS + "tractor.glb", Vector3(-90.0, 0.0, 105.0), [], false)
-	var ring_route: Array[Vector3] = []
-	for index in range(0, 96, 4):
-		var angle := TAU * float(index) / 96.0
-		ring_route.append(Vector3(cos(angle) * 1000.0, 0.0, sin(angle) * 780.0))
-	spawn_vehicle("Кольцевое такси", QCARS + "NormalCar2.fbx", ring_route[0], ring_route, true)
+	_spawn_reference_traffic()
+
+func _make_traffic_route(road: Dictionary) -> Array[Vector3]:
+	var points: Array[Vector2] = road.get("points", [])
+	var length := RoadGeometry.polyline_length(points)
+	if length < 90.0:
+		return []
+	var forward: Array[Vector3] = []
+	var distance := 0.0
+	while distance < length:
+		var sample := RoadGeometry.sample_polyline(points, distance)
+		var point: Vector2 = sample["position"]
+		forward.append(Vector3(point.x, world.height_at(point), point.y))
+		distance += 32.0
+	if forward.size() < 3:
+		return []
+	var route: Array[Vector3] = forward.duplicate()
+	for index in range(forward.size() - 2, 0, -1):
+		route.append(forward[index])
+	return route
+
+func _spawn_reference_traffic() -> void:
+	var routes: Array[Array] = []
+	for road in CityMapData.get_roads():
+		var route := _make_traffic_route(road)
+		if route.size() >= 4:
+			routes.append(route)
+	if routes.is_empty():
+		return
+	var occupied: Array[Vector3] = []
+	for vehicle in get_tree().get_nodes_in_group("vehicle"):
+		occupied.append(vehicle.global_position)
+	var models := [QCARS + "NormalCar1.fbx", QCARS + "NormalCar2.fbx", QCARS + "Taxi.fbx", QCARS + "SUV.fbx", QCARS + "SportsCar.fbx", CARS + "sedan.glb", CARS + "hatchback-sports.glb", CARS + "van.glb"]
+	var route_index := 0
+	var attempts := 0
+	while get_tree().get_nodes_in_group("vehicle").size() < 64 and attempts < 512 and not routes.is_empty():
+		var route: Array[Vector3] = routes[route_index % routes.size()]
+		var blocked := false
+		for point in route:
+			for occupied_point in occupied:
+				if Vector2(point.x, point.z).distance_to(Vector2(occupied_point.x, occupied_point.z)) < 12.0:
+					blocked = true
+					break
+			if blocked:
+				break
+		var start_index := 0
+		var start := Vector3.ZERO
+		if not blocked:
+			start_index = (attempts * 5 + route_index * 3) % route.size()
+			start = route[start_index]
+			for vehicle in get_tree().get_nodes_in_group("vehicle"):
+				if Vector2(start.x, start.z).distance_to(Vector2(vehicle.global_position.x, vehicle.global_position.z)) < 10.0:
+					blocked = true
+					break
+		if not blocked:
+			var ordered: Array[Vector3] = []
+			for offset in range(1, route.size() + 1):
+				ordered.append(route[(start_index + offset) % route.size()])
+			var vehicle_name := "Трафик " + str(attempts + 1)
+			spawn_vehicle(vehicle_name, models[attempts % models.size()], start, ordered, true)
+		route_index += 1
+		attempts += 1
 
 func spawn_door(interaction_name: String, position_value: Vector3, arrival: Vector3) -> Node3D:
 	var door := Door.new()
@@ -169,7 +239,7 @@ func spawn_door(interaction_name: String, position_value: Vector3, arrival: Vect
 func spawn_vehicle(vehicle_name: String, path: String, position_value: Vector3, route: Array[Vector3], autopilot: bool) -> Node3D:
 	var vehicle := VEHICLE_SCENE.instantiate() as CharacterBody3D
 	vehicle.configure(vehicle_name, path, route, autopilot)
-	vehicle.position = position_value
+	vehicle.position = Vector3(position_value.x, world.height_at(Vector2(position_value.x, position_value.z)) + 0.08, position_value.z)
 	add_child(vehicle)
 	return vehicle
 
@@ -348,7 +418,7 @@ func load_game() -> void:
 	quest_manager.quest_changed.emit()
 
 func density_ratio(value: String) -> float:
-	return {"low": 0.35, "medium": 0.65, "high": 0.85, "full": 1.0}.get(value, 1.0)
+	return {"low": 0.18, "medium": 0.38, "high": 0.65, "full": 1.0}.get(value, 1.0)
 
 func apply_density(group_name: String, ratio: float) -> void:
 	var nodes := get_tree().get_nodes_in_group(group_name)

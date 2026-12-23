@@ -108,13 +108,19 @@ func apply_vehicle(node: Node, paint: Color) -> void:
 	for child in node.get_children():
 		apply_vehicle(child, paint)
 
-func apply_tree(node: Node) -> void:
+func apply_tree(node: Node, variant: String = "broadleaf") -> void:
 	if node is MeshInstance3D:
 		var lower_name := node.name.to_lower()
 		var source: Material = (node as MeshInstance3D).get_active_material(0)
 		if lower_name.contains("trunk") or lower_name.contains("wood"):
-			(node as MeshInstance3D).material_override = _derived_material(source, Color(0.25, 0.16, 0.09), 0.92, 0.0)
+			var bark := Color(0.78, 0.80, 0.72) if variant == "birch" else Color(0.25, 0.16, 0.09)
+			(node as MeshInstance3D).material_override = _derived_material(source, bark, 0.92, 0.0)
 		else:
-			(node as MeshInstance3D).material_override = _derived_material(source, Color(0.20, 0.42, 0.18), 0.88, 0.0)
+			var leaf := Color(0.16, 0.40, 0.14)
+			if variant == "pine":
+				leaf = Color(0.08, 0.27, 0.16)
+			elif variant == "birch":
+				leaf = Color(0.30, 0.48, 0.18)
+			(node as MeshInstance3D).material_override = _derived_material(source, leaf, 0.90, 0.0)
 	for child in node.get_children():
-		apply_tree(child)
+		apply_tree(child, variant)
