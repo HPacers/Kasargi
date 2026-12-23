@@ -14,6 +14,7 @@ var model: Node3D
 var animation_player: AnimationPlayer
 var pedestrian_network: RefCounted
 var zone_id := ""
+var simulation_timer := 0.0
 
 func configure(npc_name: String, path: String, points: Array[Vector3] = [], is_stationary: bool = false) -> void:
 	display_name = npc_name
@@ -37,23 +38,43 @@ func _ready() -> void:
 		hair_file = "Hair_Buns.gltf" if female else "Hair_Beard.gltf"
 	model = models.instantiate_human(model_path, self, Vector3.ZERO, 1.0, PI, female, hair_file)
 	if model != null:
+		if str(get_meta("quest_id", "")).is_empty():
+			_set_shadows(model, false)
 		animation_player = models.find_animation_player(model)
 		models.play_human_animation(model, "idle")
 	add_to_group("npc")
 	if pedestrian_network != null:
 		position = pedestrian_network.nearest_safe_point(position, zone_id)
 
+func _set_shadows(node: Node, enabled: bool) -> void:
+	if node is MeshInstance3D:
+		(node as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if enabled else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for child in node.get_children():
+		_set_shadows(child, enabled)
+
+func _set_animation_active(active: bool) -> void:
+	if model == null:
+		return
+	for animation_player in model.get_meta("human_animation_players", []):
+		animation_player.active = active
+
 func _physics_process(delta: float) -> void:
+	simulation_timer -= delta
+	if simulation_timer > 0.0:
+		return
 	if player == null or not is_instance_valid(player):
 		player = get_tree().get_first_node_in_group("player") as Node3D
 	if player == null:
 		return
 	var distance_to_player := global_position.distance_to(player.global_position)
 	if model != null:
-		model.visible = distance_to_player < 140.0
-	if distance_to_player > 55.0:
-		models.play_human_animation(model, "idle")
+		model.visible = distance_to_player < 100.0
+	if distance_to_player > 40.0:
+		simulation_timer = 0.35
+		_set_animation_active(false)
 		return
+	simulation_timer = 0.0
+	_set_animation_active(true)
 	if distance_to_player < 3.2:
 		var look_direction := player.global_position - global_position
 		rotation.y = atan2(-look_direction.x, -look_direction.z)

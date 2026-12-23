@@ -3,6 +3,7 @@ extends Control
 signal open_requested
 
 const CityMapData = preload("res://scripts/city_map_data.gd")
+const MINIMAP_SPAN := 1800.0
 
 var player: Node3D
 var world: Node3D
@@ -15,8 +16,11 @@ func _ready() -> void:
 	tooltip_text = "Открыть карту"
 
 func map_point(point: Vector3) -> Vector2:
-	var scale_value := minf(size.x, size.y) / CityMapData.MAP_SIZE
-	return size * 0.5 + Vector2(point.x, point.z) * scale_value
+	var scale_value := minf(size.x, size.y) / MINIMAP_SPAN
+	var center := Vector2.ZERO
+	if player != null:
+		center = Vector2(player.global_position.x, player.global_position.z)
+	return size * 0.5 + (Vector2(point.x, point.z) - center) * scale_value
 
 func _gui_input(event: InputEvent) -> void:
 	if (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed) or (event is InputEventScreenTouch and event.pressed):
@@ -25,7 +29,7 @@ func _gui_input(event: InputEvent) -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.025, 0.055, 0.085, 0.94))
-	var scale_value := minf(size.x, size.y) / CityMapData.MAP_SIZE
+	var scale_value := minf(size.x, size.y) / MINIMAP_SPAN
 	for polygon in CityMapData.get_water_polygons():
 		var points := PackedVector2Array()
 		for point in polygon:

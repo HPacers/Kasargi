@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 IMAGE_PATH = ROOT / "assets/data/kasargi_reference.png"
 OUTPUT_PATH = ROOT / "assets/data/kasargi_reference.json"
 KASARGI_PIXEL = (210.0, 520.0)
-GAME_SCALE = 1.8
+GAME_SCALE = 2.7
 CORE_CLIP = 260.0
 
 

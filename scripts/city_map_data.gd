@@ -2,9 +2,9 @@ extends RefCounted
 
 const DATA_PATH := "res://assets/data/kasargi_map.json"
 const LAYOUT_PATH := "res://assets/data/kasargi_layout.json"
-const MAP_SIZE := 3000.0
-const MIN_COORDINATE := -1500.0
-const MAX_COORDINATE := 1500.0
+const MAP_SIZE := 4500.0
+const MIN_COORDINATE := -2250.0
+const MAX_COORDINATE := 2250.0
 
 static var _data: Dictionary = {}
 static var _layout: Dictionary = {}

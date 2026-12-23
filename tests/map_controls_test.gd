@@ -23,6 +23,7 @@ func run() -> void:
 	check_condition(int(ProjectSettings.get_setting("display/window/handheld/orientation", 1)) == 0, "Android orientation is landscape")
 	check_condition(str(ProjectSettings.get_setting("display/window/stretch/aspect", "")) == "expand", "stretch aspect expands without letterboxing")
 	check_condition(CityMapData.get_water_polygons().size() >= 2, "reference-inspired water bodies exist")
+	check_condition(main.hud.minimap.MINIMAP_SPAN < CityMapData.MAP_SIZE, "minimap uses a larger local map scale")
 	var wide_roads := true
 	for road in CityMapData.get_roads():
 		wide_roads = wide_roads and float(road["width"]) >= 10.0

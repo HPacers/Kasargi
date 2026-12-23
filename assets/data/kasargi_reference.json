@@ -6,7 +6,7 @@
       210.0,
       520.0
     ],
-    "game_scale": 1.8,
+    "game_scale": 2.7,
     "core_clip": 260.0
   },
   "roads": [
@@ -17,20 +17,20 @@
       "width": 10.0,
       "points": [
         [
-          597.15,
-          -757.8
+          895.725,
+          -1136.7
         ],
         [
-          606.6,
-          -750.6
+          909.9,
+          -1125.9
         ],
         [
-          626.4,
-          -754.2
+          939.6,
+          -1131.3
         ],
         [
-          633.24,
-          -745.2
+          949.86,
+          -1117.8
         ]
       ],
       "source": "kasargi_reference.png"
@@ -42,12 +42,12 @@
       "width": 10.0,
       "points": [
         [
-          597.15,
-          -757.8
+          895.725,
+          -1136.7
         ],
         [
-          585.72,
-          -752.04
+          878.58,
+          -1128.06
         ]
       ],
       "source": "kasargi_reference.png"
@@ -59,12 +59,12 @@
       "width": 10.0,
       "points": [
         [
-          597.15,
-          -757.8
+          895.725,
+          -1136.7
         ],
         [
-          605.782,
-          -769.745
+          908.673,
+          -1154.618
         ]
       ],
       "source": "kasargi_reference.png"
@@ -76,20 +76,20 @@
       "width": 10.0,
       "points": [
         [
-          1262.88,
-          -35.28
+          1894.32,
+          -52.92
         ],
         [
-          1267.2,
-          -30.6
+          1900.8,
+          -45.9
         ],
         [
-          1270.8,
-          -34.2
+          1906.2,
+          -51.3
         ],
         [
-          1268.4,
-          -39.0
+          1902.6,
+          -58.5
         ]
       ],
       "source": "kasargi_reference.png"
@@ -101,12 +101,12 @@
       "width": 10.0,
       "points": [
         [
-          1262.88,
-          -35.28
+          1894.32,
+          -52.92
         ],
         [
-          1254.6,
-          -38.52
+          1881.9,
+          -57.78
         ]
       ],
       "source": "kasargi_reference.png"
@@ -118,12 +118,12 @@
       "width": 10.0,
       "points": [
         [
-          1246.2,
-          -44.4
+          1869.3,
+          -66.6
         ],
         [
-          1245.3,
-          -36.9
+          1867.95,
+          -55.35
         ]
       ],
       "source": "kasargi_reference.png"
@@ -135,12 +135,12 @@
       "width": 10.0,
       "points": [
         [
-          1246.2,
-          -44.4
+          1869.3,
+          -66.6
         ],
         [
-          1235.52,
-          -40.32
+          1853.28,
+          -60.48
         ]
       ],
       "source": "kasargi_reference.png"
@@ -152,16 +152,16 @@
       "width": 10.0,
       "points": [
         [
-          1344.15,
-          -178.2
+          2016.225,
+          -267.3
         ],
         [
-          1339.2,
-          -138.6
+          2008.8,
+          -207.9
         ],
         [
-          1338.75,
-          -82.8
+          2008.125,
+          -124.2
         ]
       ],
       "source": "kasargi_reference.png"
@@ -173,12 +173,12 @@
       "width": 10.0,
       "points": [
         [
-          1344.15,
-          -178.2
+          2016.225,
+          -267.3
         ],
         [
-          1328.4,
-          -176.85
+          1992.6,
+          -265.275
         ]
       ],
       "source": "kasargi_reference.png"
@@ -190,16 +190,16 @@
       "width": 10.0,
       "points": [
         [
-          495.0,
-          51.75
+          742.5,
+          77.625
         ],
         [
-          518.4,
-          52.2
+          777.6,
+          78.3
         ],
         [
-          570.6,
-          41.4
+          855.9,
+          62.1
         ]
       ],
       "source": "kasargi_reference.png"
@@ -211,12 +211,12 @@
       "width": 10.0,
       "points": [
         [
-          662.914,
-          -749.829
+          994.371,
+          -1124.743
         ],
         [
-          678.15,
-          -748.8
+          1017.225,
+          -1123.2
         ]
       ],
       "source": "kasargi_reference.png"
@@ -228,12 +228,12 @@
       "width": 10.0,
       "points": [
         [
-          662.914,
-          -749.829
+          994.371,
+          -1124.743
         ],
         [
-          652.2,
-          -733.8
+          978.3,
+          -1100.7
         ]
       ],
       "source": "kasargi_reference.png"
@@ -245,12 +245,12 @@
       "width": 10.0,
       "points": [
         [
-          662.914,
-          -749.829
+          994.371,
+          -1124.743
         ],
         [
-          661.95,
-          -768.6
+          992.925,
+          -1152.9
         ]
       ],
       "source": "kasargi_reference.png"
@@ -262,12 +262,12 @@
       "width": 10.0,
       "points": [
         [
-          1338.75,
-          -82.8
+          2008.125,
+          -124.2
         ],
         [
-          1322.1,
-          -81.9
+          1983.15,
+          -122.85
         ]
       ],
       "source": "kasargi_reference.png"
@@ -279,16 +279,16 @@
       "width": 10.0,
       "points": [
         [
-          1222.2,
-          -123.075
+          1833.3,
+          -184.613
         ],
         [
-          1234.8,
-          -117.0
+          1852.2,
+          -175.5
         ],
         [
-          1247.4,
-          -119.25
+          1871.1,
+          -178.875
         ]
       ],
       "source": "kasargi_reference.png"
@@ -300,16 +300,16 @@
       "width": 10.0,
       "points": [
         [
-          1222.2,
-          -123.075
+          1833.3,
+          -184.613
         ],
         [
-          1202.4,
-          -136.8
+          1803.6,
+          -205.2
         ],
         [
-          1197.969,
-          -132.231
+          1796.954,
+          -198.346
         ]
       ],
       "source": "kasargi_reference.png"
@@ -321,16 +321,16 @@
       "width": 10.0,
       "points": [
         [
-          1078.875,
-          -32.625
+          1618.312,
+          -48.938
         ],
         [
-          1080.0,
-          -27.0
+          1620.0,
+          -40.5
         ],
         [
-          1103.4,
-          -27.45
+          1655.1,
+          -41.175
         ]
       ],
       "source": "kasargi_reference.png"
@@ -342,383 +342,20 @@
       "width": 10.0,
       "points": [
         [
-          1078.875,
-          -32.625
+          1618.312,
+          -48.938
         ],
         [
-          1074.6,
-          -28.8
-        ],
-        [
-          1063.8,
-          -28.8
-        ],
-        [
-          1056.96,
-          -34.2
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          -115.2,
-          -734.85
-        ],
-        [
-          -95.4,
-          -736.2
-        ],
-        [
-          -79.92,
-          -765.0
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1265.4,
-          -74.25
-        ],
-        [
-          1270.8,
-          -93.6
-        ],
-        [
-          1272.15,
-          -120.6
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1265.4,
-          -74.25
-        ],
-        [
-          1276.2,
-          -70.2
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1114.92,
-          -70.92
-        ],
-        [
-          1117.8,
-          -58.05
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1114.92,
-          -70.92
-        ],
-        [
-          1096.65,
-          -72.0
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1197.969,
-          -132.231
-        ],
-        [
-          1202.4,
-          -143.55
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          605.782,
-          -769.745
-        ],
-        [
-          603.0,
-          -777.6
-        ],
-        [
-          588.6,
-          -783.0
-        ],
-        [
-          584.4,
-          -789.0
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1172.25,
-          -208.8
-        ],
-        [
-          1188.0,
-          -208.44
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1172.25,
-          -208.8
-        ],
-        [
-          1172.16,
-          -262.8
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1199.55,
-          -40.05
-        ],
-        [
-          1206.6,
-          -49.8
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1282.95,
-          -295.2
-        ],
-        [
-          1279.8,
-          -322.2
-        ],
-        [
-          1265.4,
-          -327.6
-        ],
-        [
-          1260.0,
-          -324.36
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1282.95,
-          -295.2
-        ],
-        [
-          1262.16,
-          -293.4
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          -30.6,
-          -422.64
-        ],
-        [
-          -30.6,
-          -442.8
-        ],
-        [
-          -36.6,
-          -469.2
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          -30.6,
-          -422.64
-        ],
-        [
-          -15.686,
-          -429.429
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          661.95,
-          -768.6
-        ],
-        [
-          666.0,
-          -784.8
-        ],
-        [
-          664.2,
-          -793.8
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1247.4,
-          -119.25
-        ],
-        [
-          1258.2,
-          -118.35
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1247.4,
-          -119.25
-        ],
-        [
-          1245.6,
-          -156.6
-        ],
-        [
-          1248.3,
-          -164.1
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1111.903,
-          -38.11
-        ],
-        [
-          1125.0,
-          -51.84
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1111.903,
-          -38.11
-        ],
-        [
-          1123.2,
+          1611.9,
           -43.2
         ],
         [
-          1124.4,
-          -29.4
+          1595.7,
+          -43.2
+        ],
+        [
+          1585.44,
+          -51.3
         ]
       ],
       "source": "kasargi_reference.png"
@@ -730,16 +367,749 @@
       "width": 10.0,
       "points": [
         [
-          1111.903,
-          -38.11
+          -172.8,
+          -1102.275
         ],
         [
-          1103.4,
+          -143.1,
+          -1104.3
+        ],
+        [
+          -119.88,
+          -1147.5
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1898.1,
+          -111.375
+        ],
+        [
+          1906.2,
+          -140.4
+        ],
+        [
+          1908.225,
+          -180.9
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1898.1,
+          -111.375
+        ],
+        [
+          1914.3,
+          -105.3
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1672.38,
+          -106.38
+        ],
+        [
+          1676.7,
+          -87.075
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1672.38,
+          -106.38
+        ],
+        [
+          1644.975,
+          -108.0
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1796.954,
+          -198.346
+        ],
+        [
+          1803.6,
+          -215.325
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          908.673,
+          -1154.618
+        ],
+        [
+          904.5,
+          -1166.4
+        ],
+        [
+          882.9,
+          -1174.5
+        ],
+        [
+          876.6,
+          -1183.5
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1758.375,
+          -313.2
+        ],
+        [
+          1782.0,
+          -312.66
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1758.375,
+          -313.2
+        ],
+        [
+          1758.24,
+          -394.2
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1799.325,
+          -60.075
+        ],
+        [
+          1809.9,
+          -74.7
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1924.425,
+          -442.8
+        ],
+        [
+          1919.7,
+          -483.3
+        ],
+        [
+          1898.1,
+          -491.4
+        ],
+        [
+          1890.0,
+          -486.54
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1924.425,
+          -442.8
+        ],
+        [
+          1893.24,
+          -440.1
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          -45.9,
+          -633.96
+        ],
+        [
+          -45.9,
+          -664.2
+        ],
+        [
+          -54.9,
+          -703.8
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          -45.9,
+          -633.96
+        ],
+        [
+          -23.529,
+          -644.143
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          992.925,
+          -1152.9
+        ],
+        [
+          999.0,
+          -1177.2
+        ],
+        [
+          996.3,
+          -1190.7
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1871.1,
+          -178.875
+        ],
+        [
+          1887.3,
+          -177.525
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1871.1,
+          -178.875
+        ],
+        [
+          1868.4,
+          -234.9
+        ],
+        [
+          1872.45,
+          -246.15
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1667.855,
+          -57.166
+        ],
+        [
+          1687.5,
+          -77.76
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1667.855,
+          -57.166
+        ],
+        [
+          1684.8,
+          -64.8
+        ],
+        [
+          1686.6,
+          -44.1
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1667.855,
+          -57.166
+        ],
+        [
+          1655.1,
+          -48.6
+        ],
+        [
+          1655.1,
+          -41.175
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1667.855,
+          -57.166
+        ],
+        [
+          1671.3,
+          -43.2
+        ],
+        [
+          1686.6,
+          -44.1
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1667.855,
+          -57.166
+        ],
+        [
+          1660.5,
+          -40.5
+        ],
+        [
+          1655.1,
+          -41.175
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          827.466,
+          -37.463
+        ],
+        [
+          866.7,
+          -35.1
+        ],
+        [
+          870.075,
+          -29.7
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          -128.443,
+          -1277.1
+        ],
+        [
+          -129.6,
+          -1298.7
+        ],
+        [
+          -110.7,
+          -1301.4
+        ],
+        [
+          -105.3,
+          -1296.0
+        ],
+        [
+          -105.3,
+          -1275.075
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          -128.443,
+          -1277.1
+        ],
+        [
+          -105.3,
+          -1275.075
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          -128.443,
+          -1277.1
+        ],
+        [
+          -125.82,
+          -1235.52
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1719.129,
+          -170.486
+        ],
+        [
+          1706.4,
+          -186.3
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1719.129,
+          -170.486
+        ],
+        [
+          1735.425,
+          -164.7
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          129.0,
+          -744.0
+        ],
+        [
+          129.6,
+          -729.0
+        ],
+        [
+          121.838,
+          -720.9
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          773.55,
+          27.45
+        ],
+        [
+          815.4,
+          13.5
+        ],
+        [
+          837.0,
+          12.96
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1851.3,
+          -441.0
+        ],
+        [
+          1849.5,
+          -461.7
+        ],
+        [
+          1840.243,
+          -479.829
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1851.3,
+          -441.0
+        ],
+        [
+          1826.55,
+          -437.85
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1020.6,
+          53.325
+        ],
+        [
+          899.1,
+          51.3
+        ],
+        [
+          893.7,
+          56.7
+        ],
+        [
+          855.9,
+          62.1
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1020.6,
+          53.325
+        ],
+        [
+          1034.64,
+          5.4
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1020.6,
+          53.325
+        ],
+        [
+          1074.6,
+          49.14
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          900.9,
+          -1065.6
+        ],
+        [
+          885.6,
+          -1071.9
+        ],
+        [
+          877.5,
+          -1090.8
+        ],
+        [
+          878.58,
+          -1128.06
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          900.9,
+          -1065.6
+        ],
+        [
+          904.5,
+          -1061.1
+        ],
+        [
+          934.2,
+          -1061.1
+        ],
+        [
+          954.9,
+          -1067.4
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1686.6,
+          -44.1
+        ],
+        [
+          1690.2,
+          -40.5
+        ],
+        [
+          1682.55,
           -32.4
-        ],
-        [
-          1103.4,
-          -27.45
         ]
       ],
       "source": "kasargi_reference.png"
@@ -751,16 +1121,12 @@
       "width": 10.0,
       "points": [
         [
-          1111.903,
-          -38.11
+          13.5,
+          -767.475
         ],
         [
-          1114.2,
-          -28.8
-        ],
-        [
-          1124.4,
-          -29.4
+          56.7,
+          -764.1
         ]
       ],
       "source": "kasargi_reference.png"
@@ -772,16 +1138,20 @@
       "width": 10.0,
       "points": [
         [
-          1111.903,
-          -38.11
+          774.0,
+          -1211.4
         ],
         [
-          1107.0,
-          -27.0
+          877.5,
+          -1215.0
         ],
         [
-          1103.4,
-          -27.45
+          904.5,
+          -1212.3
+        ],
+        [
+          906.188,
+          -1203.525
         ]
       ],
       "source": "kasargi_reference.png"
@@ -793,16 +1163,12 @@
       "width": 10.0,
       "points": [
         [
-          551.644,
-          -24.975
+          1711.8,
+          -207.225
         ],
         [
-          577.8,
-          -23.4
-        ],
-        [
-          580.05,
-          -19.8
+          1706.4,
+          -186.3
         ]
       ],
       "source": "kasargi_reference.png"
@@ -814,24 +1180,12 @@
       "width": 10.0,
       "points": [
         [
-          -85.629,
-          -851.4
+          1881.9,
+          -57.78
         ],
         [
-          -86.4,
-          -865.8
-        ],
-        [
-          -73.8,
-          -867.6
-        ],
-        [
-          -70.2,
-          -864.0
-        ],
-        [
-          -70.2,
-          -850.05
+          1867.95,
+          -55.35
         ]
       ],
       "source": "kasargi_reference.png"
@@ -843,12 +1197,12 @@
       "width": 10.0,
       "points": [
         [
-          -85.629,
-          -851.4
+          1746.9,
+          -154.286
         ],
         [
-          -70.2,
-          -850.05
+          1762.2,
+          -157.5
         ]
       ],
       "source": "kasargi_reference.png"
@@ -860,12 +1214,12 @@
       "width": 10.0,
       "points": [
         [
-          -85.629,
-          -851.4
+          1746.9,
+          -154.286
         ],
         [
-          -83.88,
-          -823.68
+          1735.425,
+          -164.7
         ]
       ],
       "source": "kasargi_reference.png"
@@ -877,12 +1231,20 @@
       "width": 10.0,
       "points": [
         [
-          1146.086,
-          -113.657
+          1755.54,
+          -244.89
         ],
         [
-          1137.6,
-          -124.2
+          1765.8,
+          -237.6
+        ],
+        [
+          1765.8,
+          -229.5
+        ],
+        [
+          1735.425,
+          -164.7
         ]
       ],
       "source": "kasargi_reference.png"
@@ -894,12 +1256,12 @@
       "width": 10.0,
       "points": [
         [
-          1146.086,
-          -113.657
+          1755.54,
+          -244.89
         ],
         [
-          1156.95,
-          -109.8
+          1797.525,
+          -248.4
         ]
       ],
       "source": "kasargi_reference.png"
@@ -911,16 +1273,84 @@
       "width": 10.0,
       "points": [
         [
-          86.0,
-          -496.0
+          121.838,
+          -720.9
         ],
         [
-          86.4,
+          116.1,
+          -705.375
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          121.838,
+          -720.9
+        ],
+        [
+          105.3,
+          -724.275
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1989.9,
+          -310.5
+        ],
+        [
+          1992.6,
+          -265.275
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1890.0,
+          -486.54
+        ],
+        [
+          1893.24,
+          -440.1
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1890.0,
+          -486.54
+        ],
+        [
+          1854.9,
           -486.0
         ],
         [
-          81.225,
-          -480.6
+          1840.243,
+          -479.829
         ]
       ],
       "source": "kasargi_reference.png"
@@ -932,16 +1362,12 @@
       "width": 10.0,
       "points": [
         [
-          515.7,
-          18.3
+          972.0,
+          -1175.04
         ],
         [
-          543.6,
-          9.0
-        ],
-        [
-          558.0,
-          8.64
+          996.3,
+          -1190.7
         ]
       ],
       "source": "kasargi_reference.png"
@@ -953,16 +1379,16 @@
       "width": 10.0,
       "points": [
         [
-          1234.2,
-          -294.0
+          -29.7,
+          -708.075
         ],
         [
-          1233.0,
-          -307.8
+          -21.6,
+          -702.0
         ],
         [
-          1226.829,
-          -319.886
+          -13.5,
+          -680.4
         ]
       ],
       "source": "kasargi_reference.png"
@@ -974,12 +1400,12 @@
       "width": 10.0,
       "points": [
         [
-          1234.2,
-          -294.0
+          -29.7,
+          -708.075
         ],
         [
-          1217.7,
-          -291.9
+          -54.9,
+          -703.8
         ]
       ],
       "source": "kasargi_reference.png"
@@ -991,20 +1417,12 @@
       "width": 10.0,
       "points": [
         [
-          680.4,
-          35.55
+          -29.7,
+          -708.075
         ],
         [
-          599.4,
-          34.2
-        ],
-        [
-          595.8,
-          37.8
-        ],
-        [
-          570.6,
-          41.4
+          -58.86,
+          -774.9
         ]
       ],
       "source": "kasargi_reference.png"
@@ -1016,12 +1434,12 @@
       "width": 10.0,
       "points": [
         [
-          680.4,
-          35.55
+          1887.3,
+          -177.525
         ],
         [
-          689.76,
-          3.6
+          1908.225,
+          -180.9
         ]
       ],
       "source": "kasargi_reference.png"
@@ -1033,1035 +1451,12 @@
       "width": 10.0,
       "points": [
         [
-          680.4,
-          35.55
-        ],
-        [
-          716.4,
-          32.76
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          600.6,
-          -710.4
-        ],
-        [
-          590.4,
-          -714.6
-        ],
-        [
-          585.0,
-          -727.2
-        ],
-        [
-          585.72,
-          -752.04
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          600.6,
-          -710.4
-        ],
-        [
-          603.0,
-          -707.4
-        ],
-        [
-          622.8,
-          -707.4
-        ],
-        [
-          636.6,
-          -711.6
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1124.4,
-          -29.4
-        ],
-        [
-          1126.8,
-          -27.0
-        ],
-        [
-          1121.7,
-          -21.6
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          9.0,
-          -511.65
-        ],
-        [
-          37.8,
-          -509.4
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          516.0,
-          -807.6
-        ],
-        [
-          585.0,
-          -810.0
-        ],
-        [
-          603.0,
-          -808.2
-        ],
-        [
-          604.125,
-          -802.35
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1141.2,
-          -138.15
-        ],
-        [
-          1137.6,
-          -124.2
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1254.6,
-          -38.52
-        ],
-        [
-          1245.3,
-          -36.9
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1164.6,
-          -102.857
-        ],
-        [
-          1174.8,
-          -105.0
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1164.6,
-          -102.857
-        ],
-        [
-          1156.95,
-          -109.8
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1170.36,
-          -163.26
-        ],
-        [
-          1177.2,
-          -158.4
-        ],
-        [
-          1177.2,
-          -153.0
-        ],
-        [
-          1156.95,
-          -109.8
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1170.36,
-          -163.26
-        ],
-        [
-          1198.35,
-          -165.6
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          81.225,
-          -480.6
-        ],
-        [
-          77.4,
-          -470.25
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          81.225,
-          -480.6
-        ],
-        [
-          70.2,
-          -482.85
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1326.6,
-          -207.0
-        ],
-        [
-          1328.4,
-          -176.85
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1260.0,
-          -324.36
-        ],
-        [
-          1262.16,
-          -293.4
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1260.0,
-          -324.36
-        ],
-        [
-          1236.6,
-          -324.0
-        ],
-        [
-          1226.829,
-          -319.886
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          648.0,
-          -783.36
-        ],
-        [
-          664.2,
-          -793.8
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          -19.8,
-          -472.05
-        ],
-        [
-          -14.4,
-          -468.0
-        ],
-        [
-          -9.0,
-          -453.6
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          -19.8,
-          -472.05
-        ],
-        [
-          -36.6,
-          -469.2
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          -19.8,
-          -472.05
-        ],
-        [
-          -39.24,
-          -516.6
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1258.2,
-          -118.35
-        ],
-        [
-          1272.15,
-          -120.6
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1305.45,
-          -136.8
-        ],
-        [
-          1304.4,
-          -147.0
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1305.45,
-          -136.8
-        ],
-        [
-          1306.8,
-          -79.2
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1305.45,
-          -136.8
-        ],
-        [
-          1320.6,
-          -139.2
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          666.0,
-          -807.75
-        ],
-        [
-          664.2,
-          -793.8
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          666.0,
-          -807.75
-        ],
-        [
-          682.2,
-          -807.75
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          666.0,
-          -807.75
-        ],
-        [
-          610.2,
-          -806.4
-        ],
-        [
-          604.125,
-          -802.35
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1288.8,
-          -72.45
-        ],
-        [
-          1290.6,
-          -104.4
-        ],
-        [
-          1287.0,
-          -147.15
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1288.8,
-          -72.45
-        ],
-        [
-          1304.55,
-          -72.0
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1288.8,
-          -72.45
-        ],
-        [
-          1276.2,
-          -70.2
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1314.0,
-          -33.6
-        ],
-        [
-          1301.743,
-          -36.171
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          -79.92,
-          -765.0
-        ],
-        [
-          -75.6,
-          -784.8
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          -79.92,
-          -765.0
-        ],
-        [
-          -66.6,
-          -766.8
-        ],
-        [
-          -59.4,
-          -786.6
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1304.486,
-          -44.486
-        ],
-        [
-          1304.55,
-          -72.0
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1304.486,
-          -44.486
-        ],
-        [
-          1306.8,
-          -41.4
-        ],
-        [
-          1301.743,
-          -36.171
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1304.486,
-          -44.486
-        ],
-        [
-          1297.8,
-          -41.4
-        ],
-        [
-          1301.743,
-          -36.171
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          -57.24,
-          -810.0
-        ],
-        [
-          -59.4,
-          -786.6
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          -57.24,
-          -810.0
-        ],
-        [
-          -81.0,
-          -810.45
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          -57.24,
-          -810.0
-        ],
-        [
-          -63.0,
-          -847.8
-        ],
-        [
-          -70.2,
-          -850.05
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          584.4,
-          -789.0
-        ],
-        [
-          604.125,
-          -802.35
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1301.743,
-          -36.171
-        ],
-        [
-          1306.8,
-          -27.0
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1304.4,
-          -147.0
-        ],
-        [
-          1306.8,
-          -153.0
-        ],
-        [
-          1302.6,
-          -172.8
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1304.4,
-          -147.0
-        ],
-        [
-          1287.0,
-          -147.15
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1286.4,
-          -235.2
-        ],
-        [
-          1279.8,
-          -244.8
-        ],
-        [
-          1278.0,
-          -261.0
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1286.4,
-          -235.2
-        ],
-        [
-          1288.8,
-          -221.85
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1262.829,
-          -168.686
-        ],
-        [
-          1248.3,
-          -164.1
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1262.829,
-          -168.686
-        ],
-        [
-          1270.8,
-          -145.8
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1262.829,
-          -168.686
-        ],
-        [
-          1281.6,
-          -171.45
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1121.7,
-          -21.6
-        ],
-        [
-          1126.8,
-          -18.0
-        ],
-        [
-          1159.2,
-          -14.4
-        ],
-        [
-          1165.05,
-          -9.0
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1232.1,
-          -255.6
-        ],
-        [
-          1240.2,
-          -289.8
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1232.1,
-          -255.6
-        ],
-        [
-          1231.2,
-          -235.8
-        ],
-        [
-          1236.24,
-          -221.4
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1232.1,
-          -255.6
-        ],
-        [
-          1215.0,
-          -255.6
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1232.1,
-          -255.6
-        ],
-        [
-          1262.7,
-          -261.0
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1322.1,
-          -81.9
-        ],
-        [
-          1306.8,
-          -79.2
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1236.24,
-          -221.4
-        ],
-        [
-          1227.96,
+          1958.175,
           -205.2
+        ],
+        [
+          1956.6,
+          -220.5
         ]
       ],
       "source": "kasargi_reference.png"
@@ -2073,245 +1468,12 @@
       "width": 10.0,
       "points": [
         [
-          -75.6,
-          -784.8
-        ],
-        [
-          -90.0,
-          -787.05
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          -75.6,
-          -784.8
-        ],
-        [
-          -59.4,
-          -786.6
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          -9.0,
-          -453.6
-        ],
-        [
-          30.6,
-          -468.45
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          -9.0,
-          -453.6
-        ],
-        [
-          -15.686,
-          -429.429
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1262.16,
-          -293.4
-        ],
-        [
-          1262.7,
-          -261.0
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1262.16,
-          -293.4
-        ],
-        [
-          1240.2,
-          -289.8
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          70.2,
-          -482.85
-        ],
-        [
-          62.55,
-          -509.4
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1278.0,
-          -261.0
-        ],
-        [
-          1262.7,
-          -261.0
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          558.0,
-          8.64
-        ],
-        [
-          576.0,
-          -2.25
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          558.0,
-          8.64
-        ],
-        [
-          559.8,
-          18.0
-        ],
-        [
-          567.0,
-          23.4
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          695.25,
-          -7.2
-        ],
-        [
-          689.76,
-          3.6
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          695.25,
-          -7.2
-        ],
-        [
-          712.8,
-          -5.4
-        ],
-        [
-          716.4,
-          32.76
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          695.25,
-          -7.2
-        ],
-        [
-          693.0,
-          -14.4
-        ],
-        [
-          612.0,
-          -19.44
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1209.6,
-          -205.65
-        ],
-        [
-          1227.96,
+          1958.175,
           -205.2
+        ],
+        [
+          1960.2,
+          -118.8
         ]
       ],
       "source": "kasargi_reference.png"
@@ -2323,889 +1485,12 @@
       "width": 10.0,
       "points": [
         [
-          1209.6,
-          -205.65
+          1958.175,
+          -205.2
         ],
         [
-          1197.6,
-          -204.6
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1270.8,
-          -145.8
-        ],
-        [
-          1287.0,
-          -147.15
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1270.8,
-          -145.8
-        ],
-        [
-          1272.15,
-          -120.6
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1302.6,
-          -172.8
-        ],
-        [
-          1321.2,
-          -172.8
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1302.6,
-          -172.8
-        ],
-        [
-          1281.6,
-          -171.45
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1187.55,
-          -63.0
-        ],
-        [
-          1199.4,
-          -87.6
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1187.55,
-          -63.0
-        ],
-        [
-          1189.8,
-          -57.6
-        ],
-        [
-          1206.6,
-          -49.8
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          -15.686,
-          -429.429
-        ],
-        [
-          3.6,
-          -433.8
-        ],
-        [
-          45.0,
-          -453.6
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1161.0,
-          -74.25
-        ],
-        [
-          1155.6,
-          -73.8
-        ],
-        [
-          1135.8,
-          -54.0
-        ],
-        [
-          1125.0,
-          -51.84
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          689.76,
-          3.6
-        ],
-        [
-          576.0,
-          -2.25
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          682.2,
-          -807.75
-        ],
-        [
-          678.15,
-          -748.8
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          -83.88,
-          -823.68
-        ],
-        [
-          -81.0,
-          -810.45
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1217.7,
-          -291.9
-        ],
-        [
-          1200.6,
-          -293.4
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1217.7,
-          -291.9
-        ],
-        [
-          1213.2,
-          -275.4
-        ],
-        [
-          1215.0,
-          -255.6
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          -90.0,
-          -787.05
-        ],
-        [
-          -88.2,
-          -801.0
-        ],
-        [
-          -81.0,
-          -810.45
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1188.0,
-          -23.4
-        ],
-        [
-          1184.4,
-          -14.85
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1320.6,
-          -139.2
-        ],
-        [
-          1321.2,
-          -172.8
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1198.35,
-          -165.6
-        ],
-        [
-          1198.8,
-          -145.8
-        ],
-        [
-          1202.4,
-          -143.55
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          -39.24,
-          -516.6
-        ],
-        [
-          -43.2,
-          -531.0
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          -39.24,
-          -516.6
-        ],
-        [
-          -50.4,
-          -513.0
-        ],
-        [
-          -50.4,
-          -504.0
-        ],
-        [
-          -36.6,
-          -469.2
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1281.6,
-          -171.45
-        ],
-        [
-          1272.0,
-          -215.4
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          646.714,
-          -701.229
-        ],
-        [
-          636.6,
-          -711.6
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1096.65,
-          -72.0
-        ],
-        [
-          1085.4,
-          -79.2
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1251.0,
-          -212.4
-        ],
-        [
-          1266.0,
-          -216.6
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          62.55,
-          -509.4
-        ],
-        [
-          37.8,
-          -509.4
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          612.0,
-          -19.44
-        ],
-        [
-          580.05,
-          -19.8
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          580.05,
-          -19.8
-        ],
-        [
-          576.0,
-          -2.25
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          570.6,
-          41.4
-        ],
-        [
-          567.0,
-          23.4
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          30.6,
-          -468.45
-        ],
-        [
-          37.8,
-          -466.2
-        ],
-        [
-          45.0,
-          -453.6
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1117.8,
-          -58.05
-        ],
-        [
-          1123.2,
-          -57.6
-        ],
-        [
-          1125.0,
-          -51.84
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1272.0,
-          -215.4
-        ],
-        [
-          1288.8,
-          -221.85
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1126.8,
-          5.04
-        ],
-        [
-          1130.4,
-          10.8
-        ],
-        [
-          1188.0,
-          21.6
-        ],
-        [
-          1215.0,
-          19.8
-        ],
-        [
-          1229.4,
-          -19.8
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1197.6,
-          -204.6
-        ],
-        [
-          1188.0,
-          -208.44
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1207.473,
-          -33.218
-        ],
-        [
-          1202.4,
-          -27.0
-        ],
-        [
-          1206.6,
-          -20.4
-        ],
-        [
-          1204.2,
-          -18.0
-        ],
-        [
-          1184.4,
-          -14.85
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1207.473,
-          -33.218
-        ],
-        [
-          1215.0,
-          -37.8
-        ],
-        [
-          1217.4,
-          -28.2
-        ],
-        [
-          1209.6,
-          -28.8
-        ],
-        [
-          1207.473,
-          -33.218
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1202.4,
-          -143.55
-        ],
-        [
-          1207.8,
-          -145.8
-        ],
-        [
-          1218.24,
-          -162.0
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          661.95,
-          -768.6
-        ],
-        [
-          648.0,
-          -777.6
-        ],
-        [
-          648.0,
-          -783.36
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1246.2,
-          -44.4
-        ],
-        [
-          1254.6,
-          -63.0
-        ],
-        [
-          1265.4,
-          -74.25
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          495.0,
-          51.75
-        ],
-        [
-          507.6,
-          23.4
-        ],
-        [
-          515.7,
-          18.3
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          -43.2,
-          -531.0
-        ],
-        [
-          -25.2,
-          -532.8
-        ],
-        [
-          -10.8,
-          -523.35
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1262.7,
-          -261.0
-        ],
-        [
-          1266.0,
-          -216.6
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1078.875,
-          -32.625
-        ],
-        [
-          1117.8,
-          -58.05
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          -90.0,
-          -787.05
-        ],
-        [
-          -108.0,
-          -768.6
-        ],
-        [
-          -115.2,
-          -734.85
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1197.969,
-          -132.231
-        ],
-        [
-          1174.8,
-          -105.0
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          605.782,
-          -769.745
-        ],
-        [
-          637.2,
-          -784.8
-        ],
-        [
-          648.0,
-          -783.36
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1172.25,
+          1980.9,
           -208.8
-        ],
-        [
-          1168.2,
-          -172.8
-        ],
-        [
-          1170.36,
-          -163.26
         ]
       ],
       "source": "kasargi_reference.png"
@@ -3217,24 +1502,12 @@
       "width": 10.0,
       "points": [
         [
-          1199.55,
-          -40.05
+          999.0,
+          -1211.625
         ],
         [
-          1191.6,
-          -28.8
-        ],
-        [
-          1185.84,
-          -33.3
-        ],
-        [
-          1188.0,
-          -37.8
-        ],
-        [
-          1199.55,
-          -40.05
+          996.3,
+          -1190.7
         ]
       ],
       "source": "kasargi_reference.png"
@@ -3246,16 +1519,12 @@
       "width": 10.0,
       "points": [
         [
-          1282.95,
-          -295.2
+          999.0,
+          -1211.625
         ],
         [
-          1288.8,
-          -264.6
-        ],
-        [
-          1278.0,
-          -261.0
+          1023.3,
+          -1211.625
         ]
       ],
       "source": "kasargi_reference.png"
@@ -3267,16 +1536,16 @@
       "width": 10.0,
       "points": [
         [
-          1199.4,
-          -87.6
+          999.0,
+          -1211.625
         ],
         [
-          1224.0,
-          -113.4
+          915.3,
+          -1209.6
         ],
         [
-          1222.2,
-          -123.075
+          906.188,
+          -1203.525
         ]
       ],
       "source": "kasargi_reference.png"
@@ -3288,12 +1557,16 @@
       "width": 10.0,
       "points": [
         [
-          1268.4,
-          -39.0
+          1933.2,
+          -108.675
         ],
         [
-          1276.2,
-          -70.2
+          1935.9,
+          -156.6
+        ],
+        [
+          1930.5,
+          -220.725
         ]
       ],
       "source": "kasargi_reference.png"
@@ -3305,16 +1578,12 @@
       "width": 10.0,
       "points": [
         [
-          1195.2,
-          -295.65
+          1933.2,
+          -108.675
         ],
         [
-          1186.2,
-          -291.6
-        ],
-        [
-          1172.16,
-          -262.8
+          1956.825,
+          -108.0
         ]
       ],
       "source": "kasargi_reference.png"
@@ -3326,16 +1595,12 @@
       "width": 10.0,
       "points": [
         [
-          1195.2,
-          -295.65
+          1933.2,
+          -108.675
         ],
         [
-          1197.0,
-          -304.2
-        ],
-        [
-          1226.829,
-          -319.886
+          1914.3,
+          -105.3
         ]
       ],
       "source": "kasargi_reference.png"
@@ -3347,20 +1612,892 @@
       "width": 10.0,
       "points": [
         [
-          551.644,
-          -24.975
+          1971.0,
+          -50.4
         ],
         [
-          529.2,
-          -12.6
+          1952.614,
+          -54.257
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          -119.88,
+          -1147.5
         ],
         [
-          518.4,
+          -113.4,
+          -1177.2
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          -119.88,
+          -1147.5
+        ],
+        [
+          -99.9,
+          -1150.2
+        ],
+        [
+          -89.1,
+          -1179.9
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1956.729,
+          -66.729
+        ],
+        [
+          1956.825,
+          -108.0
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1956.729,
+          -66.729
+        ],
+        [
+          1960.2,
+          -62.1
+        ],
+        [
+          1952.614,
+          -54.257
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1956.729,
+          -66.729
+        ],
+        [
+          1946.7,
+          -62.1
+        ],
+        [
+          1952.614,
+          -54.257
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          -85.86,
+          -1215.0
+        ],
+        [
+          -89.1,
+          -1179.9
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          -85.86,
+          -1215.0
+        ],
+        [
+          -121.5,
+          -1215.675
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          -85.86,
+          -1215.0
+        ],
+        [
+          -94.5,
+          -1271.7
+        ],
+        [
+          -105.3,
+          -1275.075
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          876.6,
+          -1183.5
+        ],
+        [
+          906.188,
+          -1203.525
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1952.614,
+          -54.257
+        ],
+        [
+          1960.2,
+          -40.5
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1956.6,
+          -220.5
+        ],
+        [
+          1960.2,
+          -229.5
+        ],
+        [
+          1953.9,
+          -259.2
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1956.6,
+          -220.5
+        ],
+        [
+          1930.5,
+          -220.725
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1929.6,
+          -352.8
+        ],
+        [
+          1919.7,
+          -367.2
+        ],
+        [
+          1917.0,
+          -391.5
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1929.6,
+          -352.8
+        ],
+        [
+          1933.2,
+          -332.775
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1894.243,
+          -253.029
+        ],
+        [
+          1872.45,
+          -246.15
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1894.243,
+          -253.029
+        ],
+        [
+          1906.2,
+          -218.7
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1894.243,
+          -253.029
+        ],
+        [
+          1922.4,
+          -257.175
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1682.55,
+          -32.4
+        ],
+        [
+          1690.2,
+          -27.0
+        ],
+        [
+          1738.8,
+          -21.6
+        ],
+        [
+          1747.575,
+          -13.5
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1848.15,
+          -383.4
+        ],
+        [
+          1860.3,
+          -434.7
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1848.15,
+          -383.4
+        ],
+        [
+          1846.8,
+          -353.7
+        ],
+        [
+          1854.36,
+          -332.1
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1848.15,
+          -383.4
+        ],
+        [
+          1822.5,
+          -383.4
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1848.15,
+          -383.4
+        ],
+        [
+          1894.05,
+          -391.5
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1983.15,
+          -122.85
+        ],
+        [
+          1960.2,
+          -118.8
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1854.36,
+          -332.1
+        ],
+        [
+          1841.94,
+          -307.8
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          -113.4,
+          -1177.2
+        ],
+        [
+          -135.0,
+          -1180.575
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          -113.4,
+          -1177.2
+        ],
+        [
+          -89.1,
+          -1179.9
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          -13.5,
+          -680.4
+        ],
+        [
+          45.9,
+          -702.675
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          -13.5,
+          -680.4
+        ],
+        [
+          -23.529,
+          -644.143
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1893.24,
+          -440.1
+        ],
+        [
+          1894.05,
+          -391.5
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1893.24,
+          -440.1
+        ],
+        [
+          1860.3,
+          -434.7
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          105.3,
+          -724.275
+        ],
+        [
+          93.825,
+          -764.1
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1917.0,
+          -391.5
+        ],
+        [
+          1894.05,
+          -391.5
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          837.0,
+          12.96
+        ],
+        [
+          864.0,
+          -3.375
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          837.0,
+          12.96
+        ],
+        [
+          839.7,
+          27.0
+        ],
+        [
+          850.5,
+          35.1
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1042.875,
+          -10.8
+        ],
+        [
+          1034.64,
+          5.4
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1042.875,
+          -10.8
+        ],
+        [
+          1069.2,
+          -8.1
+        ],
+        [
+          1074.6,
+          49.14
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1042.875,
+          -10.8
+        ],
+        [
+          1039.5,
+          -21.6
+        ],
+        [
+          918.0,
+          -29.16
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1814.4,
+          -308.475
+        ],
+        [
+          1841.94,
+          -307.8
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1814.4,
+          -308.475
+        ],
+        [
+          1796.4,
+          -306.9
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1906.2,
+          -218.7
+        ],
+        [
+          1930.5,
+          -220.725
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1906.2,
+          -218.7
+        ],
+        [
+          1908.225,
+          -180.9
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1953.9,
+          -259.2
+        ],
+        [
+          1981.8,
+          -259.2
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1953.9,
+          -259.2
+        ],
+        [
+          1922.4,
+          -257.175
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1781.325,
+          -94.5
+        ],
+        [
+          1799.1,
+          -131.4
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1781.325,
+          -94.5
+        ],
+        [
+          1784.7,
+          -86.4
+        ],
+        [
+          1809.9,
+          -74.7
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          -23.529,
+          -644.143
+        ],
+        [
+          5.4,
+          -650.7
+        ],
+        [
+          67.5,
+          -680.4
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1741.5,
+          -111.375
+        ],
+        [
+          1733.4,
+          -110.7
+        ],
+        [
+          1703.7,
+          -81.0
+        ],
+        [
+          1687.5,
+          -77.76
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1034.64,
           5.4
         ],
         [
-          515.7,
-          18.3
+          864.0,
+          -3.375
         ]
       ],
       "source": "kasargi_reference.png"
@@ -3372,24 +2509,12 @@
       "width": 10.0,
       "points": [
         [
-          -85.629,
-          -851.4
+          1023.3,
+          -1211.625
         ],
         [
-          -100.8,
-          -853.2
-        ],
-        [
-          -104.4,
-          -849.6
-        ],
-        [
-          -106.2,
-          -828.0
-        ],
-        [
-          -83.88,
-          -823.68
+          1017.225,
+          -1123.2
         ]
       ],
       "source": "kasargi_reference.png"
@@ -3401,16 +2526,12 @@
       "width": 10.0,
       "points": [
         [
-          1146.086,
-          -113.657
+          -125.82,
+          -1235.52
         ],
         [
-          1146.6,
-          -106.2
-        ],
-        [
-          1114.92,
-          -70.92
+          -121.5,
+          -1215.675
         ]
       ],
       "source": "kasargi_reference.png"
@@ -3422,20 +2543,12 @@
       "width": 10.0,
       "points": [
         [
-          86.0,
-          -496.0
+          1826.55,
+          -437.85
         ],
         [
-          72.0,
-          -513.0
-        ],
-        [
-          64.8,
-          -513.0
-        ],
-        [
-          62.55,
-          -509.4
+          1800.9,
+          -440.1
         ]
       ],
       "source": "kasargi_reference.png"
@@ -3447,16 +2560,16 @@
       "width": 10.0,
       "points": [
         [
-          1324.8,
-          -28.8
+          1826.55,
+          -437.85
         ],
         [
-          1324.44,
-          -34.92
+          1819.8,
+          -413.1
         ],
         [
-          1314.0,
-          -33.6
+          1822.5,
+          -383.4
         ]
       ],
       "source": "kasargi_reference.png"
@@ -3468,12 +2581,899 @@
       "width": 10.0,
       "points": [
         [
-          1165.05,
-          -9.0
+          -135.0,
+          -1180.575
         ],
         [
-          1184.4,
-          -14.85
+          -132.3,
+          -1201.5
+        ],
+        [
+          -121.5,
+          -1215.675
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1782.0,
+          -35.1
+        ],
+        [
+          1776.6,
+          -22.275
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1980.9,
+          -208.8
+        ],
+        [
+          1981.8,
+          -259.2
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1797.525,
+          -248.4
+        ],
+        [
+          1798.2,
+          -218.7
+        ],
+        [
+          1803.6,
+          -215.325
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          -58.86,
+          -774.9
+        ],
+        [
+          -64.8,
+          -796.5
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          -58.86,
+          -774.9
+        ],
+        [
+          -75.6,
+          -769.5
+        ],
+        [
+          -75.6,
+          -756.0
+        ],
+        [
+          -54.9,
+          -703.8
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1922.4,
+          -257.175
+        ],
+        [
+          1908.0,
+          -323.1
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          970.071,
+          -1051.843
+        ],
+        [
+          954.9,
+          -1067.4
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1644.975,
+          -108.0
+        ],
+        [
+          1628.1,
+          -118.8
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1876.5,
+          -318.6
+        ],
+        [
+          1899.0,
+          -324.9
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          93.825,
+          -764.1
+        ],
+        [
+          56.7,
+          -764.1
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          918.0,
+          -29.16
+        ],
+        [
+          870.075,
+          -29.7
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          870.075,
+          -29.7
+        ],
+        [
+          864.0,
+          -3.375
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          855.9,
+          62.1
+        ],
+        [
+          850.5,
+          35.1
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          45.9,
+          -702.675
+        ],
+        [
+          56.7,
+          -699.3
+        ],
+        [
+          67.5,
+          -680.4
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1676.7,
+          -87.075
+        ],
+        [
+          1684.8,
+          -86.4
+        ],
+        [
+          1687.5,
+          -77.76
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1908.0,
+          -323.1
+        ],
+        [
+          1933.2,
+          -332.775
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1690.2,
+          7.56
+        ],
+        [
+          1695.6,
+          16.2
+        ],
+        [
+          1782.0,
+          32.4
+        ],
+        [
+          1822.5,
+          29.7
+        ],
+        [
+          1844.1,
+          -29.7
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1796.4,
+          -306.9
+        ],
+        [
+          1782.0,
+          -312.66
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1811.209,
+          -49.827
+        ],
+        [
+          1803.6,
+          -40.5
+        ],
+        [
+          1809.9,
+          -30.6
+        ],
+        [
+          1806.3,
+          -27.0
+        ],
+        [
+          1776.6,
+          -22.275
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1811.209,
+          -49.827
+        ],
+        [
+          1822.5,
+          -56.7
+        ],
+        [
+          1826.1,
+          -42.3
+        ],
+        [
+          1814.4,
+          -43.2
+        ],
+        [
+          1811.209,
+          -49.827
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1803.6,
+          -215.325
+        ],
+        [
+          1811.7,
+          -218.7
+        ],
+        [
+          1827.36,
+          -243.0
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          992.925,
+          -1152.9
+        ],
+        [
+          972.0,
+          -1166.4
+        ],
+        [
+          972.0,
+          -1175.04
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1869.3,
+          -66.6
+        ],
+        [
+          1881.9,
+          -94.5
+        ],
+        [
+          1898.1,
+          -111.375
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          742.5,
+          77.625
+        ],
+        [
+          761.4,
+          35.1
+        ],
+        [
+          773.55,
+          27.45
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          -64.8,
+          -796.5
+        ],
+        [
+          -37.8,
+          -799.2
+        ],
+        [
+          -16.2,
+          -785.025
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1894.05,
+          -391.5
+        ],
+        [
+          1899.0,
+          -324.9
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1618.312,
+          -48.938
+        ],
+        [
+          1676.7,
+          -87.075
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          -135.0,
+          -1180.575
+        ],
+        [
+          -162.0,
+          -1152.9
+        ],
+        [
+          -172.8,
+          -1102.275
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1796.954,
+          -198.346
+        ],
+        [
+          1762.2,
+          -157.5
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          908.673,
+          -1154.618
+        ],
+        [
+          955.8,
+          -1177.2
+        ],
+        [
+          972.0,
+          -1175.04
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1758.375,
+          -313.2
+        ],
+        [
+          1752.3,
+          -259.2
+        ],
+        [
+          1755.54,
+          -244.89
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1799.325,
+          -60.075
+        ],
+        [
+          1787.4,
+          -43.2
+        ],
+        [
+          1778.76,
+          -49.95
+        ],
+        [
+          1782.0,
+          -56.7
+        ],
+        [
+          1799.325,
+          -60.075
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1924.425,
+          -442.8
+        ],
+        [
+          1933.2,
+          -396.9
+        ],
+        [
+          1917.0,
+          -391.5
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1799.1,
+          -131.4
+        ],
+        [
+          1836.0,
+          -170.1
+        ],
+        [
+          1833.3,
+          -184.613
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1902.6,
+          -58.5
+        ],
+        [
+          1914.3,
+          -105.3
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1792.8,
+          -443.475
+        ],
+        [
+          1779.3,
+          -437.4
+        ],
+        [
+          1758.24,
+          -394.2
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1792.8,
+          -443.475
+        ],
+        [
+          1795.5,
+          -456.3
+        ],
+        [
+          1840.243,
+          -479.829
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          827.466,
+          -37.463
+        ],
+        [
+          793.8,
+          -18.9
+        ],
+        [
+          777.6,
+          8.1
+        ],
+        [
+          773.55,
+          27.45
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          -128.443,
+          -1277.1
+        ],
+        [
+          -151.2,
+          -1279.8
+        ],
+        [
+          -156.6,
+          -1274.4
+        ],
+        [
+          -159.3,
+          -1242.0
+        ],
+        [
+          -125.82,
+          -1235.52
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1719.129,
+          -170.486
+        ],
+        [
+          1719.9,
+          -159.3
+        ],
+        [
+          1672.38,
+          -106.38
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          129.0,
+          -744.0
+        ],
+        [
+          108.0,
+          -769.5
+        ],
+        [
+          97.2,
+          -769.5
+        ],
+        [
+          93.825,
+          -764.1
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1987.2,
+          -43.2
+        ],
+        [
+          1986.66,
+          -52.38
+        ],
+        [
+          1971.0,
+          -50.4
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1747.575,
+          -13.5
+        ],
+        [
+          1776.6,
+          -22.275
         ]
       ],
       "source": "kasargi_reference.png"
@@ -3486,11 +3486,11 @@
       "points": [
         [
           260.0,
-          30.6
+          53.21
         ],
         [
-          329.4,
-          30.6
+          386.1,
+          45.9
         ]
       ],
       "source": "kasargi_reference.png"
@@ -3502,16 +3502,20 @@
       "width": 16.0,
       "points": [
         [
-          329.4,
-          30.6
+          386.1,
+          45.9
         ],
         [
-          423.0,
-          46.8
+          494.1,
+          45.9
         ],
         [
-          495.0,
-          51.75
+          634.5,
+          70.2
+        ],
+        [
+          742.5,
+          77.625
         ]
       ],
       "source": "kasargi_reference.png"
@@ -3523,12 +3527,12 @@
       "width": 10.0,
       "points": [
         [
-          1215.0,
-          -255.6
+          1822.5,
+          -383.4
         ],
         [
-          1209.6,
-          -205.65
+          1814.4,
+          -308.475
         ]
       ],
       "source": "kasargi_reference.png"
@@ -3540,12 +3544,12 @@
       "width": 10.0,
       "points": [
         [
-          600.6,
-          -710.4
+          900.9,
+          -1065.6
         ],
         [
-          633.24,
-          -745.2
+          949.86,
+          -1117.8
         ]
       ],
       "source": "kasargi_reference.png"
@@ -3557,187 +3561,28 @@
       "width": 10.0,
       "points": [
         [
-          1172.16,
-          -262.8
+          1758.24,
+          -394.2
         ],
         [
-          1132.2,
-          -262.8
+          1698.3,
+          -394.2
         ],
         [
-          1128.6,
-          -259.2
+          1692.9,
+          -388.8
         ],
         [
-          1130.4,
-          -198.0
+          1695.6,
+          -297.0
         ],
         [
-          1137.6,
-          -140.4
-        ],
-        [
-          1141.2,
-          -138.15
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          9.0,
-          -511.65
-        ],
-        [
-          3.6,
-          -525.6
-        ],
-        [
-          -10.8,
-          -523.35
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1141.2,
-          -138.15
-        ],
-        [
-          1148.4,
-          -140.4
-        ],
-        [
-          1159.2,
-          -156.6
-        ],
-        [
-          1170.36,
-          -163.26
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1254.6,
-          -38.52
-        ],
-        [
-          1251.0,
-          -28.8
-        ],
-        [
-          1244.16,
-          -28.08
-        ],
-        [
-          1245.3,
-          -36.9
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1164.6,
-          -102.857
-        ],
-        [
-          1166.4,
-          -90.0
-        ],
-        [
-          1161.0,
-          -74.25
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1227.96,
-          -205.2
-        ],
-        [
-          1218.24,
-          -162.0
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1235.52,
-          -40.32
-        ],
-        [
-          1229.4,
-          -37.8
-        ],
-        [
-          1229.4,
-          -30.6
-        ],
-        [
-          1235.52,
-          -40.32
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1326.6,
-          -207.0
-        ],
-        [
-          1335.6,
+          1706.4,
           -210.6
         ],
         [
-          1350.0,
-          -208.8
-        ],
-        [
-          1344.15,
-          -178.2
+          1711.8,
+          -207.225
         ]
       ],
       "source": "kasargi_reference.png"
@@ -3749,221 +3594,16 @@
       "width": 10.0,
       "points": [
         [
-          1326.6,
-          -207.0
+          13.5,
+          -767.475
         ],
         [
-          1314.0,
-          -210.6
-        ],
-        [
-          1308.6,
-          -234.0
-        ],
-        [
-          1303.2,
-          -239.4
-        ],
-        [
-          1286.4,
-          -235.2
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          70.2,
-          -482.85
-        ],
-        [
-          55.8,
-          -478.8
-        ],
-        [
-          39.6,
-          -500.4
-        ],
-        [
-          37.8,
-          -509.4
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1218.24,
-          -162.0
-        ],
-        [
-          1248.3,
-          -164.1
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1199.4,
-          -87.6
-        ],
-        [
-          1174.8,
-          -105.0
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          -10.8,
-          -523.35
-        ],
-        [
-          -5.76,
-          -512.64
-        ],
-        [
-          1.8,
-          -508.95
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          585.72,
-          -752.04
-        ],
-        [
-          574.2,
-          -750.6
-        ],
-        [
-          561.6,
-          -761.4
-        ],
-        [
-          550.8,
-          -765.0
-        ],
-        [
-          546.75,
-          -772.2
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1302.6,
-          -172.8
-        ],
-        [
-          1294.2,
-          -214.2
-        ],
-        [
-          1288.8,
-          -221.85
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1314.0,
-          -33.6
-        ],
-        [
-          1318.725,
-          -42.525
-        ],
-        [
-          1322.1,
-          -81.9
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          612.0,
-          -19.44
-        ],
-        [
-          622.8,
-          -36.0
-        ],
-        [
-          627.3,
-          -35.1
-        ],
-        [
-          628.2,
-          -27.0
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          584.4,
-          -789.0
-        ],
-        [
-          574.2,
+          5.4,
           -788.4
         ],
         [
-          546.75,
-          -772.2
+          -16.2,
+          -785.025
         ]
       ],
       "source": "kasargi_reference.png"
@@ -3975,12 +3615,20 @@
       "width": 10.0,
       "points": [
         [
-          1262.829,
-          -168.686
+          1711.8,
+          -207.225
         ],
         [
-          1251.0,
-          -212.4
+          1722.6,
+          -210.6
+        ],
+        [
+          1738.8,
+          -234.9
+        ],
+        [
+          1755.54,
+          -244.89
         ]
       ],
       "source": "kasargi_reference.png"
@@ -3992,16 +3640,20 @@
       "width": 10.0,
       "points": [
         [
-          1341.0,
-          -27.0
+          1881.9,
+          -57.78
         ],
         [
-          1333.636,
-          -33.873
+          1876.5,
+          -43.2
         ],
         [
-          1338.75,
-          -82.8
+          1866.24,
+          -42.12
+        ],
+        [
+          1867.95,
+          -55.35
         ]
       ],
       "source": "kasargi_reference.png"
@@ -4013,796 +3665,1184 @@
       "width": 10.0,
       "points": [
         [
-          546.75,
-          -772.2
+          1746.9,
+          -154.286
         ],
         [
-          534.24,
-          -775.44
-        ],
-        [
-          516.0,
-          -807.6
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1322.1,
-          -81.9
-        ],
-        [
-          1320.6,
-          -139.2
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1236.24,
-          -221.4
-        ],
-        [
-          1242.0,
-          -221.4
-        ],
-        [
-          1251.0,
-          -212.4
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          633.24,
-          -745.2
-        ],
-        [
-          639.0,
-          -745.2
-        ],
-        [
-          652.2,
-          -733.8
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          652.2,
-          -733.8
-        ],
-        [
-          636.6,
-          -711.6
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Референсная трасса",
-      "ref": "USER_REFERENCE",
-      "type": "primary",
-      "width": 16.0,
-      "points": [
-        [
-          -43.2,
-          -531.0
-        ],
-        [
-          -57.6,
-          -559.8
-        ],
-        [
-          -88.2,
-          -590.4
-        ],
-        [
-          -102.6,
-          -612.0
-        ],
-        [
-          -109.8,
-          -646.2
-        ],
-        [
-          -118.8,
-          -662.4
-        ],
-        [
-          -120.6,
-          -678.6
-        ],
-        [
-          -129.6,
-          -693.0
-        ],
-        [
-          -122.4,
-          -730.8
-        ],
-        [
-          -115.2,
-          -734.85
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1206.6,
-          -49.8
-        ],
-        [
-          1238.4,
-          -82.8
-        ],
-        [
-          1256.4,
-          -109.8
-        ],
-        [
-          1258.2,
-          -118.35
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1187.55,
-          -63.0
-        ],
-        [
-          1179.0,
-          -63.0
-        ],
-        [
-          1161.0,
-          -74.25
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          77.4,
-          -470.25
-        ],
-        [
-          45.0,
-          -453.6
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          30.6,
-          -468.45
-        ],
-        [
-          25.2,
-          -480.6
-        ],
-        [
-          3.6,
-          -502.2
-        ],
-        [
-          1.8,
-          -508.95
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1198.35,
-          -165.6
-        ],
-        [
-          1195.2,
-          -196.2
-        ],
-        [
-          1197.6,
-          -204.6
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Референсная трасса",
-      "ref": "USER_REFERENCE",
-      "type": "primary",
-      "width": 16.0,
-      "points": [
-        [
-          1126.8,
-          5.04
-        ],
-        [
-          1080.0,
-          -3.6
-        ],
-        [
-          1015.2,
-          -7.2
-        ],
-        [
-          970.2,
-          -16.2
-        ],
-        [
-          950.4,
-          -16.2
-        ],
-        [
-          880.2,
-          0.0
-        ],
-        [
-          846.0,
-          12.6
-        ],
-        [
-          815.4,
-          16.2
-        ],
-        [
-          793.8,
-          25.2
-        ],
-        [
-          716.4,
-          32.76
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1165.05,
-          -9.0
-        ],
-        [
-          1161.0,
-          -3.6
-        ],
-        [
-          1134.0,
-          0.0
-        ],
-        [
-          1126.8,
-          5.04
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1188.0,
-          -208.44
-        ],
-        [
-          1188.0,
-          -232.2
-        ],
-        [
-          1200.6,
-          -293.4
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          648.0,
-          21.6
-        ],
-        [
-          594.0,
-          18.0
-        ],
-        [
-          567.0,
-          23.4
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1085.4,
-          -79.2
-        ],
-        [
-          1107.0,
-          -102.6
-        ],
-        [
-          1137.6,
-          -124.2
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Референсная трасса",
-      "ref": "USER_REFERENCE",
-      "type": "primary",
-      "width": 16.0,
-      "points": [
-        [
-          77.4,
-          -470.25
-        ],
-        [
-          113.4,
-          -430.2
-        ],
-        [
-          126.0,
-          -403.2
-        ],
-        [
-          127.8,
-          -379.8
-        ],
-        [
-          79.2,
-          -288.0
-        ],
-        [
-          71.36,
-          -260.0
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1056.96,
-          -34.2
-        ],
-        [
-          1096.65,
-          -72.0
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          1056.96,
-          -34.2
-        ],
-        [
-          1040.4,
-          -32.4
-        ],
-        [
-          1024.2,
-          -36.0
-        ],
-        [
-          1024.65,
-          -43.65
-        ],
-        [
-          1085.4,
-          -79.2
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Референсная трасса",
-      "ref": "USER_REFERENCE",
-      "type": "primary",
-      "width": 16.0,
-      "points": [
-        [
-          -209.472,
-          -260.0
-        ],
-        [
-          -207.514,
-          -261.514
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Референсная трасса",
-      "ref": "USER_REFERENCE",
-      "type": "primary",
-      "width": 16.0,
-      "points": [
-        [
-          -207.514,
-          -261.514
-        ],
-        [
-          -160.2,
-          -316.8
-        ],
-        [
-          -156.6,
-          -334.8
-        ],
-        [
-          -140.4,
-          -361.8
-        ],
-        [
-          -118.8,
-          -378.0
-        ],
-        [
-          -30.6,
-          -422.64
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Улица референсной карты",
-      "ref": "USER_REFERENCE",
-      "type": "residential",
-      "width": 10.0,
-      "points": [
-        [
-          646.714,
-          -701.229
-        ],
-        [
-          687.6,
-          -736.2
-        ],
-        [
-          678.15,
-          -748.8
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Референсная трасса",
-      "ref": "USER_REFERENCE",
-      "type": "primary",
-      "width": 16.0,
-      "points": [
-        [
-          646.714,
-          -701.229
-        ],
-        [
-          660.6,
-          -655.2
-        ],
-        [
-          662.4,
-          -633.6
-        ],
-        [
-          673.2,
-          -612.0
-        ],
-        [
-          669.6,
-          -525.6
-        ],
-        [
-          678.6,
-          -471.6
-        ],
-        [
-          678.6,
-          -442.8
-        ],
-        [
-          684.0,
-          -432.0
-        ],
-        [
-          684.0,
-          -423.0
-        ],
-        [
-          678.6,
-          -415.8
-        ],
-        [
-          678.6,
-          -352.8
-        ],
-        [
-          675.0,
-          -338.4
-        ],
-        [
-          646.2,
-          -291.6
-        ],
-        [
-          644.4,
-          -271.8
-        ],
-        [
-          639.0,
-          -259.2
-        ],
-        [
-          639.0,
-          -230.4
-        ],
-        [
-          651.6,
-          -190.8
-        ],
-        [
-          649.8,
-          -172.8
-        ],
-        [
-          655.2,
-          -160.2
-        ],
-        [
-          666.0,
-          -149.4
-        ],
-        [
-          666.0,
+          1749.6,
           -135.0
         ],
         [
-          660.6,
+          1741.5,
+          -111.375
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1841.94,
+          -307.8
+        ],
+        [
+          1827.36,
+          -243.0
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1853.28,
+          -60.48
+        ],
+        [
+          1844.1,
+          -56.7
+        ],
+        [
+          1844.1,
+          -45.9
+        ],
+        [
+          1853.28,
+          -60.48
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1989.9,
+          -310.5
+        ],
+        [
+          2003.4,
+          -315.9
+        ],
+        [
+          2025.0,
+          -313.2
+        ],
+        [
+          2016.225,
+          -267.3
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1989.9,
+          -310.5
+        ],
+        [
+          1971.0,
+          -315.9
+        ],
+        [
+          1962.9,
+          -351.0
+        ],
+        [
+          1954.8,
+          -359.1
+        ],
+        [
+          1929.6,
+          -352.8
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          105.3,
+          -724.275
+        ],
+        [
+          83.7,
+          -718.2
+        ],
+        [
+          59.4,
+          -750.6
+        ],
+        [
+          56.7,
+          -764.1
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1827.36,
+          -243.0
+        ],
+        [
+          1872.45,
+          -246.15
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1799.1,
+          -131.4
+        ],
+        [
+          1762.2,
+          -157.5
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          -16.2,
+          -785.025
+        ],
+        [
+          -8.64,
+          -768.96
+        ],
+        [
+          2.7,
+          -763.425
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          878.58,
+          -1128.06
+        ],
+        [
+          861.3,
+          -1125.9
+        ],
+        [
+          842.4,
+          -1142.1
+        ],
+        [
+          826.2,
+          -1147.5
+        ],
+        [
+          820.125,
+          -1158.3
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1953.9,
+          -259.2
+        ],
+        [
+          1941.3,
+          -321.3
+        ],
+        [
+          1933.2,
+          -332.775
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1971.0,
+          -50.4
+        ],
+        [
+          1978.088,
+          -63.788
+        ],
+        [
+          1983.15,
+          -122.85
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          918.0,
+          -29.16
+        ],
+        [
+          934.2,
+          -54.0
+        ],
+        [
+          940.95,
+          -52.65
+        ],
+        [
+          942.3,
+          -40.5
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          876.6,
+          -1183.5
+        ],
+        [
+          861.3,
+          -1182.6
+        ],
+        [
+          820.125,
+          -1158.3
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1894.243,
+          -253.029
+        ],
+        [
+          1876.5,
+          -318.6
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          2011.5,
+          -40.5
+        ],
+        [
+          2000.455,
+          -50.809
+        ],
+        [
+          2008.125,
+          -124.2
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          820.125,
+          -1158.3
+        ],
+        [
+          801.36,
+          -1163.16
+        ],
+        [
+          774.0,
+          -1211.4
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1983.15,
+          -122.85
+        ],
+        [
+          1980.9,
+          -208.8
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1854.36,
+          -332.1
+        ],
+        [
+          1863.0,
+          -332.1
+        ],
+        [
+          1876.5,
+          -318.6
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          949.86,
+          -1117.8
+        ],
+        [
+          958.5,
+          -1117.8
+        ],
+        [
+          978.3,
+          -1100.7
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          978.3,
+          -1100.7
+        ],
+        [
+          954.9,
+          -1067.4
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Референсная трасса",
+      "ref": "USER_REFERENCE",
+      "type": "primary",
+      "width": 16.0,
+      "points": [
+        [
+          -64.8,
+          -796.5
+        ],
+        [
+          -86.4,
+          -839.7
+        ],
+        [
+          -132.3,
+          -885.6
+        ],
+        [
+          -153.9,
+          -918.0
+        ],
+        [
+          -164.7,
+          -969.3
+        ],
+        [
+          -178.2,
+          -993.6
+        ],
+        [
+          -180.9,
+          -1017.9
+        ],
+        [
+          -194.4,
+          -1039.5
+        ],
+        [
+          -183.6,
+          -1096.2
+        ],
+        [
+          -172.8,
+          -1102.275
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1809.9,
+          -74.7
+        ],
+        [
+          1857.6,
           -124.2
         ],
         [
-          658.8,
-          -93.6
+          1884.6,
+          -164.7
         ],
         [
-          651.086,
-          -81.514
+          1887.3,
+          -177.525
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1781.325,
+          -94.5
         ],
         [
-          639.0,
-          -73.8
+          1768.5,
+          -94.5
         ],
         [
-          603.0,
-          -75.6
+          1741.5,
+          -111.375
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          116.1,
+          -705.375
+        ],
+        [
+          67.5,
+          -680.4
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          45.9,
+          -702.675
+        ],
+        [
+          37.8,
+          -720.9
+        ],
+        [
+          5.4,
+          -753.3
+        ],
+        [
+          2.7,
+          -763.425
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1797.525,
+          -248.4
+        ],
+        [
+          1792.8,
+          -294.3
+        ],
+        [
+          1796.4,
+          -306.9
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Референсная трасса",
+      "ref": "USER_REFERENCE",
+      "type": "primary",
+      "width": 16.0,
+      "points": [
+        [
+          1690.2,
+          7.56
+        ],
+        [
+          1620.0,
+          -5.4
+        ],
+        [
+          1522.8,
+          -10.8
+        ],
+        [
+          1455.3,
+          -24.3
+        ],
+        [
+          1425.6,
+          -24.3
+        ],
+        [
+          1320.3,
+          0.0
+        ],
+        [
+          1269.0,
+          18.9
+        ],
+        [
+          1223.1,
+          24.3
+        ],
+        [
+          1190.7,
+          37.8
+        ],
+        [
+          1074.6,
+          49.14
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1747.575,
+          -13.5
+        ],
+        [
+          1741.5,
+          -5.4
+        ],
+        [
+          1701.0,
+          0.0
+        ],
+        [
+          1690.2,
+          7.56
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1782.0,
+          -312.66
+        ],
+        [
+          1782.0,
+          -348.3
+        ],
+        [
+          1800.9,
+          -440.1
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          972.0,
+          32.4
+        ],
+        [
+          891.0,
+          27.0
+        ],
+        [
+          850.5,
+          35.1
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1628.1,
+          -118.8
+        ],
+        [
+          1660.5,
+          -153.9
+        ],
+        [
+          1706.4,
+          -186.3
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Референсная трасса",
+      "ref": "USER_REFERENCE",
+      "type": "primary",
+      "width": 16.0,
+      "points": [
+        [
+          116.1,
+          -705.375
+        ],
+        [
+          170.1,
+          -645.3
+        ],
+        [
+          189.0,
+          -604.8
+        ],
+        [
+          191.7,
+          -569.7
+        ],
+        [
+          118.8,
+          -432.0
+        ],
+        [
+          99.9,
+          -364.5
+        ],
+        [
+          102.6,
+          -275.4
+        ],
+        [
+          94.634,
+          -260.0
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1585.44,
+          -51.3
+        ],
+        [
+          1644.975,
+          -108.0
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          1585.44,
+          -51.3
+        ],
+        [
+          1560.6,
+          -48.6
+        ],
+        [
+          1536.3,
+          -54.0
+        ],
+        [
+          1536.975,
+          -65.475
+        ],
+        [
+          1628.1,
+          -118.8
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Референсная трасса",
+      "ref": "USER_REFERENCE",
+      "type": "primary",
+      "width": 16.0,
+      "points": [
+        [
+          -260.0,
+          -69.871
+        ],
+        [
+          -305.1,
+          -81.0
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Референсная трасса",
+      "ref": "USER_REFERENCE",
+      "type": "primary",
+      "width": 16.0,
+      "points": [
+        [
+          -305.1,
+          -81.0
+        ],
+        [
+          -356.4,
+          -132.3
+        ],
+        [
+          -383.4,
+          -197.1
+        ],
+        [
+          -383.4,
+          -232.2
+        ],
+        [
+          -367.2,
+          -270.0
+        ],
+        [
+          -361.8,
+          -315.9
+        ],
+        [
+          -340.2,
+          -369.9
+        ],
+        [
+          -311.271,
+          -392.271
+        ],
+        [
+          -240.3,
+          -475.2
+        ],
+        [
+          -234.9,
+          -502.2
+        ],
+        [
+          -210.6,
+          -542.7
+        ],
+        [
+          -178.2,
+          -567.0
+        ],
+        [
+          -45.9,
+          -633.96
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Улица референсной карты",
+      "ref": "USER_REFERENCE",
+      "type": "residential",
+      "width": 10.0,
+      "points": [
+        [
+          970.071,
+          -1051.843
+        ],
+        [
+          1031.4,
+          -1104.3
+        ],
+        [
+          1017.225,
+          -1123.2
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Референсная трасса",
+      "ref": "USER_REFERENCE",
+      "type": "primary",
+      "width": 16.0,
+      "points": [
+        [
+          970.071,
+          -1051.843
+        ],
+        [
+          990.9,
+          -982.8
+        ],
+        [
+          993.6,
+          -950.4
+        ],
+        [
+          1009.8,
+          -918.0
+        ],
+        [
+          1004.4,
+          -788.4
+        ],
+        [
+          1017.9,
+          -707.4
+        ],
+        [
+          1017.9,
+          -664.2
+        ],
+        [
+          1026.0,
+          -648.0
+        ],
+        [
+          1026.0,
+          -634.5
+        ],
+        [
+          1017.9,
+          -623.7
+        ],
+        [
+          1017.9,
+          -529.2
+        ],
+        [
+          1012.5,
+          -507.6
+        ],
+        [
+          969.3,
+          -437.4
+        ],
+        [
+          966.6,
+          -407.7
+        ],
+        [
+          958.5,
+          -388.8
+        ],
+        [
+          958.5,
+          -345.6
+        ],
+        [
+          977.4,
+          -286.2
+        ],
+        [
+          974.7,
+          -259.2
+        ],
+        [
+          982.8,
+          -240.3
+        ],
+        [
+          999.0,
+          -224.1
+        ],
+        [
+          999.0,
+          -202.5
+        ],
+        [
+          990.9,
+          -186.3
+        ],
+        [
+          988.2,
+          -140.4
+        ],
+        [
+          976.629,
+          -122.271
+        ],
+        [
+          958.5,
+          -110.7
+        ],
+        [
+          904.5,
+          -113.4
+        ],
+        [
+          842.4,
+          -62.1
+        ],
+        [
+          827.466,
+          -37.463
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Референсная трасса",
+      "ref": "USER_REFERENCE",
+      "type": "primary",
+      "width": 16.0,
+      "points": [
+        [
+          1023.3,
+          -1211.625
+        ],
+        [
+          1093.5,
+          -1212.3
+        ],
+        [
+          1147.5,
+          -1204.2
+        ],
+        [
+          1215.0,
+          -1190.7
+        ],
+        [
+          1290.6,
+          -1166.4
+        ],
+        [
+          1398.6,
+          -1104.3
+        ],
+        [
+          1441.8,
+          -1071.9
+        ],
+        [
+          1468.8,
+          -1044.9
+        ],
+        [
+          1512.0,
+          -982.8
+        ],
+        [
+          1560.6,
+          -891.0
+        ],
+        [
+          1579.5,
+          -842.4
+        ],
+        [
+          1660.5,
+          -720.9
+        ],
+        [
+          1682.1,
+          -653.4
+        ],
+        [
+          1722.6,
+          -604.8
+        ],
+        [
+          1828.5,
+          -500.1
+        ],
+        [
+          1840.243,
+          -479.829
+        ]
+      ],
+      "source": "kasargi_reference.png"
+    },
+    {
+      "name": "Референсная трасса",
+      "ref": "USER_REFERENCE",
+      "type": "primary",
+      "width": 16.0,
+      "points": [
+        [
+          774.0,
+          -1211.4
+        ],
+        [
+          720.9,
+          -1209.6
+        ],
+        [
+          661.5,
+          -1198.8
         ],
         [
           561.6,
-          -41.4
+          -1166.4
         ],
         [
-          551.644,
-          -24.975
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Референсная трасса",
-      "ref": "USER_REFERENCE",
-      "type": "primary",
-      "width": 16.0,
-      "points": [
-        [
-          682.2,
-          -807.75
+          491.4,
+          -1134.0
         ],
         [
-          729.0,
-          -808.2
+          456.3,
+          -1109.7
         ],
         [
-          765.0,
-          -802.8
+          391.5,
+          -1082.7
         ],
         [
-          810.0,
-          -793.8
+          305.1,
+          -1031.4
         ],
         [
-          860.4,
-          -777.6
+          253.8,
+          -993.6
         ],
         [
-          932.4,
-          -736.2
+          199.8,
+          -931.5
         ],
         [
-          961.2,
-          -714.6
+          183.6,
+          -891.0
         ],
         [
-          979.2,
-          -696.6
+          151.2,
+          -766.8
         ],
         [
-          1008.0,
-          -655.2
+          143.1,
+          -747.9
         ],
         [
-          1040.4,
-          -594.0
-        ],
-        [
-          1053.0,
-          -561.6
-        ],
-        [
-          1107.0,
-          -480.6
-        ],
-        [
-          1121.4,
-          -435.6
-        ],
-        [
-          1148.4,
-          -403.2
-        ],
-        [
-          1219.0,
-          -333.4
-        ],
-        [
-          1226.829,
-          -319.886
-        ]
-      ],
-      "source": "kasargi_reference.png"
-    },
-    {
-      "name": "Референсная трасса",
-      "ref": "USER_REFERENCE",
-      "type": "primary",
-      "width": 16.0,
-      "points": [
-        [
-          516.0,
-          -807.6
-        ],
-        [
-          480.6,
-          -806.4
-        ],
-        [
-          441.0,
-          -799.2
-        ],
-        [
-          374.4,
-          -777.6
-        ],
-        [
-          327.6,
-          -756.0
-        ],
-        [
-          304.2,
-          -739.8
-        ],
-        [
-          261.0,
-          -721.8
-        ],
-        [
-          203.4,
-          -687.6
-        ],
-        [
-          169.2,
-          -662.4
-        ],
-        [
-          133.2,
-          -621.0
-        ],
-        [
-          122.4,
-          -594.0
-        ],
-        [
-          100.8,
-          -511.2
-        ],
-        [
-          95.4,
-          -498.6
-        ],
-        [
-          86.0,
-          -496.0
+          129.0,
+          -744.0
         ]
       ],
       "source": "kasargi_reference.png"
@@ -4811,390 +4851,422 @@
   "water": [
     [
       [
-        136.8,
-        -660.6
+        205.2,
+        -990.9
       ],
       [
-        97.2,
-        -621.0
+        145.8,
+        -931.5
       ],
       [
-        50.4,
-        -585.0
+        75.6,
+        -877.5
       ],
       [
-        25.2,
-        -581.4
+        37.8,
+        -872.1
       ],
       [
-        50.4,
-        -576.0
+        75.6,
+        -864.0
       ],
       [
-        59.4,
-        -532.8
+        89.1,
+        -799.2
       ],
       [
-        52.2,
-        -525.6
-      ],
-      [
-        30.6,
-        -527.4
-      ],
-      [
-        25.2,
-        -536.4
-      ],
-      [
-        -55.8,
-        -599.4
-      ],
-      [
-        -75.6,
-        -621.0
-      ],
-      [
-        -91.8,
-        -651.6
-      ],
-      [
-        -102.6,
-        -696.6
-      ],
-      [
-        -93.6,
-        -700.2
-      ],
-      [
-        -66.6,
-        -671.4
-      ],
-      [
-        -82.8,
-        -703.8
-      ],
-      [
-        -82.8,
-        -721.8
-      ],
-      [
-        -43.2,
+        78.3,
         -788.4
       ],
       [
-        -41.4,
-        -826.2
+        45.9,
+        -791.1
       ],
       [
-        -57.6,
-        -871.2
+        37.8,
+        -804.6
       ],
       [
-        -72.0,
-        -878.4
+        -83.7,
+        -899.1
       ],
       [
-        -39.6,
-        -878.4
+        -113.4,
+        -931.5
       ],
       [
-        -37.8,
-        -896.4
+        -137.7,
+        -977.4
       ],
       [
-        -73.8,
-        -898.2
+        -153.9,
+        -1044.9
       ],
       [
-        -77.4,
-        -894.6
+        -140.4,
+        -1050.3
+      ],
+      [
+        -99.9,
+        -1007.1
+      ],
+      [
+        -124.2,
+        -1055.7
+      ],
+      [
+        -124.2,
+        -1082.7
+      ],
+      [
+        -64.8,
+        -1182.6
+      ],
+      [
+        -62.1,
+        -1239.3
       ],
       [
         -86.4,
-        -898.2
+        -1306.8
       ],
       [
-        -91.8,
-        -928.8
+        -108.0,
+        -1317.6
       ],
       [
-        -131.4,
-        -928.8
+        -59.4,
+        -1317.6
       ],
       [
-        -151.2,
-        -936.0
+        -56.7,
+        -1344.6
       ],
       [
-        320.4,
-        -936.0
+        -110.7,
+        -1347.3
       ],
       [
-        316.8,
-        -847.8
+        -116.1,
+        -1341.9
       ],
       [
-        311.4,
-        -837.0
+        -129.6,
+        -1347.3
       ],
       [
-        291.6,
-        -824.4
+        -137.7,
+        -1393.2
       ],
       [
-        289.8,
-        -786.6
+        -197.1,
+        -1393.2
       ],
       [
-        300.6,
-        -777.6
+        -226.8,
+        -1404.0
       ],
       [
-        300.6,
-        -766.8
+        480.6,
+        -1404.0
       ],
       [
-        279.0,
-        -750.6
+        475.2,
+        -1271.7
       ],
       [
-        268.2,
-        -727.2
+        467.1,
+        -1255.5
       ],
       [
-        214.2,
-        -696.6
+        437.4,
+        -1236.6
       ],
       [
-        237.6,
-        -748.8
+        434.7,
+        -1179.9
       ],
       [
-        237.6,
-        -761.4
+        450.9,
+        -1166.4
       ],
       [
-        174.6,
-        -684.0
+        450.9,
+        -1150.2
       ],
       [
-        178.2,
-        -671.4
+        418.5,
+        -1125.9
       ],
       [
-        171.0,
-        -667.8
+        402.3,
+        -1090.8
       ],
       [
-        163.8,
-        -676.8
+        321.3,
+        -1044.9
+      ],
+      [
+        356.4,
+        -1123.2
+      ],
+      [
+        356.4,
+        -1142.1
+      ],
+      [
+        261.9,
+        -1026.0
+      ],
+      [
+        267.3,
+        -1007.1
+      ],
+      [
+        256.5,
+        -1001.7
+      ],
+      [
+        245.7,
+        -1015.2
       ]
     ],
     [
       [
-        572.4,
+        858.6,
+        -591.3
+      ],
+      [
+        758.7,
+        -475.2
+      ],
+      [
+        710.1,
+        -440.1
+      ],
+      [
+        664.2,
+        -429.3
+      ],
+      [
+        612.9,
+        -396.9
+      ],
+      [
+        596.7,
         -394.2
       ],
       [
-        505.8,
-        -316.8
+        564.3,
+        -361.8
       ],
       [
-        473.4,
-        -293.4
+        494.1,
+        -189.0
       ],
       [
-        442.8,
-        -286.2
+        464.4,
+        -132.3
       ],
       [
-        408.6,
-        -264.6
+        453.6,
+        -126.9
       ],
       [
-        397.8,
-        -262.8
+        450.9,
+        -105.3
       ],
       [
-        376.2,
-        -241.2
+        434.7,
+        -102.6
       ],
       [
-        329.4,
-        -126.0
+        391.5,
+        -59.4
       ],
       [
-        309.6,
-        -88.2
+        348.3,
+        -29.7
       ],
       [
-        302.4,
-        -84.6
+        332.1,
+        -29.7
       ],
       [
-        300.6,
-        -70.2
+        261.9,
+        24.3
       ],
       [
-        282.6,
-        -63.0
-      ],
-      [
-        262.8,
-        -41.4
-      ],
-      [
-        261.0,
+        261.9,
         -259.2
       ],
       [
-        88.2,
+        156.6,
         -259.2
       ],
       [
-        93.6,
-        -271.8
+        153.9,
+        -288.9
       ],
       [
-        93.6,
+        162.0,
+        -305.1
+      ],
+      [
+        137.7,
         -297.0
       ],
       [
-        106.2,
-        -320.4
+        121.5,
+        -310.5
       ],
       [
-        117.0,
-        -329.4
+        132.3,
+        -340.2
       ],
       [
-        118.8,
-        -343.8
+        124.2,
+        -380.7
       ],
       [
-        136.8,
-        -376.2
+        140.4,
+        -407.7
       ],
       [
-        172.8,
-        -410.4
+        140.4,
+        -445.5
       ],
       [
-        228.6,
-        -408.6
+        159.3,
+        -480.6
       ],
       [
-        228.6,
-        -424.8
+        175.5,
+        -494.1
       ],
       [
-        239.4,
-        -451.8
+        178.2,
+        -515.7
       ],
       [
-        212.4,
-        -451.8
+        205.2,
+        -564.3
       ],
       [
-        163.8,
-        -477.0
+        259.2,
+        -615.6
       ],
       [
-        153.0,
-        -498.6
+        342.9,
+        -612.9
       ],
       [
-        142.2,
-        -570.6
+        342.9,
+        -637.2
       ],
       [
-        145.8,
-        -586.8
+        359.1,
+        -677.7
       ],
       [
-        172.8,
-        -635.4
+        318.6,
+        -677.7
+      ],
+      [
+        245.7,
+        -715.5
       ],
       [
         232.2,
-        -684.0
+        -737.1
       ],
       [
-        210.6,
-        -676.8
+        213.3,
+        -842.4
       ],
       [
-        205.2,
-        -676.8
+        218.7,
+        -880.2
       ],
       [
-        205.2,
-        -682.2
+        259.2,
+        -953.1
       ],
       [
-        273.6,
-        -721.8
+        348.3,
+        -1026.0
       ],
       [
-        275.4,
-        -716.4
+        315.9,
+        -1015.2
       ],
       [
-        257.4,
-        -702.0
+        307.8,
+        -1015.2
       ],
       [
-        261.0,
-        -700.2
+        307.8,
+        -1023.3
       ],
       [
-        322.2,
-        -730.8
+        410.4,
+        -1082.7
       ],
       [
-        361.8,
-        -732.6
+        413.1,
+        -1074.6
       ],
       [
-        406.8,
-        -747.0
+        386.1,
+        -1053.0
       ],
       [
-        450.0,
-        -747.0
+        391.5,
+        -1050.3
       ],
       [
-        498.6,
-        -745.2
+        483.3,
+        -1096.2
       ],
       [
-        547.2,
-        -720.0
+        542.7,
+        -1098.9
       ],
       [
-        597.6,
-        -660.6
+        610.2,
+        -1120.5
       ],
       [
-        608.4,
-        -635.4
+        747.9,
+        -1117.8
       ],
       [
-        617.4,
-        -592.2
+        815.4,
+        -1085.4
       ],
       [
-        617.4,
-        -525.6
+        896.4,
+        -990.9
       ],
       [
-        606.6,
-        -451.8
+        912.6,
+        -953.1
       ],
       [
-        599.4,
-        -430.2
+        926.1,
+        -888.3
+      ],
+      [
+        926.1,
+        -788.4
+      ],
+      [
+        909.9,
+        -677.7
+      ],
+      [
+        899.1,
+        -645.3
       ]
     ]
   ],
@@ -5202,48 +5274,48 @@
     {
       "text": "Абдырова",
       "position": [
-        -162.0,
-        -891.0
+        -243.0,
+        -1336.5
       ],
       "kind": "village"
     },
     {
       "text": "Илимбетова",
       "position": [
-        648.0,
-        -837.0
+        972.0,
+        -1255.5
       ],
       "kind": "village"
     },
     {
       "text": "Кисегачинский",
       "position": [
-        -162.0,
-        -486.0
+        -243.0,
+        -729.0
       ],
       "kind": "village"
     },
     {
       "text": "Касарги",
       "position": [
-        9.0,
-        117.0
+        13.5,
+        175.5
       ],
       "kind": "village"
     },
     {
       "text": "Ключёвка",
       "position": [
-        657.0,
-        -27.0
+        985.5,
+        -40.5
       ],
       "kind": "village"
     },
     {
       "text": "Долгодеревенское",
       "position": [
-        1242.0,
-        -27.0
+        1863.0,
+        -40.5
       ],
       "kind": "village"
     }

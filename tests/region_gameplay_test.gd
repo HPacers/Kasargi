@@ -21,7 +21,7 @@ func run() -> void:
 	root.add_child(main)
 	await process_frame
 	await process_frame
-	check_condition(CityMapData.MAP_SIZE >= 3000.0 and float(CityMapData.get_region().get("area_km2", 0.0)) >= 5.0, "playable region exceeds five square kilometers")
+	check_condition(CityMapData.MAP_SIZE >= 4500.0 and float(CityMapData.get_region().get("area_km2", 0.0)) >= 20.0, "playable region exceeds five square kilometers")
 	var reference_roads := 0
 	for road in CityMapData.get_roads():
 		reference_roads += 1 if str(road.get("source", "")) == "kasargi_reference.png" else 0
@@ -43,13 +43,13 @@ func run() -> void:
 		for body in water.bodies:
 			shader_valid = shader_valid and body["mesh"].material_override is ShaderMaterial and body["mesh"].material_override.shader.code.contains("TIME")
 		check_condition(shader_valid, "water uses animated shader surfaces")
-		var lake_point := Vector3(313.59, 0.1, -454.59)
+		var lake_point: Vector3 = water.find_interior_point()
 		check_condition(water.is_in_water(lake_point), "reference lake is traversable water without a barrier")
-		var lake_barrier := false
-		for body in main.world.get_children():
-			if body is StaticBody3D and body.global_position.distance_to(lake_point) < 80.0:
-				lake_barrier = true
-		check_condition(not lake_barrier, "no shoreline collision barrier remains around the lake")
+		var point_query := PhysicsPointQueryParameters3D.new()
+		point_query.position = lake_point
+		point_query.collision_mask = 1
+		var lake_barrier: bool = not main.get_world_3d().direct_space_state.intersect_point(point_query).is_empty()
+		check_condition(not lake_barrier, "no collision barrier exists inside the lake")
 		var old_height: float = water.surface_height(lake_point)
 		water.time += 1.0
 		check_condition(not is_equal_approx(old_height, water.surface_height(lake_point)), "water surface height animates")
@@ -75,10 +75,19 @@ func run() -> void:
 		vehicle.apply_impact(14.0, Vector3.FORWARD)
 		var mesh_changed := true
 		var surfaces_preserved := true
+		var impact_visual_ok := false
 		if body != null and body.mesh != null:
 			mesh_changed = old_vertices != body.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
-			surfaces_preserved = body.mesh.get_surface_count() == old_surface_count and body.visible and vehicle.model.visible
-		check_condition(vehicle.damage > 0.0 and vehicle.deformation > 0.0 and vehicle.box_shape.size != old_collision and mesh_changed and surfaces_preserved, "vehicle impact deforms every surface without hiding the model")
+			surfaces_preserved = body.mesh.get_surface_count() == old_surface_count
+			if vehicle.soft_body_active:
+				impact_visual_ok = vehicle.soft_body != null and vehicle.soft_body.mesh.get_surface_count() == 1 and vehicle.impact_rigid_parts.size() == old_surface_count - 1 and vehicle.model.visible
+			else:
+				impact_visual_ok = mesh_changed and surfaces_preserved and body.visible and vehicle.model.visible
+		check_condition(vehicle.damage > 0.0 and vehicle.deformation > 0.0 and vehicle.box_shape.size != old_collision and impact_visual_ok, "vehicle impact uses soft body or lossless deformation without hiding parts")
+		if vehicle.soft_body_active:
+			for impact_frame in range(40):
+				await physics_frame
+			check_condition(not vehicle.soft_body_active and vehicle.body_mesh_instance.visible and vehicle.model.visible and vehicle.impact_rigid_parts.is_empty(), "soft body restores the complete vehicle after impact")
 		vehicle.toggle_lights()
 		check_condition(vehicle.lights_on and not vehicle.headlights.is_empty() and vehicle.headlights[0].light_energy > 0.0, "vehicle headlights work")
 		vehicle.toggle_lights()

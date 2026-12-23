@@ -7,6 +7,7 @@ const PedestrianNetwork = preload("res://scripts/pedestrian_network.gd")
 const MaterialLibrary = preload("res://scripts/material_library.gd")
 const LodManager = preload("res://scripts/lod_manager.gd")
 const WaterSystem = preload("res://scripts/water_system.gd")
+const TreeForest = preload("res://scripts/tree_forest.gd")
 const BuildingScene = preload("res://scenes/building.tscn")
 const ROADS := "res://assets/kenney/city-kit-roads/Models/GLTF format/"
 const HOUSES := "res://assets/kenney/city-kit-suburban/Models/GLTF format/"
@@ -29,6 +30,7 @@ var lod_manager := LodManager.new()
 var current_quality := "medium"
 var lod_timer := 0.0
 var water_system: Node3D
+var tree_forest: Node3D
 var terrain: Dictionary = {}
 var terrain_heights := PackedFloat32Array()
 var terrain_resolution := 0
@@ -60,6 +62,8 @@ func _process(delta: float) -> void:
 	if player != null and lod_timer <= 0.0:
 		lod_timer = 0.2
 		lod_manager.update(player.global_position, current_quality)
+		if tree_forest != null:
+			tree_forest.update(player.global_position, current_quality, quality_range)
 	cull_timer -= delta
 	if cull_timer > 0.0 or player == null:
 		return
@@ -436,30 +440,10 @@ func build_street_details() -> void:
 			spawn_model(RETRO + "detail-light-traffic.glb", safe_point, 3.0)
 
 func build_trees() -> void:
-	for tree in CityMapData.get_trees():
-		var point: Vector2 = tree["position"]
-		var scale_value := float(tree.get("scale", 1.0))
-		var variant := str(tree.get("variant", "broadleaf"))
-		if variant not in ["broadleaf", "pine", "birch"]:
-			variant = "broadleaf"
-		var container := Node3D.new()
-		container.name = "Tree"
-		container.position = Vector3(point.x, height_at(point), point.y)
-		add_child(container)
-		var detail := models.instantiate(TREES + variant + "_detail.glb", container, Vector3.ZERO, scale_value, float(tree.get("yaw", 0.0)))
-		if detail == null:
-			container.queue_free()
-			continue
-		material_library.apply_tree(detail, variant)
-		var proxy := models.instantiate(TREES + variant + "_lod.glb", container, Vector3.ZERO, scale_value, float(tree.get("yaw", 0.0)))
-		if proxy == null:
-			container.queue_free()
-			continue
-		proxy.name = "LODProxy"
-		material_library.apply_tree(proxy, variant)
-		proxy.visible = false
-		lod_manager.register_tree(container, detail, proxy)
-		cullables.append(container)
+	tree_forest = TreeForest.new()
+	tree_forest.name = "TreeForest"
+	add_child(tree_forest)
+	tree_forest.configure(CityMapData.get_trees(), TREES, Callable(self, "height_at"))
 
 func build_map_labels() -> void:
 	for entry in CityMapData.get_labels():
@@ -534,6 +518,8 @@ func build_boundaries() -> void:
 
 func set_quality(quality: String) -> void:
 	current_quality = quality
-	quality_range = {"low": 240.0, "medium": 480.0, "high": 760.0}.get(quality, 480.0)
+	quality_range = {"low": 180.0, "medium": 320.0, "high": 520.0}.get(quality, 320.0)
 	if player != null:
 		lod_manager.update(player.global_position, current_quality)
+		if tree_forest != null:
+			tree_forest.update(player.global_position, current_quality, quality_range)

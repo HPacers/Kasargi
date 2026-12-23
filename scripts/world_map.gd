@@ -79,8 +79,8 @@ func recenter() -> void:
 	reset_view()
 	if player != null:
 		view_center = Vector2(player.global_position.x, player.global_position.z)
-		view_center.x = clampf(view_center.x, -1400.0, 1400.0)
-		view_center.y = clampf(view_center.y, -1400.0, 1400.0)
+		view_center.x = clampf(view_center.x, CityMapData.MIN_COORDINATE + 100.0, CityMapData.MAX_COORDINATE - 100.0)
+		view_center.y = clampf(view_center.y, CityMapData.MIN_COORDINATE + 100.0, CityMapData.MAX_COORDINATE - 100.0)
 		queue_redraw()
 
 func layout_buttons() -> void:
@@ -112,8 +112,8 @@ func zoom_at(screen_position: Vector2, factor: float) -> void:
 	queue_redraw()
 
 func clamp_view() -> void:
-	view_center.x = clampf(view_center.x, -1400.0, 1400.0)
-	view_center.y = clampf(view_center.y, -1400.0, 1400.0)
+	view_center.x = clampf(view_center.x, CityMapData.MIN_COORDINATE + 100.0, CityMapData.MAX_COORDINATE - 100.0)
+	view_center.y = clampf(view_center.y, CityMapData.MIN_COORDINATE + 100.0, CityMapData.MAX_COORDINATE - 100.0)
 
 func map_point(point: Vector3) -> Vector2:
 	return size * 0.5 + (Vector2(point.x, point.z) - view_center) * zoom

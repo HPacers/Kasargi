@@ -14,9 +14,9 @@ CORE_PATH = ROOT / "assets/data/kasargi_core_layout.json"
 REFERENCE_PATH = ROOT / "assets/data/kasargi_reference.json"
 SOURCE_PATH = ROOT / "assets/data/kasargi_map.json"
 OUTPUT_PATH = ROOT / "assets/data/kasargi_layout.json"
-MAP_SIZE = 3000.0
-BOUND = 1450.0
-TERRAIN_RESOLUTION = 193
+MAP_SIZE = 4500.0
+BOUND = 2175.0
+TERRAIN_RESOLUTION = 257
 
 
 def plain(value):
@@ -93,10 +93,10 @@ def place_reference_lots(roads, water, buildings, reserved):
 def make_forest(roads, water, buildings):
     rng = random.Random(94217)
     trees = []
-    for index in range(24000):
-        if len(trees) >= 1600:
+    for index in range(50000):
+        if len(trees) >= 2600:
             break
-        point = (rng.uniform(-1420.0, 1420.0), rng.uniform(-1420.0, 1420.0))
+        point = (rng.uniform(-BOUND + 30.0, BOUND - 30.0), rng.uniform(-BOUND + 30.0, BOUND - 30.0))
         if math.hypot(*point) < 280.0 and rng.random() < 0.88:
             continue
         density = math.sin(point[0] * 0.006) + math.cos(point[1] * 0.007) + math.sin((point[0] + point[1]) * 0.011)
@@ -116,7 +116,7 @@ def make_forest(roads, water, buildings):
             point = tuple(polygon[index])
             for offset in (-1, 1):
                 candidate = (point[0] + offset * 9.0, point[1] + offset * 9.0)
-                if len(trees) >= 1800:
+                if len(trees) >= 3000:
                     break
                 if core.point_safe(candidate, roads, water, buildings, obstacles=[], road_margin=2.0, building_margin=1.5):
                     trees.append({"position": [candidate[0], candidate[1]], "scale": 0.9 + (index % 4) * 0.08, "yaw": index * 0.7, "variant": "broadleaf" if index % 2 else "pine"})
@@ -274,7 +274,7 @@ def main():
         if math.hypot(x, z) < 250.0 and not any(core.point_in_polygon((x, z), polygon) for polygon in water):
             assert abs(height) < 0.001, (x, z, height)
     OUTPUT_PATH.write_text(json.dumps(plain(data), ensure_ascii=False, indent=2) + "\n")
-    print(json.dumps({"area_km2": 9.0, "roads": len(roads), "buildings": len(buildings), "villages": len(villages), "trees": len(data["trees"]), "zones": len(data["pedestrian_zones"]), "terrain": TERRAIN_RESOLUTION, "output": str(OUTPUT_PATH)}, ensure_ascii=False))
+    print(json.dumps({"area_km2": MAP_SIZE * MAP_SIZE / 1000000.0, "roads": len(roads), "buildings": len(buildings), "villages": len(villages), "trees": len(data["trees"]), "zones": len(data["pedestrian_zones"]), "terrain": TERRAIN_RESOLUTION, "output": str(OUTPUT_PATH)}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

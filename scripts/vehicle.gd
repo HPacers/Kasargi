@@ -32,6 +32,13 @@ var lod_timer := 0.0
 var paint_color := Color(0.55, 0.62, 0.68)
 var headlights: Array[SpotLight3D] = []
 var lights_on := false
+var soft_body: SoftBody3D
+var soft_body_active := false
+var soft_body_timer := 0.0
+var soft_body_warmup := 0
+var pending_impact_normal := Vector3.FORWARD
+var pending_impact_speed := 0.0
+var impact_rigid_parts: Array[MeshInstance3D] = []
 
 func configure(vehicle_name: String, path: String, driving_route: Array[Vector3] = [], ai_driver: bool = false) -> void:
 	display_name = vehicle_name
@@ -58,6 +65,8 @@ func _ready() -> void:
 	model = models.instantiate(model_path, self, Vector3.ZERO, 1.2 if realistic_car else 2.0, PI)
 	if model != null:
 		model.position.y = collision_offset
+		if autopilot:
+			_set_shadows(model, false)
 		material_library.apply_vehicle(model, paint_color)
 		wheels = models.find_nodes_with_name(model, "wheel")
 		body_mesh_instance = _find_body_mesh(model)
@@ -68,6 +77,7 @@ func _ready() -> void:
 	lod_proxy.mesh = proxy_mesh
 	lod_proxy.position = Vector3(0.0, base_collision_size.y * 0.5 + collision_offset, 0.0)
 	lod_proxy.material_override = material_library.pbr(paint_color, 0.32, 0.55)
+	lod_proxy.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	lod_proxy.visible = false
 	add_child(lod_proxy)
 	for x in [-0.65, 0.65]:
@@ -76,10 +86,17 @@ func _ready() -> void:
 		light.spot_range = 38.0
 		light.spot_angle = 32.0
 		light.light_energy = 0.0
+		light.visible = false
 		light.shadow_enabled = false
 		add_child(light)
 		headlights.append(light)
 	add_to_group("vehicle")
+
+func _set_shadows(node: Node, enabled: bool) -> void:
+	if node is MeshInstance3D:
+		(node as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if enabled else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for child in node.get_children():
+		_set_shadows(child, enabled)
 
 func _find_body_mesh(node: Node) -> MeshInstance3D:
 	if node is MeshInstance3D:
@@ -94,6 +111,23 @@ func _find_body_mesh(node: Node) -> MeshInstance3D:
 
 func _physics_process(delta: float) -> void:
 	impact_cooldown = maxf(0.0, impact_cooldown - delta)
+	if soft_body_active:
+		if soft_body_warmup > 0:
+			soft_body_warmup -= 1
+			if soft_body_warmup <= 0:
+				_activate_soft_body()
+			return
+		soft_body_timer -= delta
+		if soft_body_timer <= 0.0:
+			_finish_soft_body()
+		else:
+			speed = 0.0
+			velocity = Vector3.ZERO
+			lod_timer -= delta
+			if lod_timer <= 0.0:
+				lod_timer = 0.25
+				_update_lod()
+			return
 	var water_system: Node = get_tree().get_first_node_in_group("water_system")
 	var in_water: bool = water_system != null and water_system.is_in_water(global_position)
 	if driver != null and is_instance_valid(driver):
@@ -182,7 +216,134 @@ func apply_impact(impact_speed: float, normal: Vector3) -> void:
 	if box_shape != null:
 		box_shape.size = base_collision_size * Vector3(1.0 + deformation * 0.08, 1.0 - deformation * 0.12, 1.0 - deformation * 0.18)
 		collision_shape.position.y = box_shape.size.y * 0.5 + collision_offset
-	_deform_body(normal)
+	if not _spawn_soft_body(normal, impact_speed):
+		_deform_body(normal)
+
+func _spawn_soft_body(normal: Vector3, impact_speed: float) -> bool:
+	if body_mesh_instance == null or body_mesh_instance.mesh == null:
+		return false
+	if soft_body_active:
+		pending_impact_normal = normal
+		pending_impact_speed = impact_speed
+		soft_body_timer = 0.55
+		if soft_body_warmup <= 0:
+			_apply_soft_impulse(normal, impact_speed)
+		return true
+	if get_tree().get_nodes_in_group("impact_soft_body").size() >= 2:
+		return false
+	if original_mesh == null:
+		original_mesh = body_mesh_instance.mesh.duplicate() as ArrayMesh
+	if original_mesh == null or original_mesh.get_surface_count() == 0:
+		return false
+	original_materials.clear()
+	for surface_index in range(original_mesh.get_surface_count()):
+		original_materials.append(body_mesh_instance.get_active_material(surface_index))
+	var soft_arrays := original_mesh.surface_get_arrays(0).duplicate(true)
+	var soft_mesh := ArrayMesh.new()
+	soft_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, soft_arrays)
+	for surface_index in range(1, original_mesh.get_surface_count()):
+		var rigid_arrays := original_mesh.surface_get_arrays(surface_index).duplicate(true)
+		var rigid_mesh := ArrayMesh.new()
+		rigid_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, rigid_arrays)
+		var rigid_part := MeshInstance3D.new()
+		rigid_part.name = "ImpactRigidPart"
+		rigid_part.mesh = rigid_mesh
+		rigid_part.transform = body_mesh_instance.transform
+		rigid_part.material_override = body_mesh_instance.material_override
+		if surface_index < original_materials.size() and original_materials[surface_index] != null:
+			rigid_part.set_surface_override_material(0, original_materials[surface_index])
+		body_mesh_instance.get_parent().add_child(rigid_part)
+		impact_rigid_parts.append(rigid_part)
+	var impact_body := SoftBody3D.new()
+	impact_body.name = "ImpactSoftBody"
+	impact_body.mesh = soft_mesh
+	impact_body.total_mass = 140.0
+	impact_body.linear_stiffness = 0.58
+	impact_body.damping_coefficient = 0.72
+	impact_body.drag_coefficient = 0.18
+	impact_body.simulation_precision = 4
+	impact_body.collision_layer = 0
+	impact_body.collision_mask = 0
+	impact_body.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	impact_body.material_override = body_mesh_instance.material_override
+	if not original_materials.is_empty() and original_materials[0] != null:
+		impact_body.set_surface_override_material(0, original_materials[0])
+	impact_body.transform = body_mesh_instance.global_transform
+	get_tree().root.add_child(impact_body)
+	impact_body.add_to_group("impact_soft_body")
+	soft_body = impact_body
+	soft_body_active = true
+	soft_body_timer = 0.55
+	soft_body_warmup = 1
+	pending_impact_normal = normal
+	pending_impact_speed = impact_speed
+	impact_body.visible = false
+	for rigid_part in impact_rigid_parts:
+		rigid_part.visible = false
+	body_mesh_instance.visible = true
+	model.visible = true
+	return true
+
+func _activate_soft_body() -> void:
+	if soft_body == null:
+		return
+	soft_body.visible = true
+	if body_mesh_instance != null:
+		body_mesh_instance.visible = false
+	for rigid_part in impact_rigid_parts:
+		rigid_part.visible = true
+	_apply_soft_impulse(pending_impact_normal, pending_impact_speed)
+
+func _apply_soft_impulse(normal: Vector3, impact_speed: float) -> void:
+	if soft_body == null or soft_body.mesh == null or soft_body.mesh.get_surface_count() == 0:
+		return
+	var first_arrays := soft_body.mesh.surface_get_arrays(0)
+	var unique_points: Dictionary = {}
+	for vertex in first_arrays[Mesh.ARRAY_VERTEX]:
+		unique_points[vertex] = true
+	var point_count := unique_points.size()
+	if point_count == 0:
+		return
+	var step := maxi(1, int(point_count / 48))
+	var impact_point := body_mesh_instance.global_position - normal * 0.8
+	var impulse := -normal * clampf(impact_speed * 1.4, 4.0, 28.0)
+	for point_index in range(0, point_count, step):
+		var point := soft_body.get_point_transform(point_index)
+		var distance := point.distance_to(impact_point)
+		if distance > 4.0:
+			continue
+		var falloff := clampf(1.0 - distance / 4.0, 0.15, 1.0)
+		soft_body.apply_impulse(point_index, impulse * falloff)
+
+func _finish_soft_body() -> void:
+	if soft_body != null and is_instance_valid(soft_body):
+		soft_body.visible = false
+		soft_body.queue_free()
+	for rigid_part in impact_rigid_parts:
+		if is_instance_valid(rigid_part):
+			rigid_part.visible = false
+			rigid_part.queue_free()
+	impact_rigid_parts.clear()
+	soft_body = null
+	soft_body_active = false
+	soft_body_timer = 0.0
+	soft_body_warmup = 0
+	if body_mesh_instance != null:
+		body_mesh_instance.visible = true
+		if original_mesh != null:
+			body_mesh_instance.mesh = original_mesh
+	if model != null:
+		model.visible = true
+
+func _exit_tree() -> void:
+	if soft_body != null and is_instance_valid(soft_body):
+		soft_body.visible = false
+		soft_body.queue_free()
+	for rigid_part in impact_rigid_parts:
+		if is_instance_valid(rigid_part):
+			rigid_part.visible = false
+			rigid_part.queue_free()
+	impact_rigid_parts.clear()
 
 func _deform_body(normal: Vector3) -> void:
 	if body_mesh_instance == null or body_mesh_instance.mesh == null:
@@ -224,6 +385,7 @@ func _deform_body(normal: Vector3) -> void:
 func toggle_lights() -> void:
 	lights_on = not lights_on
 	for light in headlights:
+		light.visible = lights_on
 		light.light_energy = 1.25 if lights_on else 0.0
 
 func get_speed_kmh() -> float:

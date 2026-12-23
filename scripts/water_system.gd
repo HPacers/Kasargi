@@ -139,6 +139,30 @@ func _build_grid(polygon: Array[Vector2]) -> ArrayMesh:
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	return mesh
 
+func find_interior_point() -> Vector3:
+	for body in bodies:
+		var polygon: Array[Vector2] = body["polygon"]
+		if polygon.is_empty():
+			continue
+		var center := Vector2.ZERO
+		var minimum := polygon[0]
+		var maximum := polygon[0]
+		for point in polygon:
+			center += point
+			minimum.x = minf(minimum.x, point.x)
+			minimum.y = minf(minimum.y, point.y)
+			maximum.x = maxf(maximum.x, point.x)
+			maximum.y = maxf(maximum.y, point.y)
+		center /= float(polygon.size())
+		if _point_in_polygon(center, polygon):
+			return Vector3(center.x, 0.1, center.y)
+		for x_step in range(1, 10):
+			for z_step in range(1, 10):
+				var candidate := Vector2(lerpf(minimum.x, maximum.x, float(x_step) / 10.0), lerpf(minimum.y, maximum.y, float(z_step) / 10.0))
+				if _point_in_polygon(candidate, polygon):
+					return Vector3(candidate.x, 0.1, candidate.y)
+	return Vector3.ZERO
+
 func surface_height(point: Vector3) -> float:
 	var first_wave := sin(point.x * 0.16 + time * 1.4)
 	var second_wave := sin(point.z * 0.23 - time * 1.15)

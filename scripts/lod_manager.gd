@@ -21,6 +21,7 @@ func register_building(building: Node3D) -> void:
 	base.mesh = box
 	base.position = Vector3(0.0, wall_height * 0.5, 0.0)
 	base.material_override = material_library.building_material("Structure", building.variant)
+	base.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	proxy.add_child(base)
 	if roof_height > 0.0:
 		var roof := MeshInstance3D.new()
@@ -29,6 +30,7 @@ func register_building(building: Node3D) -> void:
 		roof.mesh = prism
 		roof.position = Vector3(0.0, wall_height + roof_height * 0.5, 0.0)
 		roof.material_override = material_library.building_material("Roof", building.variant)
+		roof.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		proxy.add_child(roof)
 	proxy.visible = false
 	building.add_child(proxy)
